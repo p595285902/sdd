@@ -45,44 +45,50 @@ artifacts:
     description: Detailed specifications for the change (Markdown structure with fenced Gherkin steps)
     template: spec.md
     instruction: |
-      Create one spec.md per capability listed in the proposal. 
-      Specs define WHAT the system should do using OpenSpec Markdown headings 
-      for structure and gherkin fences only for Given/When/Then steps.
+      Create one executable spec.md per proposal capability: WHAT the system should do,
+      structured by OpenSpec Markdown headings with executable Gherkin in fences.
+      New paths: specs/<capability>/spec.md using the proposal's exact kebab-case name.
+      Modified: keep the existing capability folder from openspec/specs/<capability>/.
 
-      Paths:
-      - New: specs/<capability>/spec.md, using the proposal's exact kebab-case capability name.
-      - Modified: preserve the folder name from openspec/specs/<capability>/.
+      Format:
+      - Exactly one # <capability> maps to Feature:.
+      - Deltas: ## ADDED|MODIFIED|REMOVED|RENAMED Requirements.
+        Source of truth: ## Purpose (at least 50 characters), then ## Requirements.
+      - ### Requirement: <name> maps to Rule:; its prose MUST contain SHALL or MUST.
+        Every non-removed requirement MUST have at least one scenario.
+      - #### Scenario: <name> maps to Scenario:; Scenario Outline is also supported.
+      - Each scenario MUST have a gherkin fence before the next heading. All fences
+        MUST open and close at column 0 and contain only Given/When/Then/And/But steps,
+        Examples: tables, or docstrings; never Feature:, Rule:, Scenario:, or Scenario Outline:.
+      - Feature-level Background: uses ## Background with its own fence.
 
-      Structure:
-      - # <capability> — exactly one; maps to Feature:.
-      - Delta specs use ## ADDED|MODIFIED|REMOVED|RENAMED Requirements.
-      - Source-of-truth specs use ## Purpose (at least 50 characters), then ## Requirements.
-      - ### Requirement: <name> — maps to Rule:. The following prose MUST contain SHALL or MUST.
-      - #### Scenario: <name> — maps to Scenario:. Scenario Outline is also supported.
-      - Every requirement MUST have at least one scenario, except removed requirements.
+      Scope:
+      - Use one spec per cohesive whole page, or per coherent section of a complex
+        page; declare scopes as proposal capabilities. Cover each completely in
+        one authoring pass: layout, interactions, state transitions, validation,
+        permissions, persistence, and empty/loading/error states where applicable.
+        Never split specs just for length.
+      - Prefer comprehensive journeys over isolated interactions; multiple When/Then
+        cycles and related behaviors within the page/section are allowed. Do not
+        split by controls or related states. Separate alternative starting conditions,
+        permission failures, and independent error paths; avoid duplicate assertions
+        between journey and focused scenarios.
 
-      Gherkin fences:
-      - Each scenario MUST contain a gherkin fence before the next heading.
-      - Fences MUST start and end at column 0.
-      - Fences contain only Given/When/Then/And/But steps, Examples: tables, or docstrings.
-      - Never put Feature:, Rule:, Scenario:, or Scenario Outline: inside a fence.
-      - Feature-level Background: belongs under ## Background with its own fence.
+      Terminology:
+      - Use user-agreed terms and the project glossary: one canonical term per concept,
+        no synonyms. Define new terms before use; never inherit undefined older terms.
+      - Use observable steps ("message input is enabled", not "composer is ready");
+        reuse existing wording for identical actions and assertions.
 
-      Scenario scope:
-      Group related assertions and interactions by condition + user goal:
-      - Same condition + same user goal = same scenario.
-      - Different condition or independently meaningful user goal = different scenario.
-      - Do NOT split scenarios by individual buttons, labels, fields, or actions.
+      Deltas:
+      - ADDED: full new requirement and scenarios; use when only new behavior is added.
+      - MODIFIED: copy the entire openspec/specs/<capability>/spec.md requirement before
+        editing; include the full updated requirement and all scenarios, never partial.
+      - REMOVED: requirement heading suffices. RENAMED: FROM/TO requirement-heading pairs.
 
-      Delta operations:
-      - ADDED — full new requirement and scenarios.
-      - MODIFIED — full updated requirement and all scenarios.
-      - REMOVED — requirement heading is sufficient.
-      - RENAMED — FROM/TO requirement-heading pairs.
-      For MODIFIED, copy the entire existing requirement from openspec/specs/<capability>/spec.md before editing it. 
-      Never use a partial requirement. If existing behavior is unchanged and only new behavior is introduced, use ADDED.
-      Specs are executable acceptance-test inputs. Before completion, extract the Gherkin and fix all gherkin-lint 
-      issues using the stack-specific commands from the acceptance-test-authoring skill.
+      Before completion, check terminology across requirements and scenarios, extract
+      Gherkin, and fix every gherkin-lint issue using the acceptance-test-authoring
+      skill's stack-specific commands.
 
     requires:
       - proposal
@@ -126,6 +132,10 @@ artifacts:
       Focus on architecture and approach, not line-by-line implementation.
 
       Reference the proposal for motivation and specs for requirements.
+
+      Reuse the canonical terminology from the specs. Do not introduce
+      alternative names for the same concept. Before completion, check
+      terminology against the specs.
 
 
       Good design docs explain the "why" behind technical decisions.
@@ -197,6 +207,10 @@ artifacts:
 
 
       Reference specs for what needs to be built, design for how to build it.
+
+      Reuse the canonical terminology from the specs. Do not introduce
+      alternative names for the same concept. Before completion, check
+      terminology against the specs and design.
 
       Each task should be verifiable - you know when it's done.
     requires:
