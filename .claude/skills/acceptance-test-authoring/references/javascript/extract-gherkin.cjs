@@ -16,9 +16,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const GHERKIN_OPEN_RE = /^(`{3,})gherkin\s*$/;
-const ANY_OPEN_RE = /^(`{3,})\S*\s*$/;
-const INDENTED_GHERKIN_RE = /^\s+`{3,}gherkin\s*$/;
+const GHERKIN_OPEN_RE = /^(`{4,})gherkin\s*$/;
+const ANY_OPEN_RE = /^(`{4,})\S*\s*$/;
+const INDENTED_GHERKIN_RE = /^\s+`{4,}gherkin\s*$/;
 
 const HEADING_RE = /^#{1,6}\s+/;
 const H1_RE = /^#\s+(.+?)\s*$/;
