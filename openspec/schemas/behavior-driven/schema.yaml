@@ -59,7 +59,9 @@ artifacts:
       - #### Scenario: <name> maps to Scenario:; Scenario Outline is also supported.
       - Each scenario MUST have a gherkin fence before the next heading. All fences
         MUST open and close at column 0 and contain only Given/When/Then/And/But steps,
-        Examples: tables, or docstrings; never Feature:, Rule:, Scenario:, or Scenario Outline:.
+        Gherkin # comments.
+      - Each required condition MUST have its own Given; do not combine conditions.
+        Given steps are only allowed at the beginning of a scenario
       - Feature-level Background: uses ## Background with its own fence.
 
       Scope:
@@ -68,11 +70,10 @@ artifacts:
         one authoring pass: layout, interactions, state transitions, validation,
         permissions, persistence, and empty/loading/error states where applicable.
         Never split specs just for length.
-      - Prefer comprehensive journeys over isolated interactions; multiple When/Then
-        cycles and related behaviors within the page/section are allowed. Do not
-        split by controls or related states. Separate alternative starting conditions,
-        permission failures, and independent error paths; avoid duplicate assertions
-        between journey and focused scenarios.
+      - Prefer one happy-path and one grouped non-happy-path journey per page/section,
+        with multiple Given and When/Then cycles. Split only for necessary isolation.
+      - Prefix every grouped non-happy-path case with a descriptive
+        Gherkin # comment inside its fence (e.g. '# Blank title').
 
       Terminology:
       - Invoke the domain-modeling skill to establish and refine terminology: challenge
