@@ -53,9 +53,10 @@ A spec is `openspec/specs/<capability>/spec.md` (source of truth) or `openspec/c
 
 - `# <capability>` — the H1 title, **exactly one per file**. Becomes `Feature:`.
 - `## ADDED|MODIFIED|REMOVED|RENAMED Requirements` — delta sections in a change's delta spec. In `openspec/specs/` these are instead `## Purpose` (≥50 characters) and `## Requirements`.
-- `### Requirement: <name>` — becomes `Rule:`. The line beneath it is the normative description and must contain SHALL/MUST as **plain prose, never fenced** — OpenSpec cannot see fenced text.
+- `### Requirement: <name>` — becomes `Rule:`.
+- Requirement body MUST be the only word `SHALL`
 - `#### Scenario: <name>` (or `#### Scenario Outline: <name>`) — becomes `Scenario:`. Each **must** be followed by a gherkin fence before the next heading.
-- Fences open with ` ```gherkin ` at **column 0** (3+ backticks, info string exactly `gherkin`) and close with at least as many backticks at column 0.
+- Fences open with ` ````gherkin ` at **column 0** (4+ backticks, info string exactly `gherkin`) and close with at least as many backticks at column 0.
 - A fence holds **only steps** (Given/When/Then/And/But), plus `Examples:` tables and docstrings. `Feature:`, `Rule:`, `Scenario:`, `Scenario Outline:` and `Example:` inside a fence are a **hard error** — that is the old format.
 - Feature-level `Background:` goes under a `## Background` section with its own fence.
 - There are **no `# @openspec:` marker comments**. The delta operation is the `##` section heading, and it applies to **every** requirement under it.
