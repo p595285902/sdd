@@ -1,6 +1,6 @@
 ## Why
 
-Validate a desktop Develop workspace before committing to a production chat feature. The POC must demonstrate a usable chat interface with deterministic streaming, durable conversations, and per-user isolation without connecting a real model.
+Add a desktop Develop workspace with a usable chat interface, deterministic streaming, durable conversations, and per-user isolation without connecting a real model.
 
 ## What Changes
 
@@ -11,7 +11,7 @@ Validate a desktop Develop workspace before committing to a production chat feat
 - Stream the fixed response `# header`, `2nd message`, and `## small header` in order over two seconds, with paragraph breaks between chunks.
 - Persist chat titles and conversations server-side so clearing browser cache/cookies does not remove them; signing in again restores access.
 - Enforce ownership for chat history and every conversation, rename, delete, and send operation, not just by hiding other users' chats in the interface.
-- Keep this explicitly a **POC**, with no production model integration, mobile adaptation, or context-panel functionality. Retain the acceptance delta required by the current behavior-driven schema.
+- Keep model integration, mobile adaptation, and context-panel functionality outside scope. Retain the acceptance delta required by the current behavior-driven schema.
 
 ## Capabilities
 

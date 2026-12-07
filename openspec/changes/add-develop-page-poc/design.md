@@ -1,6 +1,6 @@
 ## Context
 
-This is a POC, not a production model integration. The proposal and `specs/develop-chat/spec.md` define the complete page; [CONTEXT.md](CONTEXT.md) defines Chat, Conversation, Chat history, Current chat, New chat view, User message, Response, and Context panel.
+This change adds the desktop Develop page without model integration. The proposal and `specs/develop-chat/spec.md` define the complete page; [CONTEXT.md](CONTEXT.md) defines Chat, Conversation, Chat history, Current chat, New chat view, User message, Response, and Context panel.
 
 Observed integration points:
 
@@ -44,7 +44,7 @@ Add SQLModel/API schemas in `backend/app/models.py` and an Alembic migration aft
 - `ChatMessage`: UUID, chat UUID, stable per-chat order, role (`user` or `assistant`), content, and response state (`streaming`, `complete`, or `interrupted` for responses). Deleting a chat cascades to its conversation. Use an order constraint/index so retrieval is deterministic.
 - Index chat history by owner, descending latest-user-message time, and UUID tie-breaker.
 
-A new chat view has no row. On its first successful send, create the Chat, save the trimmed user message, derive the title once from the first 20 Unicode code points, and create an initially empty streaming response in a short transaction. Later sends never replace a renamed title. Rename trims the title, rejects blank text, and does not update latest-user-message time. Use text columns without an arbitrary POC rename-length restriction.
+A new chat view has no row. On its first successful send, create the Chat, save the trimmed user message, derive the title once from the first 20 Unicode code points, and create an initially empty streaming response in a short transaction. Later sends never replace a renamed title. Rename trims the title, rejects blank text, and does not update latest-user-message time. Use text columns without an arbitrary rename-length restriction.
 
 Alternative: browser-only persistence or reuse Item storage. Rejected because browser clearing must not lose chats and Item semantics/permissions are different.
 
@@ -70,7 +70,7 @@ Use descending `(latest_user_message_at, id)` cursor pagination. Sending a user 
 
 After a send/create/delete, invalidate and refresh loaded history so the client does not keep a cursor from an outdated ordering. Preserve the current chat by UUID, not list position. Initial loading, initial error, and next-page error have distinct states; a next-page failure preserves loaded rows and exposes retry.
 
-Alternative: offset pagination. Rejected because promoting/creating chats while scrolling can repeat or skip records. Arbitrarily concurrent changes from other browser sessions are outside the POC's snapshot guarantees; refresh reestablishes ordering.
+Alternative: offset pagination. Rejected because promoting/creating chats while scrolling can repeat or skip records. Arbitrarily concurrent changes from other browser sessions are outside this change's snapshot guarantees; refresh reestablishes ordering.
 
 ### 5. Stream one deterministic response and persist progress
 
@@ -109,7 +109,7 @@ Run `npm --prefix acceptance-tests test` as the completion gate with zero pendin
 ## Risks / Trade-offs
 
 - [Default SSE retries duplicate a non-idempotent send] → Disable automatic retries; a failed pre-save request may be manually retried, while ambiguous failures require refreshing before another send.
-- [Interrupted stream retains inconsistent response state] → Persist each chunk, use cleanup to mark interruption, and test rereading after disconnect. Recovery from a worker crash during a stream is outside POC scope.
+- [Interrupted stream retains inconsistent response state] → Persist each chunk, use cleanup to mark interruption, and test rereading after disconnect. Recovery from a worker crash during a stream is outside scope.
 - [Late network results reveal the wrong conversation or account] → User-scoped keys, cache cleanup, query cancellation, and stream/chat identity guards.
 - [History reordering invalidates a cursor] → Refresh loaded history after mutations and deduplicate appended rows.
 - [Browser reset test silently reinjects authentication] → Use a fresh browser context without the existing token init script and perform real login.
@@ -119,11 +119,11 @@ Run `npm --prefix acceptance-tests test` as the completion gate with zero pendin
 
 ## Migration Plan
 
-1. During a separately requested implementation task, add the Chat/ChatMessage migration, authenticated router, client schema, and frontend page; keep specs unchanged. Commit or stash spec-zone work before switching zones unless an explicitly allowed POC exception is deliberately used. Never make a mixed-zone commit.
+1. During a separately requested implementation task, add the Chat/ChatMessage migration, authenticated router, client schema, and frontend page; keep specs unchanged. Commit or stash spec-zone work before switching zones. Never make a mixed-zone commit.
 2. Apply Alembic in the isolated acceptance stack, regenerate the client and frontend route tree through their normal tools, and run the full acceptance suite.
-3. For a local POC deployment, apply the additive migration before serving the new frontend. Existing User/Item rows and existing routes remain compatible; no data backfill is needed.
+3. For a local deployment, apply the additive migration before serving the new frontend. Existing User/Item rows and existing routes remain compatible; no data backfill is needed.
 4. Roll back the application first. The added tables can remain dormant; explicitly approved downgrade drops only Chat/ChatMessage data. Never delete existing users/items or database volumes as part of application rollback.
 
 ## Open Questions
 
-No blocking product questions remain. The streamed response and latest-user-message ordering reflect the user's clarification; other POC defaults are stated explicitly in the spec. Confirm the generated SSE client's retry-disable option during implementation before using it; use the fetch adapter alternative if it cannot be disabled reliably.
+No blocking product questions remain. The streamed response and latest-user-message ordering reflect the user's clarification; other defaults are stated explicitly in the spec. Confirm the generated SSE client's retry-disable option during implementation before using it; use the fetch adapter alternative if it cannot be disabled reliably.

@@ -1,6 +1,6 @@
 # Develop Chat
 
-Language for the desktop Develop page POC. This glossary stays inside the change so planning does not modify the code zone.
+Language for the desktop Develop page. This glossary stays inside the change so planning does not modify the code zone.
 
 ## Language
 
