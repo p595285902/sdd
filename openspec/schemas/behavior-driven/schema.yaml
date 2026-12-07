@@ -74,6 +74,7 @@ artifacts:
         with multiple Given and When/Then cycles. Split only for necessary isolation.
       - Prefix every grouped non-happy-path case with a descriptive
         Gherkin # comment inside its fence (e.g. '# Blank title').
+      - Verify invariants once; repeat only for distinct coverage.
 
       Terminology:
       - Invoke the domain-modeling skill to establish and refine terminology: challenge
