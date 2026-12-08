@@ -6,12 +6,12 @@
 ## ADDED Requirements
 
 ### Requirement: <!-- requirement name -->
-<!-- requirement description: use SHALL/MUST. Plain prose, never inside a fence. -->
+<!-- requirement description: use SHALL. Plain prose, never inside a fence. -->
 
 #### Scenario: <!-- scenario name -->
 
-```gherkin
+````gherkin
 Given <!-- precondition -->
 When <!-- action -->
 Then <!-- expected outcome -->
-```
+````
