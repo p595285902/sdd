@@ -101,4 +101,8 @@ docker compose watch
 
 #first part is to reload env changes
 source ./.env && docker compose up -d --no-deps --build --force-recreate backend && docker compose run --rm backend bash scripts/prestart.sh && docker compose up -d backend
+
+#database conflicts such as `ERROR [alembic.util.messaging] Can't locate revision identified by 'ae51c90f273b'`
+#This happens after switching branches while keeping the same Docker database volume. Then run the cmd above
+source ./.env && docker compose stop backend db && docker compose rm -f db && docker volume rm sdd_sdd-db-data
 ```
