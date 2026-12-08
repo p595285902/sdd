@@ -9,6 +9,7 @@ const { World, setWorldConstructor } = require('@cucumber/cucumber');
 
 const { getBaseUrl } = require('./app-lifecycle');
 const { LoginPage } = require('./pages/login-page');
+const { DevelopPage } = require('./pages/develop-page');
 
 const DEFAULT_PASSWORD = 'acceptance-password';
 
@@ -18,7 +19,7 @@ class AcceptanceWorld extends World {
     this.token = null;
     this.context = null;
     this.page = null;
-    this.pages = { login: new LoginPage(this) };
+    this.pages = { login: new LoginPage(this), develop: new DevelopPage(this) };
   }
 
   // Resolved lazily: cucumber constructs the World even for a --dry-run,
