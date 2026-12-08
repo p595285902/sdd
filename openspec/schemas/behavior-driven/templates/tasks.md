@@ -8,10 +8,17 @@
 - [ ] 1.6 Add the spec-lint command (extract, then `gherkin-lint .extracted`) and gitignore `acceptance-tests/.extracted/` and `acceptance-tests/reports/`
 - [ ] 1.7 Write `acceptance-tests/README.md` with instructions for running the suite and where the HTML report is written
 
-## 2. Step definitions — one task per pending step; each = fails for the right reason → implement → passes → commit
+## 2. Step definitions — one task per pending step, grouped by Gherkin case comments
 
-- [ ] 2.1 <!-- feature: step --> — red → green → commit
-- [ ] 2.2 <!-- feature: step --> — red → green → commit
+- After each group, run its scenario; check **Verify group** only when all its tasks are implemented and steps pass.
+- After each scenario passes, run the full acceptance suite.
+- Fix regressions; only unfinished groups/scenarios may remain pending.
+
+### <!-- Gherkin case comment (or scenario name for initial steps) -->
+
+- [ ] 2.1 <!-- feature: step -->
+- [ ] 2.2 <!-- feature: step -->
+- [ ] 2.3 Verify group
 
 ## 3. Completion
 
