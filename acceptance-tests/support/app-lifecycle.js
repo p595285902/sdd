@@ -133,4 +133,21 @@ process.once('exit', () => {
   );
 });
 
-module.exports = { start, stop, getBaseUrl };
+// Fixture execution is restricted to the suite-owned stack; never a developer DB.
+function runBackend(script, input) {
+  if (!stack) throw new Error('The acceptance stack is not running');
+  const result = spawnSync('docker', [
+    'compose', '-p', stack.project, ...COMPOSE_FILES,
+    'exec', '-T', 'backend', 'python', '-c', script,
+  ], {
+    cwd: REPO_ROOT,
+    env: stack.env,
+    input: JSON.stringify(input),
+    encoding: 'utf8',
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`Fixture failed: ${result.stderr}`);
+  return JSON.parse(result.stdout);
+}
+
+module.exports = { start, stop, getBaseUrl, runBackend };

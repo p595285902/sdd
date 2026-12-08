@@ -42,6 +42,9 @@ const useAuth = () => {
     const response = await LoginService.loginAccessToken({
       body: data,
     })
+    window.dispatchEvent(new Event("auth-state-change"))
+    await queryClient.cancelQueries()
+    queryClient.clear()
     localStorage.setItem("access_token", response.data.access_token)
   }
 
@@ -54,7 +57,10 @@ const useAuth = () => {
   })
 
   const logout = () => {
+    window.dispatchEvent(new Event("auth-state-change"))
     localStorage.removeItem("access_token")
+    void queryClient.cancelQueries()
+    queryClient.clear()
     navigate({ to: "/login" })
   }
 
