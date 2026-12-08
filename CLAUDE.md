@@ -2,12 +2,13 @@
 
 ## Rules (non-negotiable)
 
-### Rule 1 — Acceptance tests must always pass
+### Rule 1 — Acceptance test gates
 
-- Run the acceptance suite after every code change, before considering the change complete.
+- After each task group, run its scenario; check **Verify group** only when all its tasks are implemented and steps pass.
+- After each scenario passes, run the full acceptance suite. Only unfinished groups/scenarios may remain pending; final completion requires the full suite green.
 - Every code change must be driven by an active spec change (a delta under `openspec/changes/`). Code written without one is invalid, even if the suite is green.
 - If any acceptance test fails, the remedy depends on how the code came to exist:
-  - Code driven by an active spec change: fix the code until the suite is green. Never leave it red.
+  - Code driven by an active spec change: fix failures in implemented behavior before proceeding.
   - Code written without a driving spec change: do not patch it. Revert all code changes (`git restore .` plus `git clean -fd` for untracked files, or drop the stash) and start over from the spec — create or update the spec delta first, then re-implement.
 
 ### Rule 2 — Specs and code are never modified together
