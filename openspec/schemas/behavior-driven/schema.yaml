@@ -72,7 +72,7 @@ artifacts:
         Never split specs just for length.
       - Prefer one happy-path and one grouped non-happy-path journey per page/section,
         with multiple Given and When/Then cycles. Split only for necessary isolation.
-      - Prefix every grouped non-happy-path case with a descriptive
+      - Prefix every grouped case with a descriptive
         Gherkin # comment inside its fence (e.g. '# Blank title').
       - Verify invariants once; repeat only for distinct coverage.
 
@@ -162,7 +162,12 @@ artifacts:
 
       Guidelines:
 
-      - Group related tasks under ## numbered headings
+      - Group related tasks under ## numbered headings.
+      
+      - Use spec.md Gherkin comment text verbatim as ### group titles, in spec
+        order; use the scenario name for steps before the first comment.
+
+      - End groups with `- [ ] X.Y Verify group`; follow the template's check rule.
 
       - Each task MUST be a checkbox: `- [ ] X.Y Task description`
 
@@ -201,12 +206,15 @@ artifacts:
       - [ ] 1.2 Add dependencies to package.json
 
 
-      ## 2. Core Implementation
+      ## 2. Step definitions
 
+      ### CVS Support
 
       - [ ] 2.1 Implement data export function
 
       - [ ] 2.2 Add CSV formatting utilities
+
+      - [ ] 2.3 Verify group
 
       ```
 
