@@ -23,6 +23,12 @@ class LoginPage {
     await this.page.getByRole('button', { name: 'Log In' }).click();
   }
 
+  async signOut() {
+    await this.page.getByTestId('user-menu').click();
+    await this.page.getByRole('menuitem', { name: 'Log Out', exact: true }).click();
+    await this.page.waitForURL(this.world.baseUrl + '/login');
+  }
+
   heading() {
     return this.page.getByRole('heading', { name: 'Login to your account' });
   }

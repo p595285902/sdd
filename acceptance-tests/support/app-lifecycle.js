@@ -133,4 +133,43 @@ process.once('exit', () => {
   );
 });
 
-module.exports = { start, stop, getBaseUrl };
+// Database fixtures are test support, never public application endpoints.
+// Only the isolated, uniquely named acceptance stack can be addressed here.
+function seedChats(ownerId, count) {
+  if (!stack) throw new Error('The acceptance stack is not running');
+  const script = `
+import json, sys, uuid
+from datetime import UTC, datetime, timedelta
+from sqlmodel import Session
+from app.core.db import engine
+from app.models import Chat, ChatMessage, User
+owner_id = uuid.UUID(sys.argv[1])
+count = int(sys.argv[2])
+rows = []
+with Session(engine) as session:
+    assert session.get(User, owner_id) is not None
+    for index in range(count):
+        timestamp = datetime.now(UTC) - timedelta(days=1, minutes=index)
+        chat = Chat(owner_id=owner_id, title=f"Saved chat {index + 1}", created_at=timestamp, latest_user_message_at=timestamp)
+        session.add(chat)
+        session.flush()
+        messages = [
+            ChatMessage(chat_id=chat.id, position=0, role="user", content=f"Saved user message {index + 1}"),
+            ChatMessage(chat_id=chat.id, position=1, role="assistant", content="# Saved response\\n\\nSaved paragraph"),
+        ]
+        for message in messages:
+            session.add(message)
+        rows.append({"id": str(chat.id), "title": chat.title, "messages": [{"role": m.role, "content": m.content, "state": m.state} for m in messages]})
+    session.commit()
+print(json.dumps(rows))
+`;
+  const result = spawnSync('docker', [
+    'compose', '-p', stack.project, ...COMPOSE_FILES,
+    'exec', '-T', 'backend', 'python', '-c', script, ownerId, String(count),
+  ], { cwd: REPO_ROOT, env: stack.env, encoding: 'utf8' });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(result.stderr || result.stdout);
+  return JSON.parse(result.stdout);
+}
+
+module.exports = { start, stop, getBaseUrl, seedChats };

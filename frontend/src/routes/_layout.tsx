@@ -1,4 +1,9 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  useLocation,
+} from "@tanstack/react-router"
 
 import { Footer } from "@/components/Common/Footer"
 import AppSidebar from "@/components/Sidebar/AppSidebar"
@@ -21,6 +26,9 @@ export const Route = createFileRoute("/_layout")({
 })
 
 function Layout() {
+  const isDevelop = useLocation({
+    select: (location) => location.pathname === "/develop",
+  })
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -28,8 +36,12 @@ function Layout() {
         <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-2 border-b bg-background px-4">
           <SidebarTrigger className="-ml-1 text-muted-foreground" />
         </header>
-        <main className="flex-1 p-6 md:p-8">
-          <div className="mx-auto max-w-7xl">
+        <main
+          className={
+            isDevelop ? "min-h-0 flex-1 overflow-hidden" : "flex-1 p-6 md:p-8"
+          }
+        >
+          <div className={isDevelop ? "h-full" : "mx-auto max-w-7xl"}>
             <Outlet />
           </div>
         </main>

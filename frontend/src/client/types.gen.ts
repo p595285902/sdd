@@ -35,6 +35,122 @@ export type Body_login_login_access_token = {
 };
 
 /**
+ * ChatDetail
+ */
+export type ChatDetail = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Latest User Message At
+     */
+    latest_user_message_at: string;
+    /**
+     * Messages
+     */
+    messages: Array<ChatMessagePublic>;
+};
+
+/**
+ * ChatMessagePublic
+ */
+export type ChatMessagePublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Chat Id
+     */
+    chat_id: string;
+    /**
+     * Position
+     */
+    position: number;
+    /**
+     * Role
+     */
+    role: 'user' | 'assistant';
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * State
+     */
+    state: 'streaming' | 'complete' | 'interrupted';
+};
+
+/**
+ * ChatPublic
+ */
+export type ChatPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Latest User Message At
+     */
+    latest_user_message_at: string;
+};
+
+/**
+ * ChatRename
+ */
+export type ChatRename = {
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * ChatSend
+ */
+export type ChatSend = {
+    /**
+     * Chat Id
+     */
+    chat_id?: string | null;
+    /**
+     * Content
+     */
+    content: string;
+};
+
+/**
+ * ChatsPublic
+ */
+export type ChatsPublic = {
+    /**
+     * Data
+     */
+    data: Array<ChatPublic>;
+    /**
+     * Next Cursor
+     */
+    next_cursor?: string | null;
+};
+
+/**
  * HTTPValidationError
  */
 export type HTTPValidationError = {
@@ -920,6 +1036,153 @@ export type itemsUpdateItemResponses = {
 };
 
 export type itemsUpdateItemResponse = itemsUpdateItemResponses[keyof itemsUpdateItemResponses];
+
+export type chatsReadChatsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/chats';
+};
+
+export type chatsReadChatsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type chatsReadChatsError = chatsReadChatsErrors[keyof chatsReadChatsErrors];
+
+export type chatsReadChatsResponses = {
+    /**
+     * Successful Response
+     */
+    200: ChatsPublic;
+};
+
+export type chatsReadChatsResponse = chatsReadChatsResponses[keyof chatsReadChatsResponses];
+
+export type chatsDeleteChatData = {
+    body?: never;
+    path: {
+        /**
+         * Chat Id
+         */
+        chat_id: string;
+    };
+    query?: never;
+    url: '/api/v1/chats/{chat_id}';
+};
+
+export type chatsDeleteChatErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type chatsDeleteChatError = chatsDeleteChatErrors[keyof chatsDeleteChatErrors];
+
+export type chatsDeleteChatResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type chatsDeleteChatResponse = chatsDeleteChatResponses[keyof chatsDeleteChatResponses];
+
+export type chatsReadChatData = {
+    body?: never;
+    path: {
+        /**
+         * Chat Id
+         */
+        chat_id: string;
+    };
+    query?: never;
+    url: '/api/v1/chats/{chat_id}';
+};
+
+export type chatsReadChatErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type chatsReadChatError = chatsReadChatErrors[keyof chatsReadChatErrors];
+
+export type chatsReadChatResponses = {
+    /**
+     * Successful Response
+     */
+    200: ChatDetail;
+};
+
+export type chatsReadChatResponse = chatsReadChatResponses[keyof chatsReadChatResponses];
+
+export type chatsRenameChatData = {
+    body: ChatRename;
+    path: {
+        /**
+         * Chat Id
+         */
+        chat_id: string;
+    };
+    query?: never;
+    url: '/api/v1/chats/{chat_id}';
+};
+
+export type chatsRenameChatErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type chatsRenameChatError = chatsRenameChatErrors[keyof chatsRenameChatErrors];
+
+export type chatsRenameChatResponses = {
+    /**
+     * Successful Response
+     */
+    200: ChatPublic;
+};
+
+export type chatsRenameChatResponse = chatsRenameChatResponses[keyof chatsRenameChatResponses];
+
+export type chatsSendMessageData = {
+    body: ChatSend;
+    path?: never;
+    query?: never;
+    url: '/api/v1/chats/messages/stream';
+};
+
+export type chatsSendMessageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type chatsSendMessageError = chatsSendMessageErrors[keyof chatsSendMessageErrors];
+
+export type chatsSendMessageResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;

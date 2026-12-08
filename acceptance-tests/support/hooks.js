@@ -32,6 +32,7 @@ Before(async function () {
 });
 
 After(async function () {
+  if (this.pages.develop) await this.pages.develop.cleanup();
   if (this.context) await this.context.close();
 });
 

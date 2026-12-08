@@ -1,8 +1,18 @@
 import uuid
 from datetime import UTC, datetime
+from typing import Literal
 
-from pydantic import EmailStr
-from sqlalchemy import DateTime
+from pydantic import EmailStr, field_validator
+from sqlalchemy import (
+    CheckConstraint,
+    Column,
+    DateTime,
+    Index,
+    String,
+    Text,
+    UniqueConstraint,
+    text,
+)
 from sqlmodel import Field, Relationship, SQLModel
 
 
@@ -57,6 +67,7 @@ class User(UserBase, table=True):
         sa_type=DateTime(timezone=True),  # type: ignore
     )
     items: list[Item] = Relationship(back_populates="owner", cascade_delete=True)
+    chats: list[Chat] = Relationship(back_populates="owner", cascade_delete=True)
 
 
 # Properties to return via API, id is always required
@@ -110,6 +121,108 @@ class ItemPublic(ItemBase):
 class ItemsPublic(SQLModel):
     data: list[ItemPublic]
     count: int
+
+
+class Chat(SQLModel, table=True):
+    __table_args__ = (
+        Index(
+            "ix_chat_history",
+            "owner_id",
+            text("latest_user_message_at DESC"),
+            text("id DESC"),
+        ),
+    )
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    owner_id: uuid.UUID = Field(
+        foreign_key="user.id", nullable=False, ondelete="CASCADE"
+    )
+    title: str = Field(sa_type=Text)
+    created_at: datetime = Field(
+        default_factory=get_datetime_utc,
+        sa_column=Column(DateTime(timezone=True), nullable=False),
+    )
+    latest_user_message_at: datetime = Field(
+        default_factory=get_datetime_utc,
+        sa_column=Column(DateTime(timezone=True), nullable=False),
+    )
+    owner: User | None = Relationship(back_populates="chats")
+    messages: list[ChatMessage] = Relationship(
+        back_populates="chat", cascade_delete=True
+    )
+
+
+class ChatMessage(SQLModel, table=True):
+    __table_args__ = (
+        UniqueConstraint("chat_id", "position", name="uq_chatmessage_position"),
+        CheckConstraint("role IN ('user', 'assistant')", name="ck_chatmessage_role"),
+        CheckConstraint(
+            "state IN ('streaming', 'complete', 'interrupted')",
+            name="ck_chatmessage_state",
+        ),
+    )
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    chat_id: uuid.UUID = Field(
+        foreign_key="chat.id", nullable=False, ondelete="CASCADE"
+    )
+    position: int
+    role: Literal["user", "assistant"] = Field(sa_type=String)
+    content: str = Field(sa_type=Text)
+    state: Literal["streaming", "complete", "interrupted"] = Field(
+        default="complete", sa_type=String
+    )
+    chat: Chat | None = Relationship(back_populates="messages")
+
+
+class ChatPublic(SQLModel):
+    id: uuid.UUID
+    title: str
+    created_at: datetime
+    latest_user_message_at: datetime
+
+
+class ChatMessagePublic(SQLModel):
+    id: uuid.UUID
+    chat_id: uuid.UUID
+    position: int
+    role: Literal["user", "assistant"]
+    content: str
+    state: Literal["streaming", "complete", "interrupted"]
+
+
+class ChatDetail(ChatPublic):
+    messages: list[ChatMessagePublic]
+
+
+class ChatsPublic(SQLModel):
+    data: list[ChatPublic]
+    next_cursor: str | None = None
+
+
+class ChatRename(SQLModel):
+    title: str
+
+    @field_validator("title")
+    @classmethod
+    def nonblank_title(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Title must not be blank")
+        return value
+
+
+class ChatSend(SQLModel):
+    chat_id: uuid.UUID | None = None
+    content: str
+
+    @field_validator("content")
+    @classmethod
+    def nonblank_content(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("User message must not be blank")
+        return value
 
 
 # Generic message

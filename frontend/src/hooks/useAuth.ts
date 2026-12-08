@@ -42,7 +42,9 @@ const useAuth = () => {
     const response = await LoginService.loginAccessToken({
       body: data,
     })
+    await queryClient.cancelQueries()
     localStorage.setItem("access_token", response.data.access_token)
+    queryClient.removeQueries()
   }
 
   const loginMutation = useMutation({
@@ -53,9 +55,11 @@ const useAuth = () => {
     onError: handleError.bind(showErrorToast),
   })
 
-  const logout = () => {
+  const logout = async () => {
     localStorage.removeItem("access_token")
-    navigate({ to: "/login" })
+    await queryClient.cancelQueries()
+    queryClient.removeQueries()
+    await navigate({ to: "/login" })
   }
 
   return {
