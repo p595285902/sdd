@@ -24,9 +24,15 @@ npx playwright install chromium
 ## Run
 
 ```sh
-npm test           # effective spec: source of truth + active change deltas
-npm run test:specs # source-of-truth-only regression run
-npm run lint:specs # extract, then gherkin-lint the extracted specs
+npm test                 # effective spec: source of truth + active change deltas
+npm run test:specs       # source-of-truth-only regression run
+npm run lint:specs       # extract, then gherkin-lint the extracted specs
+
+npm run test:screenshots # effective spec, with a screenshot after every executed step
+npm run test:infra       # screenshot/report regression tests (Chromium, no Docker)
+# From the repository root:
+npm --prefix acceptance-tests run test:screenshots
+npm --prefix acceptance-tests run test:screenshots -- --name "Develop desktop happy path"
 ```
 
 `npm test` starts `db` and `backend` under a unique Compose project on a free
@@ -45,6 +51,11 @@ The HTML report is always written to
 - `support/app-lifecycle.js` — Compose stack lifecycle (unique project, free
   port, migrations, health poll, teardown).
 - `support/hooks.js` — one browser per suite, one fresh context per scenario.
+- `screenshot-hooks.cjs` — opt-in step captures and cleanup; loaded only by
+  `test:screenshots`.
+- `screenshot-formatter.cjs`, `screenshot-report.cjs`, `screenshot-report.html`
+  — opt-in two-panel report, data mapping, and offline HTML template.
+- `tests/` — test-infrastructure and report UI regression tests.
 - `support/world.js` — thin HTTP client plus the Playwright page/context.
 - `support/pages/` — page objects; all UI selectors live here.
 - `step-definitions/` — step implementations, expressed in page-object calls.
