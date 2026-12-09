@@ -9,6 +9,8 @@
   "scripts": {
     "test": "cucumber-js",
     "test:specs": "cucumber-js -p specs",
+    "test:screenshots": "cucumber-js --require ./screenshot-hooks.cjs --format ./screenshot-formatter.cjs:reports/screenshot-report.html",
+    "test:infra": "node --test tests/*.test.cjs",
     "lint:specs": "node extract-gherkin.cjs && gherkin-lint .extracted"
   },
   "devDependencies": {
