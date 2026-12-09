@@ -16,23 +16,21 @@ are defined by the `acceptance-test-authoring` skill; this project is the
 ## Install
 
 ```sh
-cd acceptance-tests
-npm install
-npx playwright install chromium
+# From the repository root:
+npm --prefix acceptance-tests ci
 ```
 
 ## Run
 
 ```sh
-npm test                 # effective spec: source of truth + active change deltas
-npm run test:specs       # source-of-truth-only regression run
-npm run lint:specs       # extract, then gherkin-lint the extracted specs
-
-npm run test:screenshots # effective spec, with a screenshot after every executed step
-npm run test:infra       # screenshot/report regression tests (Chromium, no Docker)
 # From the repository root:
-npm --prefix acceptance-tests run test:screenshots
+npm --prefix acceptance-tests test                 # effective spec: source of truth + active change deltas
+npm --prefix acceptance-tests run test:specs       # source-of-truth-only regression run
+npm --prefix acceptance-tests run lint:specs       # extract, then gherkin-lint the extracted specs
+
+npm --prefix acceptance-tests run test:screenshots # effective spec, with a screenshot after every executed step
 npm --prefix acceptance-tests run test:screenshots -- --name "Develop desktop happy path"
+npm --prefix acceptance-tests run test:infra       # screenshot/report regression tests (Chromium, no Docker)
 
 # error: `sh: cucumber-js: command not found`
 Go to install step
