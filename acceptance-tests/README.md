@@ -33,6 +33,9 @@ npm run test:infra       # screenshot/report regression tests (Chromium, no Dock
 # From the repository root:
 npm --prefix acceptance-tests run test:screenshots
 npm --prefix acceptance-tests run test:screenshots -- --name "Develop desktop happy path"
+
+# error: `sh: cucumber-js: command not found`
+Go to install step
 ```
 
 `npm test` starts `db` and `backend` under a unique Compose project on a free
