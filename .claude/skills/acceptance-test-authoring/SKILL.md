@@ -83,6 +83,10 @@ The two things worth knowing without opening it:
 7. Every test run generates an **HTML report** under `acceptance-tests/reports/`.
 8. **Verify the composition** whenever the runner config, the extractor, or the `openspec/` tree changes: do a dry run and confirm `.extracted/` was rebuilt, no loaded scenario originates from `openspec/changes/archive/`, no scenario appears twice, and no scenario of a superseded source-of-truth rule is loaded. The per-stack commands are in the pack's SETUP.md.
 
+## Screenshot reports
+
+The screenshot report must show all attempted user actions in execution order. Capture a separate screenshot after each action, including actions inside helpers, once its relevant UI state is ready and before the next action starts.
+
 ## Effective-spec composition
 
 **[references/COMPOSITION.md](references/COMPOSITION.md) is the normative definition** — the per-section operation table, the six-step procedure, the two sanctioned exclusion bindings and why they differ per runner, the composition report format, and the fail/warn conditions. Each stack pack ships a binding of it; neither implementation is the definition.
