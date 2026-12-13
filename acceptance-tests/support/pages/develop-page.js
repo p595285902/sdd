@@ -93,21 +93,21 @@ class DevelopPage {
 
   async scrollHistory() {
     const before = await this.rows().count();
-    await this.history().getByTestId('history-scroll').evaluate((element) => {
+    await this.world.userAction('Scroll to end of chat history', () => this.history().getByTestId('history-scroll').evaluate((element) => {
       element.scrollTop = element.scrollHeight;
       element.dispatchEvent(new Event('scroll', { bubbles: true }));
-    });
+    }));
     await expect.poll(() => this.rows().count()).toBeGreaterThan(before);
   }
 
   async assertFinalHistory(count) {
     await this.assertHistory(count);
     assert.equal(this.historyRequests.length, Math.ceil(count / 10));
-    await this.history().getByTestId('history-scroll').evaluate(async (element) => {
+    await this.world.userAction('Scroll to end of chat history', () => this.history().getByTestId('history-scroll').evaluate(async (element) => {
       element.scrollTop = element.scrollHeight;
       element.dispatchEvent(new Event('scroll', { bubbles: true }));
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    });
+    }));
     assert.equal(this.historyRequests.length, Math.ceil(count / 10));
   }
 
@@ -281,8 +281,9 @@ class DevelopPage {
     await this.page.getByRole('button', { name: 'Rename chat', exact: true }).click();
     const dialog = this.page.getByRole('dialog', { name: 'Rename chat', exact: true });
     await dialog.getByRole('textbox', { name: 'Title', exact: true }).fill(title);
-    await dialog.getByRole('button', { name: 'Save title', exact: true }).click();
-    await expect(dialog).toBeHidden();
+    await this.world.userAction('Click "Save title"',
+      () => dialog.getByRole('button', { name: 'Save title', exact: true }).click(),
+      () => expect(dialog).toBeHidden());
   }
 
   async assertSamePosition(title) {
@@ -426,10 +427,10 @@ class DevelopPage {
 
   async failNextHistory() {
     await this.page.route('**/api/v1/chats?*', (route) => route.fulfill({ status: 503, json: { detail: 'Controlled cursor failure' } }), { times: 1 });
-    await this.history().getByTestId('history-scroll').evaluate((element) => {
+    await this.world.userAction('Scroll to end of chat history', () => this.history().getByTestId('history-scroll').evaluate((element) => {
       element.scrollTop = element.scrollHeight;
       element.dispatchEvent(new Event('scroll', { bubbles: true }));
-    });
+    }));
   }
 
   async assertRetainedHistory(count) { await this.assertHistoryError(); await this.assertHistory(count); }
@@ -440,7 +441,7 @@ class DevelopPage {
     await this.page.getByRole('textbox', { name: 'Message', exact: true }).press('Enter');
     const send = this.page.getByRole('button', { name: 'Send message', exact: true });
     await expect(send).toBeDisabled();
-    await send.evaluate((button) => button.click());
+    await this.world.userAction('Attempt to click disabled "Send message"', () => send.evaluate((button) => button.click()));
     const rejected = await this.world.request('POST', '/chats/stream', { body: { text: ' \n\t ' } });
     assert.equal(rejected.status, 422);
   }
@@ -593,7 +594,8 @@ class DevelopPage {
 
   async attemptDuplicate() {
     await this.page.getByRole('textbox', { name: 'Message', exact: true }).dispatchEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true });
-    await this.page.getByRole('button', { name: 'Send message', exact: true }).evaluate((button) => button.click());
+    await this.world.userAction('Attempt to click disabled "Send message"',
+      () => this.page.getByRole('button', { name: 'Send message', exact: true }).evaluate((button) => button.click()));
   }
 
   async assertOneSubmission() {
@@ -714,10 +716,10 @@ class DevelopPage {
     await expect(this.rows()).toHaveCount(0);
     assert.deepEqual(await this.allChats(), []);
     const requests = this.historyRequests.length;
-    await this.history().getByTestId('history-scroll').evaluate(async (element) => {
+    await this.world.userAction('Scroll empty chat history', () => this.history().getByTestId('history-scroll').evaluate(async (element) => {
       element.dispatchEvent(new Event('scroll', { bubbles: true }));
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    });
+    }));
     assert.equal(this.historyRequests.length, requests);
   }
 

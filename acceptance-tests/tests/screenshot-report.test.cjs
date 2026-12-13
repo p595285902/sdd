@@ -49,6 +49,81 @@ function attempt({ image = 'cG5n', number = 0, name = 'Example scenario' } = {})
   };
 }
 
+function actionAttachments({ number = 1, label = 'Open the page', status = 'PASSED',
+  fileName = 'action.png', error = '', captureError = '', image = 'YWN0aW9u', encoding = 'IDENTITY' } = {}) {
+  const body = JSON.stringify({ number, label, status, fileName, error, captureError });
+  return [
+    ...(fileName && image ? [{ mediaType: 'image/png', contentEncoding: 'BASE64', body: image, fileName }] : []),
+    { mediaType: 'application/vnd.acceptance.action+json', contentEncoding: encoding,
+      body: encoding === 'BASE64' ? Buffer.from(body).toString('base64') : body },
+  ];
+}
+
+test('action metadata preserves attachment order and matches named images without stealing the step fallback', () => {
+  const input = attempt();
+  const first = actionAttachments({ number: 8, label: 'Type a message', fileName: 'type.png', image: 'dHlwZQ==' });
+  const second = actionAttachments({ number: 2, label: 'Send the message', fileName: 'send.png', image: 'c2VuZA==', encoding: 'BASE64' });
+  // Image and metadata positions need not be adjacent; metadata order is execution order.
+  input.stepAttachments['test-1'] = [second[0], first[0], first[1], second[1], ...input.stepAttachments['test-1']];
+  const [scenario] = toReportData([input]);
+  const step = scenario.steps[0];
+  assert.equal(step.id, 'run-0-step-0');
+  assert.deepEqual(step.actions, [
+    { id: 'run-0-step-0-action-1', number: 8, label: 'Type a message', status: 'PASSED', error: '', captureError: '',
+      image: { fileName: 'type.png', body: 'dHlwZQ==' } },
+    { id: 'run-0-step-0-action-2', number: 2, label: 'Send the message', status: 'PASSED', error: '', captureError: '',
+      image: { fileName: 'send.png', body: 'c2VuZA==' } },
+  ]);
+  assert.equal(step.image.fileName, '001.png');
+  assert.deepEqual(scenario.steps[1].actions, []);
+});
+
+test('failed actions, failed captures, and missing action images keep their own errors and parent status', () => {
+  const input = attempt();
+  input.stepAttachments['test-2'] = [
+    ...actionAttachments({ status: 'FAILED', error: 'Click failed', fileName: 'failed.png' }),
+    ...actionAttachments({ number: 2, fileName: null, captureError: 'Page is closed' }),
+    ...actionAttachments({ number: 3, status: 'FAILED', fileName: null, error: 'Navigation failed', captureError: 'Browser is closed' }),
+    ...actionAttachments({ number: 4, fileName: 'missing.png', image: null }),
+  ];
+  const step = toReportData([input])[0].steps[1];
+  assert.equal(step.image, null, 'Action-only images must not become the statement screenshot');
+  assert.equal(step.status, 'FAILED');
+  assert.equal(step.error, 'Expected the page to change');
+  assert.deepEqual(step.actions.map(action => [action.status, action.error, action.captureError, Boolean(action.image)]), [
+    ['FAILED', 'Click failed', '', true], ['PASSED', '', 'Page is closed', false],
+    ['FAILED', 'Navigation failed', 'Browser is closed', false], ['PASSED', '', '', false],
+  ]);
+});
+
+test('action images and identities stay associated with their test step and retry', () => {
+  const input = attempt();
+  const retry = attempt({ number: 1 });
+  input.stepAttachments.before = actionAttachments({ image: 'aG9vaw==' });
+  input.stepAttachments['test-1'] = actionAttachments({ image: 'Zmlyc3Q=' });
+  input.stepAttachments['test-2'] = actionAttachments({ image: 'c2Vjb25k' });
+  retry.stepAttachments['test-1'] = actionAttachments({ image: 'cmV0cnk=' });
+  retry.stepAttachments['test-2'] = actionAttachments({ image: null });
+  const runs = toReportData([input, retry]);
+  assert.deepEqual(runs.flatMap(run => run.steps.flatMap(step => step.actions.map(action => action.image?.body || null))),
+    ['Zmlyc3Q=', 'c2Vjb25k', 'cmV0cnk=', null]);
+  const ids = runs.flatMap(run => run.steps.flatMap(step => step.actions.map(action => action.id)));
+  assert.equal(new Set(ids).size, 4);
+  assert.ok(runs.every(run => run.steps[0].image === null));
+});
+
+test('malformed or unsupported action metadata does not break report generation', () => {
+  const input = attempt();
+  const metadata = (body, contentEncoding = 'IDENTITY') => ({
+    mediaType: 'application/vnd.acceptance.action+json', contentEncoding, body,
+  });
+  input.stepAttachments['test-1'].push(metadata('{'), metadata('null'), metadata('{}'),
+    metadata('[]'), metadata('invalid base64', 'BASE64'), metadata('{}', 'UNKNOWN'));
+  const step = toReportData([input])[0].steps[0];
+  assert.deepEqual(step.actions, []);
+  assert.equal(step.image.fileName, '001.png');
+});
+
 test('report data maps images to Gherkin steps, not hooks', () => {
   const [scenario] = toReportData([attempt()]);
   assert.equal(scenario.steps.length, 3);
@@ -128,8 +203,11 @@ test('hook failures and unsupported attachments cannot masquerade as screenshots
   assert.equal(scenario.steps[0].image, null);
 });
 
-test('embedded step text cannot break out of the report data script', () => {
+test('embedded step and action text cannot break out of the report data script', () => {
   const input = attempt({ name: '</script><script>window.injected = true</script>' });
+  input.stepAttachments['test-1'].push(...actionAttachments({ label: input.pickle.name,
+    error: '<img src=x onerror="window.injected = true">', captureError: '</script><script>bad()</script>',
+    fileName: '</script>.png' }));
   const html = renderReport([input]);
   assert.ok(html.startsWith('<!doctype html>'));
   assert.ok(!html.includes(input.pickle.name));
@@ -148,7 +226,12 @@ test('Cucumber writes the custom report on failure without hiding the failing ex
   fs.writeFileSync(feature, 'Feature: Screenshot report\n  Scenario: A failure\n    # task group Setup\n    Given a captured step\n    # task group Assertions\n    When an assertion fails\n    Then a skipped step\n');
   fs.writeFileSync(steps, `
     const { Given, When, Then } = require(${JSON.stringify(require.resolve('@cucumber/cucumber'))});
-    Given('a captured step', function () { this.attach(Buffer.from('PNG fixture'), 'image/png'); });
+    Given('a captured step', function () {
+      this.attach(Buffer.from('Action PNG fixture'), { mediaType: 'image/png', fileName: 'action-1.png' });
+      this.attach(JSON.stringify({ number: 1, label: 'Open the page', status: 'PASSED',
+        fileName: 'action-1.png', error: '', captureError: '' }), 'application/vnd.acceptance.action+json');
+      this.attach(Buffer.from('PNG fixture'), 'image/png');
+    });
     When('an assertion fails', function () { throw new Error('Expected fixture failure'); });
     Then('a skipped step', function () {});
   `);
@@ -172,6 +255,9 @@ test('Cucumber writes the custom report on failure without hiding the failing ex
   const data = JSON.parse(load(html)('#report-data').text());
   assert.equal(data[0].steps.length, 3);
   assert.equal(data[0].steps[0].image.body, Buffer.from('PNG fixture').toString('base64'));
+  assert.equal(data[0].steps[0].actions.length, 1);
+  assert.equal(data[0].steps[0].actions[0].image.body, Buffer.from('Action PNG fixture').toString('base64'));
+  assert.equal(data[0].steps[0].actions[0].label, 'Open the page');
   assert.equal(data[0].steps[1].status, 'FAILED');
   assert.equal(data[0].steps[2].status, 'SKIPPED');
   assert.deepEqual(data[0].taskGroups.map(g => [g.name, g.status, g.stepCount]), [
@@ -288,16 +374,17 @@ test('two-panel report switches images, clears missing images, and works offline
   await expect(page.getByRole('img', { name: /Another scenario/ })).toBeVisible();
   await page.getByRole('region', { name: 'Screenshot' }).click();
   await page.keyboard.press('ArrowUp');
-  await expect(buttons.nth(2)).toBeVisible();
-  await expect(buttons.nth(2)).toBeFocused();
-  assert.ok(await groups.first().evaluate(group => group.open), 'Arrow navigation must expand the target scenario');
+  await expect(buttons.nth(3)).toBeFocused();
+  await expect(buttons.first()).not.toBeVisible();
+  assert.equal(await groups.first().evaluate(group => group.open), false);
   await headings.last().click();
   await expect(buttons.nth(3)).not.toBeVisible();
   await page.keyboard.press('ArrowDown');
+  await expect(buttons.nth(3)).not.toBeVisible();
+  await page.keyboard.press('ArrowRight');
   await expect(buttons.nth(3)).toBeVisible();
   await expect(page.getByRole('img', { name: /Another scenario/ })).toBeVisible();
-  await headings.first().click();
-  await expect(buttons.first()).not.toBeVisible();
+  await headings.first().focus();
   await page.keyboard.press('Enter');
   await expect(buttons.first()).toBeVisible();
 
@@ -309,7 +396,7 @@ test('two-panel report switches images, clears missing images, and works offline
   assert.deepEqual(errors, []);
 });
 
-test('task groups collapse independently and arrow selection reopens both ancestors', async (t) => {
+test('task groups collapse independently, arrows skip hidden steps, and left/right control summaries', async (t) => {
   const browser = await chromium.launch({ headless: true });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -325,35 +412,305 @@ test('task groups collapse independently and arrow selection reopens both ancest
   const buttons = page.locator('button.step');
   await expect(page.locator('details.task-group')).toHaveCount(4);
   await expect(groups.first().locator('summary')).toContainText('Setup');
-  await expect(groups.last().locator('summary')).toContainText('Actions and checks');
+  await expect(groups.last().locator(':scope > summary')).toContainText('Actions and checks');
   await expect(groups.first().locator('button.step')).toHaveCount(1);
   await expect(groups.last().locator('button.step')).toHaveCount(2);
-  await groups.last().locator('summary').click();
+  await groups.last().locator(':scope > summary').click();
   await expect(buttons.nth(1)).not.toBeVisible();
   await expect(buttons.first()).toBeVisible();
   await page.keyboard.press('ArrowDown');
-  await expect(buttons.nth(1)).toBeFocused();
-  await expect(page.getByRole('img', { name: /the page changes/ })).toBeVisible();
-  assert.ok(await groups.last().evaluate(g => g.open));
-  await groups.first().locator('summary').click();
+  await expect(buttons.nth(3)).toBeFocused();
+  assert.equal(await groups.last().evaluate(g => g.open), false);
   await page.keyboard.press('ArrowUp');
-  await expect(buttons.first()).toBeVisible();
-  assert.ok(await groups.first().evaluate(g => g.open));
+  await expect(buttons.first()).toBeFocused();
+  await groups.first().locator('summary').click();
+  await page.keyboard.press('ArrowDown');
+  await expect(buttons.nth(3)).toBeFocused();
+  assert.equal(await groups.first().evaluate(g => g.open), false);
 
-  await groups.last().locator('summary').click();
   await scenarios.first().locator(':scope > summary').click();
   await buttons.nth(3).click();
   await page.keyboard.press('ArrowUp');
-  await expect(buttons.nth(2)).toBeFocused();
-  assert.ok(await scenarios.first().evaluate(g => g.open));
-  assert.ok(await groups.last().evaluate(g => g.open));
-  await expect(page.getByRole('img')).toHaveCount(0);
-  await expect(page.getByText('No screenshot for this skipped step.', { exact: true })).toBeVisible();
-  await page.keyboard.press('ArrowDown');
   await expect(buttons.nth(3)).toBeFocused();
+  assert.equal(await scenarios.first().evaluate(g => g.open), false);
+  await scenarios.first().locator(':scope > summary').focus();
+  await page.keyboard.press('ArrowRight');
+  assert.ok(await scenarios.first().evaluate(g => g.open));
+  await groups.last().locator(':scope > summary').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(buttons.nth(1)).toBeVisible();
+  await page.keyboard.press('ArrowLeft');
+  await expect(buttons.nth(1)).not.toBeVisible();
+  assert.equal(await groups.first().evaluate(g => g.open), false);
   await expect(page.getByRole('img')).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('action sections collapse independently and select their own screenshots and errors with keyboard navigation', async (t) => {
+  const browser = await chromium.launch({ headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.setContent('<body style="background:teal">First action</body>');
+  const firstImage = (await page.screenshot()).toString('base64');
+  await page.setContent('<body style="background:navy">Second action</body>');
+  const secondImage = (await page.screenshot()).toString('base64');
+  const input = attempt({ image: secondImage });
+  input.gherkinDocument.comments = [comment(11, '# task group Setup'), comment(13, '# task group Checks')];
+  const unsafeLabel = '</script><img src=x onerror="window.injected=true">';
+  const unsafeError = '<script>window.injected=true</script> Click failed';
+  input.stepAttachments['test-1'] = [
+    ...actionAttachments({ label: 'Open the page', fileName: 'open.png', image: firstImage }),
+    ...actionAttachments({ number: 2, label: unsafeLabel, status: 'FAILED', error: unsafeError,
+      fileName: 'click.png', image: secondImage, encoding: 'BASE64' }),
+    ...actionAttachments({ number: 3, label: 'Navigate again', status: 'FAILED', error: 'Navigation failed',
+      fileName: null, captureError: 'Page <closed>' }),
+  ];
+  input.stepAttachments['test-2'].push(
+    ...actionAttachments({ number: 4, label: 'Inspect the page', fileName: 'inspect.png', image: firstImage }),
+    ...actionAttachments({ number: 5, label: 'Check the page', fileName: 'check.png', image: firstImage }));
+  await page.setContent(renderReport([input, { ...input, attempt: 1 }]));
+  const scenarios = page.locator('details.scenario');
+  const groups = scenarios.first().locator('details.task-group');
+  const sections = page.locator('details.actions');
+  const steps = page.locator('button.step');
+  const actions = page.locator('button.action');
+  await expect(steps).toHaveCount(6);
+  await expect(actions).toHaveCount(10);
+  await expect(sections).toHaveCount(4);
+  await expect(page.locator('#summary')).toHaveText('2 scenario runs · 4 task groups · 6 steps · 10 actions · 10 screenshots');
+  await expect(steps.first()).toContainText('Given a page is open');
+  await expect(steps.first().locator('.status')).toHaveText('PASSED');
+  await expect(groups.first().locator(':scope > summary .status')).toHaveText('PASSED');
+  await expect(scenarios.first().locator(':scope > summary .status')).toHaveText('FAILED');
+  await expect(actions.first()).toHaveAttribute('id', 'run-0-step-0-action-1');
+  await expect(actions.nth(5)).toHaveAttribute('id', 'run-1-step-0-action-1');
+  assert.deepEqual(await sections.evaluateAll(groups => groups.map(group => group.open)), [false, false, false, false]);
+  await expect(steps.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(actions.first()).not.toBeVisible();
+  await sections.first().locator('summary').focus();
+  await page.keyboard.press('ArrowRight');
+  await actions.first().click();
+  await expect(actions.first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#screenshot')).toHaveAttribute('src', 'data:image/png;base64,' + firstImage);
+  await expect(page.locator('#screenshot')).toHaveAttribute('alt', /Action 1: Open the page/);
+  await expect(actions.nth(1).locator('.step-text')).toHaveText(unsafeLabel);
+  await expect(actions.nth(1).locator('img, script')).toHaveCount(0);
+
+  await actions.nth(1).click();
+  await expect(page.locator('#screenshot')).toHaveAttribute('src', 'data:image/png;base64,' + secondImage);
+  await expect(page.locator('#preview-error')).toHaveText(unsafeError);
+  await expect(page.locator('#preview-error')).toBeVisible();
+  await expect(page.locator('#preview-error script')).toHaveCount(0);
+  await expect(page.locator('#capture-error')).not.toBeVisible();
+  await expect(actions.first()).toHaveAttribute('aria-pressed', 'false');
+  await page.keyboard.press('ArrowDown');
+  await expect(actions.nth(2)).toBeFocused();
+  await expect(page.getByRole('img')).toHaveCount(0);
+  await expect(page.locator('#screenshot')).not.toHaveAttribute('src', /.+/);
+  await expect(page.locator('#empty')).toHaveText('No screenshot for this failed action.');
+  await expect(page.locator('#preview-error')).toHaveText('Navigation failed');
+  await expect(page.locator('#capture-error')).toHaveText('Screenshot capture failed: Page <closed>');
+  await expect(page.locator('#capture-error')).toBeVisible();
+  await steps.first().click();
+  await expect(page.locator('#empty')).toHaveText('No screenshot for this passed step.');
+  await expect(page.locator('#preview-error')).not.toBeVisible();
+  await expect(page.locator('#capture-error')).toHaveText('Screenshot capture failed: Page <closed>');
+
+  // Collapsing actions leaves its statement, neighboring actions, and ancestors alone.
+  await sections.first().locator(':scope > summary').click();
+  await expect(actions.first()).not.toBeVisible();
+  await expect(steps.first()).toBeVisible();
+  await expect(actions.nth(3)).not.toBeVisible();
+  await sections.nth(1).locator('summary').click();
+  await expect(actions.nth(3)).toBeVisible();
+  assert.ok(await scenarios.first().evaluate(group => group.open));
+  assert.ok(await groups.first().evaluate(group => group.open));
+  await sections.first().locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(actions.first()).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(actions.first()).not.toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await expect(steps.nth(1)).toBeFocused();
+  assert.equal(await sections.first().evaluate(group => group.open), false);
+  await expect(page.locator('#screenshot')).toHaveAttribute('src', 'data:image/png;base64,' + firstImage);
+  await expect(page.locator('#preview-error')).toHaveText('Expected the page to change');
+  await expect(page.locator('#capture-error')).not.toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await expect(actions.nth(3)).toBeFocused();
+  await expect(page.locator('#screenshot')).toHaveAttribute('src', 'data:image/png;base64,' + firstImage);
+  await expect(page.locator('#preview-error')).not.toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await expect(actions.nth(4)).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(steps.nth(2)).toBeFocused();
+  await expect(page.locator('#empty')).toHaveText('No screenshot for this skipped step.');
+
+  await steps.first().click();
+  await page.keyboard.press('ArrowRight');
+  await groups.last().locator(':scope > summary').click();
+  await actions.nth(2).click();
+  await page.keyboard.press('ArrowDown');
+  await expect(steps.nth(3)).toBeFocused();
+  assert.equal(await groups.last().evaluate(group => group.open), false);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  await expect(actions.nth(5)).toBeFocused();
+  await expect(page.locator('#screenshot')).toHaveAttribute('src', 'data:image/png;base64,' + firstImage);
+
+  // Navigating back skips every hidden descendant without reopening ancestors.
+  await sections.first().locator(':scope > summary').click();
+  await scenarios.first().locator(':scope > summary').click();
+  await actions.nth(5).click();
+  for (let index = 0; index < 6; index++) await page.keyboard.press('ArrowUp');
+  await expect(steps.nth(3)).toBeFocused();
+  assert.equal(await scenarios.first().evaluate(group => group.open), false);
+  assert.equal(await groups.last().evaluate(group => group.open), false);
+  assert.equal(await sections.first().evaluate(group => group.open), false);
+  await actions.nth(5).click();
+  assert.equal(await page.locator('button[aria-pressed="true"]').count(), 1);
+  assert.equal(await page.evaluate(() => window.injected), undefined);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await expect(actions.nth(5)).toBeVisible();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('#screenshot')).toBeVisible();
+  assert.deepEqual(errors, []);
+});
+
+test('action details start collapsed and arrow keys navigate only visible entries', async t => {
+  const browser = await chromium.launch({ headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const input = attempt();
+  input.stepAttachments['test-1'] = [
+    ...actionAttachments({ label: 'Open page', fileName: 'open.png' }),
+    ...actionAttachments({ number: 2, label: 'Rename chat', fileName: 'rename.png' }),
+  ];
+  await page.setContent(renderReport([input]));
+  const steps = page.locator('.step');
+  const actions = page.locator('.action');
+  const section = page.locator('details.actions');
+  assert.equal(await section.evaluate(group => group.open), false);
+  await expect(actions.first()).not.toBeVisible();
+  await steps.first().click();
+  await page.keyboard.press('ArrowDown');
+  await expect(steps.nth(1)).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(steps.first()).toBeFocused();
+  assert.equal(await section.evaluate(group => group.open), false);
+  await page.keyboard.press('ArrowRight');
+  await expect(actions.first()).toBeVisible();
+  await expect(steps.first()).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(actions.first()).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(actions.last()).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(actions.first()).not.toBeVisible();
+  await expect(steps.first()).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(steps.nth(1)).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
+  await expect(steps.first()).toBeFocused();
+  assert.equal(await section.evaluate(group => group.open), false);
+  await section.locator('summary').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(actions.first()).toBeVisible();
+  await page.keyboard.press('ArrowLeft');
+  await expect(actions.first()).not.toBeVisible();
+});
+
+test('single-action reports select statement screenshots without creating disclosures', async t => {
+  const browser = await chromium.launch({ headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const input = attempt();
+  input.stepAttachments['test-1'] = actionAttachments();
+  input.stepAttachments['test-2'] = actionAttachments();
+  await page.setContent(renderReport([input]));
+  await expect(page.locator('details.actions, .action')).toHaveCount(0);
+  await expect(page.locator('.step').first()).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('.step').nth(1)).toBeFocused();
+});
+
+test('combined statements show an inline action count and preview their final action screenshot', async t => {
+  const browser = await chromium.launch({ headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setContent('<body style="background:teal">First action</body>');
+  const firstImage = (await page.screenshot()).toString('base64');
+  await page.setContent('<body style="background:navy">Last action</body>');
+  const lastImage = (await page.screenshot()).toString('base64');
+  const input = attempt({ image: firstImage });
+  input.stepAttachments['test-1'].push(
+    ...actionAttachments({ label: 'Open dialog', fileName: 'open.png', image: firstImage }),
+    ...actionAttachments({ number: 2, label: 'Save title', fileName: 'save.png', image: lastImage }));
+  await page.setContent(renderReport([input]));
+  const step = page.locator('.step').first();
+  const section = page.locator('details.actions');
+  await expect(step.locator('.action-count')).toHaveText('2 actions');
+  await expect(step.locator('.step-text')).toHaveText(/Given a page is open.*2 actions$/);
+  await expect(section.locator(':scope > summary')).not.toContainText('2 actions');
+  const row = await step.boundingBox();
+  const toggle = await section.locator('summary').boundingBox();
+  assert.ok(toggle.y >= row.y && toggle.y + toggle.height <= row.y + row.height,
+    'The action toggle must share the statement row, not occupy an extra line');
+  assert.equal(await section.evaluate(group => group.open), false);
+  await step.click();
+  await expect(page.locator('#screenshot')).toHaveAttribute('src', 'data:image/png;base64,' + lastImage);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#screenshot')).toHaveAttribute('src', 'data:image/png;base64,' + firstImage);
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('#screenshot')).toHaveAttribute('src', 'data:image/png;base64,' + lastImage);
+  assert.equal(await section.evaluate(group => group.open), false);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('combined statements report a missing final capture rather than showing an earlier action', async t => {
+  const browser = await chromium.launch({ headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const input = attempt();
+  input.stepAttachments['test-1'].push(...actionAttachments(),
+    ...actionAttachments({ number: 2, fileName: null, captureError: 'Camera failed' }));
+  await page.setContent(renderReport([input]));
+  await page.locator('.step').first().click();
+  await expect(page.locator('#screenshot')).not.toBeVisible();
+  await expect(page.locator('#capture-error')).toHaveText('Screenshot capture failed: Camera failed');
+});
+
+test('single-action statements omit nested rows, controls and counts while preserving screenshots and totals', async t => {
+  const browser = await chromium.launch({ headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setContent('<body>Single action screenshot</body>');
+  const image = (await page.screenshot()).toString('base64');
+  const input = attempt({ image });
+  input.stepAttachments['test-1'] = actionAttachments({ image });
+  input.stepAttachments['test-2'] = [
+    ...actionAttachments({ image }),
+    ...actionAttachments({ number: 2, fileName: 'second.png', image }),
+  ];
+  await page.setContent(renderReport([input]));
+  const steps = page.locator('.step');
+  await expect(steps.first().locator('.action-count')).toHaveCount(0);
+  await expect(steps.first().locator('.step-text')).toHaveText('Given a page is open');
+  await expect(page.locator('.statement').first().locator('details.actions, .action')).toHaveCount(0);
+  await expect(steps.first()).not.toHaveAttribute('aria-expanded', /.+/);
+  await expect(page.locator('#summary')).toHaveText('1 scenario runs · 3 steps · 3 actions · 3 screenshots');
+  await expect(steps.nth(1).locator('.action-count')).toHaveText('2 actions');
+  await expect(steps.nth(2).locator('.action-count')).toHaveCount(0);
+  await steps.first().click();
+  await expect(page.locator('#screenshot')).toHaveAttribute('src', 'data:image/png;base64,' + image);
 });
 
 test('empty reports show an honest no-scenarios state', async (t) => {

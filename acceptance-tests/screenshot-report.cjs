@@ -35,6 +35,41 @@ function taskGroupsByStep(document) {
   return byStep;
 }
 
+const ACTION_MEDIA_TYPE = 'application/vnd.acceptance.action+json';
+
+function stepScreenshots(attachments, stepId) {
+  const metadata = attachments.filter(attachment => attachment.mediaType === ACTION_MEDIA_TYPE)
+    .flatMap(attachment => {
+      try {
+        const body = attachment.contentEncoding === 'BASE64'
+          ? Buffer.from(attachment.body, 'base64').toString('utf8')
+          : attachment.contentEncoding === 'IDENTITY' ? attachment.body : null;
+        const action = JSON.parse(body);
+        return action && Number.isFinite(action.number) && typeof action.label === 'string'
+          && typeof action.status === 'string' ? [action] : [];
+      } catch {
+        return [];
+      }
+    });
+  const actionFiles = new Set(metadata.map(action => action.fileName).filter(Boolean));
+  const images = attachments.filter(attachment =>
+    attachment.mediaType === 'image/png' && attachment.contentEncoding === 'BASE64');
+  const imageData = image => image
+    ? { body: image.body, fileName: image.fileName || 'screenshot.png' } : null;
+  return {
+    image: imageData(images.find(image => !actionFiles.has(image.fileName))),
+    actions: metadata.map((action, index) => ({
+      id: `${stepId}-action-${index + 1}`,
+      number: action.number,
+      label: action.label,
+      status: action.status,
+      error: typeof action.error === 'string' ? action.error : '',
+      captureError: typeof action.captureError === 'string' ? action.captureError : '',
+      image: imageData(action.fileName ? images.find(image => image.fileName === action.fileName) : null),
+    })),
+  };
+}
+
 function toReportData(attempts) {
   return attempts.map((run, runIndex) => {
     const astSteps = formatterHelpers.GherkinDocumentParser.getGherkinStepMap(run.gherkinDocument);
@@ -53,10 +88,10 @@ function toReportData(attempts) {
         }
         taskGroups.get(taskGroupId).results.push(result);
       }
-      const image = (run.stepAttachments[testStep.id] || []).find(attachment =>
-        attachment.mediaType === 'image/png' && attachment.contentEncoding === 'BASE64');
+      const id = `run-${runIndex}-step-${index}`;
+      const screenshots = stepScreenshots(run.stepAttachments[testStep.id] || [], id);
       return {
-        id: `run-${runIndex}-step-${index}`,
+        id,
         number: index + 1,
         keyword: astStep.keyword.trim(),
         text: step.text,
@@ -64,7 +99,7 @@ function toReportData(attempts) {
         status: result.status,
         error: result.message || '',
         taskGroupId,
-        image: image ? { body: image.body, fileName: image.fileName || 'screenshot.png' } : null,
+        ...screenshots,
       };
     });
     return {

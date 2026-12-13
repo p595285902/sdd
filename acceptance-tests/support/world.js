@@ -22,6 +22,15 @@ class AcceptanceWorld extends World {
     this.pages = { login: new LoginPage(this), develop: new DevelopPage(this) };
   }
 
+  // Custom browser interactions (e.g. evaluated scrolling) use the same
+  // opt-in recorder as ordinary Playwright actions, with optional UI readiness.
+  async userAction(label, action, ready) {
+    if (this.screenshotRecorder) return this.screenshotRecorder.perform(label, action, ready);
+    const value = await action();
+    if (ready) await ready();
+    return value;
+  }
+
   // Resolved lazily: cucumber constructs the World even for a --dry-run,
   // where BeforeAll — and therefore the stack — has not started.
   get baseUrl() {

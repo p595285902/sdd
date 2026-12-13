@@ -15,12 +15,13 @@ function loadHooks(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'acceptance-screenshots-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const hooks = {};
-  const cucumber = Object.fromEntries(['BeforeAll', 'Before', 'AfterStep'].map((name) => [
+  const cucumber = Object.fromEntries(['BeforeAll', 'Before', 'BeforeStep', 'AfterStep'].map((name) => [
     name, (hook) => { hooks[name] = hook; },
   ]));
   vm.runInNewContext(fs.readFileSync(hookPath, 'utf8'), {
     __dirname: root,
-    require: (name) => name === '@cucumber/cucumber' ? cucumber : require(name),
+    require: (name) => name === '@cucumber/cucumber' ? cucumber
+      : require(name.startsWith('.') ? path.resolve(path.dirname(hookPath), name) : name),
   }, { filename: hookPath });
   return { hooks, root, directory: path.join(root, 'reports', 'screenshots') };
 }
@@ -148,5 +149,36 @@ test('capture errors fail the hook rather than silently losing a screenshot', as
   current.page.screenshot = async () => { throw new Error('capture failed'); };
 
   await assert.rejects(hooks.AfterStep.call(current, step('a step')), /capture failed/);
-  assert.equal(current.attachments.length, 0);
+  assert.equal(current.attachments.length, 1);
+  assert.match(current.attachments[0].data, /Screenshot capture failed: capture failed/);
+});
+
+test('action steps get child images, while subsequent action-free steps retain their screenshot', async t => {
+  const { hooks, directory } = loadHooks(t);
+  await hooks.BeforeAll();
+  const current = world();
+  current.page.goto = async () => {};
+  await hooks.Before.call(current, scenario());
+  await hooks.BeforeStep.call(current);
+  await current.page.goto('/first');
+  await current.page.goto('/second');
+  await hooks.AfterStep.call(current, step('a combined step'));
+  await hooks.BeforeStep.call(current);
+  await hooks.AfterStep.call(current, step('an assertion'));
+
+  const [folder] = fs.readdirSync(directory);
+  const files = fs.readdirSync(path.join(directory, folder));
+  assert.equal(files.length, 3);
+  assert.equal(files.filter(file => file.includes('action-')).length, 2);
+  assert.ok(files.includes('002-passed-an-assertion.png'));
+});
+
+test('a fallback capture error does not mask an already failed step', async t => {
+  const { hooks } = loadHooks(t);
+  await hooks.BeforeAll();
+  const current = world();
+  await hooks.Before.call(current, scenario());
+  current.page.screenshot = async () => { throw new Error('capture failed'); };
+  await hooks.AfterStep.call(current, step('a failed assertion', 'FAILED'));
+  assert.match(current.attachments[0].data, /capture failed/);
 });

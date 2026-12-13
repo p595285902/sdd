@@ -81,11 +81,11 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(290p
   text-transform: uppercase;
 }
 .scenario { border-top: 1px solid var(--line); padding-block: 16px 8px; }
-.scenario-heading, .task-group-heading { display: flex; align-items: baseline; gap: 8px; padding-inline: 16px; list-style: none; cursor: pointer; }
-.scenario-heading::-webkit-details-marker, .task-group-heading::-webkit-details-marker { display: none; }
-.scenario-heading:focus-visible, .task-group-heading:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.scenario-heading, .task-group-heading, .actions-heading { display: flex; align-items: baseline; gap: 8px; padding-inline: 16px; list-style: none; cursor: pointer; }
+.scenario-heading::-webkit-details-marker, .task-group-heading::-webkit-details-marker, .actions-heading::-webkit-details-marker { display: none; }
+.scenario-heading:focus-visible, .task-group-heading:focus-visible, .actions-heading:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .chevron { display: inline-block; color: var(--muted); font-size: 18px; line-height: 1; }
-.scenario[open] > .scenario-heading .chevron, .task-group[open] > .task-group-heading .chevron { transform: rotate(90deg); }
+.scenario[open] > .scenario-heading .chevron, .task-group[open] > .task-group-heading .chevron, .actions[open] > .actions-heading .chevron { transform: rotate(90deg); }
 h2, h3 { flex: 1; min-width: 0; margin: 0; font: 600 15px/1.5 var(--font-heading); overflow-wrap: anywhere; }
 .task-group { margin-block: 8px; border-top: 1px solid var(--line); }
 .task-group-heading { padding-block: 10px; background: var(--page); }
@@ -108,9 +108,15 @@ h3 { font-size: 13px; }
   cursor: pointer;
   overflow-wrap: anywhere;
 }
-.step:hover { background: var(--page); }
-.step[aria-pressed="true"] { background: var(--selection); border-block-color: var(--line); }
-.step:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.statement { position: relative; }
+.combined-step { padding-right: 44px; }
+.action-count { color: var(--muted); font: 11px/1.6 var(--font-code); white-space: nowrap; }
+.actions { margin-inline: 16px; border-left: 2px solid var(--line); }
+.actions-heading { position: absolute; top: 12px; right: 16px; padding: 0; color: var(--muted); font-size: 14px; }
+.action { width: 100%; display: grid; grid-template-columns: 2ch 5.5em minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 10px 14px; border: 0; border-block: 1px solid transparent; background: var(--surface); color: var(--ink); text-align: left; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.step:hover, .action:hover { background: var(--page); }
+.step[aria-pressed="true"], .action[aria-pressed="true"] { background: var(--selection); border-block-color: var(--line); }
+.step:focus-visible, .action:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 .number { color: var(--muted); font: 11px/1.7 var(--font-code); font-variant-numeric: tabular-nums; }
 .step .status { white-space: nowrap; }
 .step-text { min-width: 0; }
@@ -140,14 +146,16 @@ h3 { font-size: 13px; }
   </div>
 </header>
 <main>
-  <section id="steps" role="region" aria-label="Gherkin steps" aria-keyshortcuts="ArrowUp ArrowDown">
-    <p class="panel-label">Click a step or use ↑ / ↓ to select</p>
+  <section id="steps" role="region" aria-label="Gherkin steps" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
+    <p class="panel-label">↑ / ↓ select visible entries · ← collapse · → expand</p>
     <p id="no-scenarios" hidden>No scenarios were executed.</p>
     <div id="scenario-list"></div>
   </section>
   <section id="preview" role="region" aria-label="Screenshot" aria-live="polite">
     <img id="screenshot" alt="" hidden>
-    <p id="empty">Select a step to view its screenshot.</p>
+    <p id="empty">Select a step or action to view its screenshot.</p>
+    <pre id="preview-error" class="error" hidden></pre>
+    <pre id="capture-error" class="error" hidden></pre>
   </section>
 </main>
 <script type="application/json" id="report-data"><!--REPORT_DATA--></script>
@@ -170,6 +178,8 @@ const list = document.getElementById('scenario-list');
 const preview = document.getElementById('preview');
 const image = document.getElementById('screenshot');
 const empty = document.getElementById('empty');
+const previewError = document.getElementById('preview-error');
+const captureError = document.getElementById('capture-error');
 const entries = [];
 let selectedButton;
 
@@ -182,33 +192,52 @@ function element(tag, className, text) {
 
 function disclosure(className, headingTag, title, result) {
   const group = element('details', className);
-  group.open = true;
+  group.open = className !== 'actions';
   const heading = element('summary', className + '-heading');
   const chevron = element('span', 'chevron', '›');
   chevron.setAttribute('aria-hidden', 'true');
-  const status = element('span', 'status', result);
-  status.dataset.status = result;
-  heading.append(chevron, element(headingTag, '', title), status);
+  heading.append(chevron, element(headingTag, '', title));
+  if (result) {
+    const status = element('span', 'status', result);
+    status.dataset.status = result;
+    heading.append(status);
+  }
   group.append(heading);
   return group;
 }
 
+function visible(entry) {
+  return entry.group.open && (!entry.taskGroup || entry.taskGroup.open)
+    && (!entry.action || entry.actionsGroup.open);
+}
+
+function previewItem(entry) {
+  if (entry.action) return entry.action;
+  const last = entry.step.actions.at(-1);
+  return last ? { ...entry.step, image: last.image, captureError: last.captureError } : entry.step;
+}
+
 function select(entry) {
-  entry.group.open = true;
-  if (entry.taskGroup) entry.taskGroup.open = true;
+  const item = previewItem(entry);
   if (selectedButton) selectedButton.setAttribute('aria-pressed', 'false');
   selectedButton = entry.button;
   selectedButton.setAttribute('aria-pressed', 'true');
   image.hidden = true;
   image.removeAttribute('src');
-  empty.hidden = Boolean(entry.step.image);
-  if (entry.step.image) {
-    image.alt = entry.scenario.name + ': ' + entry.step.keyword + ' ' + entry.step.text;
-    image.src = 'data:image/png;base64,' + entry.step.image.body;
+  empty.hidden = Boolean(item.image);
+  if (item.image) {
+    image.alt = entry.scenario.name + ': ' + entry.step.keyword + ' ' + entry.step.text
+      + (entry.action ? ' · Action ' + item.number + ': ' + item.label : '');
+    image.src = 'data:image/png;base64,' + item.image.body;
     image.hidden = false;
   } else {
-    empty.textContent = 'No screenshot for this ' + entry.step.status.toLowerCase() + ' step.';
+    empty.textContent = 'No screenshot for this ' + item.status.toLowerCase()
+      + (entry.action ? ' action.' : ' step.');
   }
+  previewError.textContent = item.error;
+  previewError.hidden = !item.error;
+  captureError.textContent = item.captureError ? 'Screenshot capture failed: ' + item.captureError : '';
+  captureError.hidden = !item.captureError;
   preview.scrollTop = 0;
 }
 
@@ -248,30 +277,92 @@ for (const scenario of scenarios) {
     const entry = { button, step, scenario, group, taskGroup };
     entries.push(entry);
     button.addEventListener('click', () => select(entry));
-    parent.append(button);
-    if (step.error) parent.append(element('pre', 'error', step.error));
+    const statement = element('div', 'statement');
+    statement.append(button);
+    if (step.error) statement.append(element('pre', 'error', step.error));
+    if (step.actions.length > 1) {
+      button.classList.add('combined-step');
+      text.append(document.createTextNode(' '), element('span', 'action-count', step.actions.length + ' actions'));
+      const actionsGroup = disclosure('actions', 'span', '');
+      const heading = actionsGroup.firstElementChild;
+      heading.replaceChildren(heading.firstElementChild);
+      heading.setAttribute('aria-label', 'User actions for ' + step.keyword + ' ' + step.text);
+      actionsGroup.id = step.id + '-actions';
+      entry.actionsGroup = actionsGroup;
+      button.setAttribute('aria-expanded', 'false');
+      actionsGroup.addEventListener('toggle', () => {
+        button.setAttribute('aria-expanded', String(actionsGroup.open));
+      });
+      for (const action of step.actions) {
+        const actionButton = element('button', 'action');
+        actionButton.type = 'button';
+        actionButton.id = action.id;
+        actionButton.setAttribute('aria-pressed', 'false');
+        actionButton.setAttribute('aria-controls', 'preview');
+        actionButton.title = scenario.uri + ':' + step.line;
+        const result = element('span', 'status', action.status);
+        result.dataset.status = action.status;
+        actionButton.append(element('span', 'number', String(action.number).padStart(2, '0')),
+          result, element('span', 'step-text', action.label));
+        const actionEntry = { button: actionButton, step, action, scenario, group, taskGroup, actionsGroup };
+        entries.push(actionEntry);
+        actionButton.addEventListener('click', () => select(actionEntry));
+        actionsGroup.append(actionButton);
+      }
+      statement.append(actionsGroup);
+    }
+    parent.append(statement);
   }
   list.append(group);
 }
-const count = entries.filter(entry => entry.step.image).length;
+const steps = scenarios.flatMap(scenario => scenario.steps);
+const count = steps.reduce((total, step) => total + Number(Boolean(step.image))
+  + step.actions.filter(action => action.image).length, 0);
+const actionCount = steps.reduce((total, step) => total + step.actions.length, 0);
 const taskGroupCount = scenarios.reduce((count, scenario) => count + scenario.taskGroups.length, 0);
 document.getElementById('summary').textContent = scenarios.length + ' scenario runs · '
-  + (taskGroupCount ? taskGroupCount + ' task groups · ' : '') + entries.length + ' steps · ' + count + ' screenshots';
+  + (taskGroupCount ? taskGroupCount + ' task groups · ' : '') + steps.length + ' steps · '
+  + (actionCount ? actionCount + ' actions · ' : '') + count + ' screenshots';
 document.getElementById('no-scenarios').hidden = scenarios.length > 0;
-const initial = entries.find(entry => entry.step.image) || entries[0];
+const initial = entries.find(entry => visible(entry) && previewItem(entry).image) || entries.find(visible);
 if (initial) select(initial);
-document.addEventListener('keydown', event => {
-  if (!['ArrowUp', 'ArrowDown'].includes(event.key) || !entries.length
-    || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.target instanceof HTMLElement && (event.target.isContentEditable
-    || event.target.matches('input, textarea, select'))) return;
-  event.preventDefault();
-  const index = entries.findIndex(entry => entry.button === selectedButton);
-  const next = Math.max(0, Math.min(entries.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)));
-  const entry = entries[next];
+function focusEntry(entry) {
   select(entry);
   entry.button.focus({ preventScroll: true });
   entry.button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+document.addEventListener('keydown', event => {
+  if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)
+    || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target instanceof HTMLElement && (event.target.isContentEditable
+    || event.target.matches('input, textarea, select'))) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    const summary = event.target instanceof Element ? event.target.closest('summary') : null;
+    if (summary && list.contains(summary)) {
+      event.preventDefault();
+      summary.parentElement.open = event.key === 'ArrowRight';
+      return;
+    }
+    const entry = entries.find(entry => entry.button === document.activeElement)
+      || entries.find(entry => entry.button === selectedButton);
+    if (!entry || !visible(entry)) return;
+    const group = entry.actionsGroup || entry.taskGroup || entry.group;
+    event.preventDefault();
+    group.open = event.key === 'ArrowRight';
+    if (event.key === 'ArrowLeft') {
+      if (entry.action) focusEntry(entries.find(parent => !parent.action && parent.step === entry.step));
+      else if (!entry.actionsGroup) group.firstElementChild.focus();
+    }
+    return;
+  }
+  const available = entries.filter(visible);
+  if (!available.length) return;
+  event.preventDefault();
+  const index = entries.findIndex(entry => entry.button === selectedButton);
+  const next = event.key === 'ArrowDown'
+    ? entries.find((entry, i) => i > index && visible(entry)) || available.at(-1)
+    : entries.findLast((entry, i) => i < index && visible(entry)) || available[0];
+  focusEntry(next);
 });
 image.addEventListener('error', () => {
   image.hidden = true;

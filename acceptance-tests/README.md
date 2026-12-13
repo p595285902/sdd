@@ -28,7 +28,7 @@ npm --prefix acceptance-tests test                 # effective spec: source of t
 npm --prefix acceptance-tests run test:specs       # source-of-truth-only regression run
 npm --prefix acceptance-tests run lint:specs       # extract, then gherkin-lint the extracted specs
 
-npm --prefix acceptance-tests run test:screenshots # effective spec, with a screenshot after every executed step
+npm --prefix acceptance-tests run test:screenshots # effective spec, with a screenshot after every user action
 npm --prefix acceptance-tests run test:screenshots -- --name "Develop desktop happy path"
 npm --prefix acceptance-tests run test:infra       # screenshot/report regression tests (Chromium, no Docker)
 
@@ -44,6 +44,7 @@ healthy.
 
 The HTML report is always written to
 `acceptance-tests/reports/cucumber-report.html`.
+Screenshot runs also write `acceptance-tests/reports/screenshot-report.html`
 
 ## Layout
 
@@ -52,8 +53,8 @@ The HTML report is always written to
 - `support/app-lifecycle.js` — Compose stack lifecycle (unique project, free
   port, migrations, health poll, teardown).
 - `support/hooks.js` — one browser per suite, one fresh context per scenario.
-- `screenshot-hooks.cjs` — opt-in step captures and cleanup; loaded only by
-  `test:screenshots`.
+- `screenshot-hooks.cjs`, `screenshot-actions.cjs` — opt-in per-action captures,
+  step-level fallback, and cleanup; loaded only by `test:screenshots`.
 - `screenshot-formatter.cjs`, `screenshot-report.cjs`, `screenshot-report.html`
   — opt-in two-panel report, data mapping, and offline HTML template.
 - `tests/` — test-infrastructure and report UI regression tests.
