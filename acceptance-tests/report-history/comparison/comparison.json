@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "id": "6f9794d679019f16130fda6004d6a8e919a7a6931497855792aacbb308013c47",
-  "createdAt": "2026-12-14T15:51:05.694Z",
+  "id": "7a163b0832ff17b174a35b46c9c75afd7a0f42425cbb05717b3f86dc1c6bbbd8",
+  "createdAt": "2026-12-14T20:04:50.453Z",
   "baselineDigest": null,
-  "candidateDigest": "278c3bfec5a9608cb6df3f6f6117dc64025d5fa700cc4a8c1af402c869f8b1c7",
+  "candidateDigest": "482d37b63ecae11288f7bf636ebb29b1fc971f3aefc8a29e9bed24af06d2147b",
   "baselineFinishedAt": null,
-  "candidateFinishedAt": "2026-12-13T01:43:46.490Z",
+  "candidateFinishedAt": "2026-12-14T19:57:24.413Z",
   "approvedAt": null,
   "scenarios": [
     {
@@ -109,7 +109,7 @@
               "before": null,
               "after": {
                 "number": 2,
-                "label": "Fill \"email-input\" \"acceptance-a0deec44-7d25-4dfc-b48f-eb2b200ec496@example.com\""
+                "label": "Fill \"email-input\" \"acceptance-1da1e3ff-82a9-47f7-9701-b5c0a5c07250@example.com\""
               }
             },
             {
@@ -744,7 +744,7 @@
               "before": null,
               "after": {
                 "number": 2,
-                "label": "Fill \"email-input\" \"acceptance-a0deec44-7d25-4dfc-b48f-eb2b200ec496@example.com\""
+                "label": "Fill \"email-input\" \"acceptance-1da1e3ff-82a9-47f7-9701-b5c0a5c07250@example.com\""
               }
             },
             {
@@ -966,9 +966,20 @@
           "label": "Given the user is using a desktop browser",
           "beforeLabel": null,
           "afterLabel": "Given the user is using a desktop browser",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "keyword": "Given",
+              "text": "the user is using a desktop browser",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
             "file": "screenshots/after/99db2a93b06fa1bf617f5c495e02dcf6c0b76961108491217e2cf4fed8699d35.png",
+            "sha256": "99db2a93b06fa1bf617f5c495e02dcf6c0b76961108491217e2cf4fed8699d35",
             "width": 1440,
             "height": 900
           }
@@ -978,21 +989,55 @@
           "label": "Given the user is signed in → Navigate to \"/login\"",
           "beforeLabel": null,
           "afterLabel": "Given the user is signed in → Navigate to \"/login\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "keyword": "Given",
+              "text": "the user is signed in",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Navigate to \"/login\""
+            }
+          },
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
         },
         {
           "change": "added",
-          "label": "Given the user is signed in → Fill \"email-input\" \"acceptance-a0deec44-7d25-4dfc-b48f-eb2b200ec496@example.com\"",
+          "label": "Given the user is signed in → Fill \"email-input\" \"acceptance-1da1e3ff-82a9-47f7-9701-b5c0a5c07250@example.com\"",
           "beforeLabel": null,
-          "afterLabel": "Given the user is signed in → Fill \"email-input\" \"acceptance-a0deec44-7d25-4dfc-b48f-eb2b200ec496@example.com\"",
+          "afterLabel": "Given the user is signed in → Fill \"email-input\" \"acceptance-1da1e3ff-82a9-47f7-9701-b5c0a5c07250@example.com\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "keyword": "Given",
+              "text": "the user is signed in",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Fill \"email-input\" \"acceptance-1da1e3ff-82a9-47f7-9701-b5c0a5c07250@example.com\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/317c054e0426c099739c07b20f9604d14626a450e3b212cfa664d9c1eb347b0d.png",
+            "file": "screenshots/after/f31ca00adb001d8c5ca8536c0fff5c60d9ea5eff431ecc728f480e3c62948c10.png",
+            "sha256": "f31ca00adb001d8c5ca8536c0fff5c60d9ea5eff431ecc728f480e3c62948c10",
             "width": 1440,
             "height": 900
           }
@@ -1002,9 +1047,26 @@
           "label": "Given the user is signed in → Fill \"password-input\" \"[redacted]\"",
           "beforeLabel": null,
           "afterLabel": "Given the user is signed in → Fill \"password-input\" \"[redacted]\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "keyword": "Given",
+              "text": "the user is signed in",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "label": "Fill \"password-input\" \"[redacted]\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/dda634ee51be15c2d0886627219045632ad4cde8b89b8caa822daf9e20316633.png",
+            "file": "screenshots/after/2275ed5d8214d637b67dbb9307565d3939f77824684b8a09f1e36b64d0fb21e6.png",
+            "sha256": "2275ed5d8214d637b67dbb9307565d3939f77824684b8a09f1e36b64d0fb21e6",
             "width": 1440,
             "height": 900
           }
@@ -1014,9 +1076,26 @@
           "label": "Given the user is signed in → Click \"Log In\"",
           "beforeLabel": null,
           "afterLabel": "Given the user is signed in → Click \"Log In\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "keyword": "Given",
+              "text": "the user is signed in",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 4,
+              "label": "Click \"Log In\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/7d28cc0920666ba14ee49d1476e6b37015de339e21d7ded600ea91422499be64.png",
+            "file": "screenshots/after/220ebe778bb841cab75c86d7b3a07e9c3cf99af58b3666386e8bbae25eb0b55a.png",
+            "sha256": "220ebe778bb841cab75c86d7b3a07e9c3cf99af58b3666386e8bbae25eb0b55a",
             "width": 1440,
             "height": 900
           }
@@ -1026,9 +1105,20 @@
           "label": "Given the user has 23 chats in stable latest-user-message order",
           "beforeLabel": null,
           "afterLabel": "Given the user has 23 chats in stable latest-user-message order",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "keyword": "Given",
+              "text": "the user has 23 chats in stable latest-user-message order",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/9b6541882850f7df6174ba53946195605fda179e93e472dc88b3166631b8f491.png",
+            "file": "screenshots/after/7d792f41a5ccd5950a15d182ff6ee53fd0693200696315405c85651258660a52.png",
+            "sha256": "7d792f41a5ccd5950a15d182ff6ee53fd0693200696315405c85651258660a52",
             "width": 1440,
             "height": 900
           }
@@ -1038,9 +1128,20 @@
           "label": "Given the newest existing chat is titled \"Recent chat\"",
           "beforeLabel": null,
           "afterLabel": "Given the newest existing chat is titled \"Recent chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 4,
+              "keyword": "Given",
+              "text": "the newest existing chat is titled \"Recent chat\"",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/9b6541882850f7df6174ba53946195605fda179e93e472dc88b3166631b8f491.png",
+            "file": "screenshots/after/7d792f41a5ccd5950a15d182ff6ee53fd0693200696315405c85651258660a52.png",
+            "sha256": "7d792f41a5ccd5950a15d182ff6ee53fd0693200696315405c85651258660a52",
             "width": 1440,
             "height": 900
           }
@@ -1050,9 +1151,20 @@
           "label": "Given the user has a chat titled \"Recent chat\" with a saved conversation",
           "beforeLabel": null,
           "afterLabel": "Given the user has a chat titled \"Recent chat\" with a saved conversation",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 5,
+              "keyword": "Given",
+              "text": "the user has a chat titled \"Recent chat\" with a saved conversation",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/9b6541882850f7df6174ba53946195605fda179e93e472dc88b3166631b8f491.png",
+            "file": "screenshots/after/7d792f41a5ccd5950a15d182ff6ee53fd0693200696315405c85651258660a52.png",
+            "sha256": "7d792f41a5ccd5950a15d182ff6ee53fd0693200696315405c85651258660a52",
             "width": 1440,
             "height": 900
           }
@@ -1062,9 +1174,26 @@
           "label": "When the user opens the Develop page → Navigate to \"/develop\"",
           "beforeLabel": null,
           "afterLabel": "When the user opens the Develop page → Navigate to \"/develop\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 6,
+              "keyword": "When",
+              "text": "the user opens the Develop page",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Navigate to \"/develop\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/50bd5a69a11681b7b35a24146be4af1940647a12ab53b6603aec2e6b40aa7a29.png",
+            "file": "screenshots/after/daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4.png",
+            "sha256": "daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4",
             "width": 1440,
             "height": 900
           }
@@ -1074,9 +1203,20 @@
           "label": "Then chat history is on the left and the conversation is in the middle",
           "beforeLabel": null,
           "afterLabel": "Then chat history is on the left and the conversation is in the middle",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 7,
+              "keyword": "Then",
+              "text": "chat history is on the left and the conversation is in the middle",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/50bd5a69a11681b7b35a24146be4af1940647a12ab53b6603aec2e6b40aa7a29.png",
+            "file": "screenshots/after/daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4.png",
+            "sha256": "daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4",
             "width": 1440,
             "height": 900
           }
@@ -1086,9 +1226,20 @@
           "label": "Then the empty context panel is on the right",
           "beforeLabel": null,
           "afterLabel": "Then the empty context panel is on the right",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 8,
+              "keyword": "Then",
+              "text": "the empty context panel is on the right",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/50bd5a69a11681b7b35a24146be4af1940647a12ab53b6603aec2e6b40aa7a29.png",
+            "file": "screenshots/after/daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4.png",
+            "sha256": "daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4",
             "width": 1440,
             "height": 900
           }
@@ -1098,9 +1249,20 @@
           "label": "Then the user sees the new chat view",
           "beforeLabel": null,
           "afterLabel": "Then the user sees the new chat view",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 9,
+              "keyword": "Then",
+              "text": "the user sees the new chat view",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/50bd5a69a11681b7b35a24146be4af1940647a12ab53b6603aec2e6b40aa7a29.png",
+            "file": "screenshots/after/daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4.png",
+            "sha256": "daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4",
             "width": 1440,
             "height": 900
           }
@@ -1110,9 +1272,20 @@
           "label": "Then chat history shows the latest 10 chats in stable order without duplicates",
           "beforeLabel": null,
           "afterLabel": "Then chat history shows the latest 10 chats in stable order without duplicates",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 10,
+              "keyword": "Then",
+              "text": "chat history shows the latest 10 chats in stable order without duplicates",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/50bd5a69a11681b7b35a24146be4af1940647a12ab53b6603aec2e6b40aa7a29.png",
+            "file": "screenshots/after/daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4.png",
+            "sha256": "daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4",
             "width": 1440,
             "height": 900
           }
@@ -1122,9 +1295,26 @@
           "label": "When the user scrolls to the end of chat history → Scroll to end of chat history",
           "beforeLabel": null,
           "afterLabel": "When the user scrolls to the end of chat history → Scroll to end of chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 11,
+              "keyword": "When",
+              "text": "the user scrolls to the end of chat history",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Scroll to end of chat history"
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/cdb0b927dd939a8b7ec0cf11a7c47696bf4caa599bd0c052c6836d46e7f1e1b4.png",
+            "file": "screenshots/after/666acde83ebe0fe9c696bd5441b40dfca5a45e36a9233cc12b0a032ada7c835d.png",
+            "sha256": "666acde83ebe0fe9c696bd5441b40dfca5a45e36a9233cc12b0a032ada7c835d",
             "width": 1440,
             "height": 900
           }
@@ -1134,9 +1324,20 @@
           "label": "Then chat history shows the latest 20 chats in stable order without duplicates",
           "beforeLabel": null,
           "afterLabel": "Then chat history shows the latest 20 chats in stable order without duplicates",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 12,
+              "keyword": "Then",
+              "text": "chat history shows the latest 20 chats in stable order without duplicates",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/cdb0b927dd939a8b7ec0cf11a7c47696bf4caa599bd0c052c6836d46e7f1e1b4.png",
+            "file": "screenshots/after/666acde83ebe0fe9c696bd5441b40dfca5a45e36a9233cc12b0a032ada7c835d.png",
+            "sha256": "666acde83ebe0fe9c696bd5441b40dfca5a45e36a9233cc12b0a032ada7c835d",
             "width": 1440,
             "height": 900
           }
@@ -1146,9 +1347,26 @@
           "label": "When the user scrolls to the end of chat history → Scroll to end of chat history",
           "beforeLabel": null,
           "afterLabel": "When the user scrolls to the end of chat history → Scroll to end of chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 13,
+              "keyword": "When",
+              "text": "the user scrolls to the end of chat history",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Scroll to end of chat history"
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/b70a663e2045c11a8ce7caa35c4a290dcfd6afc69afe2cfdf341cec7ac4473be.png",
+            "file": "screenshots/after/2b93fc186a067513b2296178d02fd42e5b81b80be897e6e9b893a702c2969db0.png",
+            "sha256": "2b93fc186a067513b2296178d02fd42e5b81b80be897e6e9b893a702c2969db0",
             "width": 1440,
             "height": 900
           }
@@ -1158,9 +1376,26 @@
           "label": "Then chat history shows all 23 chats without duplicates and no further page is requested → Scroll to end of chat history",
           "beforeLabel": null,
           "afterLabel": "Then chat history shows all 23 chats without duplicates and no further page is requested → Scroll to end of chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 14,
+              "keyword": "Then",
+              "text": "chat history shows all 23 chats without duplicates and no further page is requested",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Scroll to end of chat history"
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/e4f719accb137ed95ac2c243aa4fcefa688ab82281409766c4aded2213de56b4.png",
+            "file": "screenshots/after/bd1e6fdd0b1568db0909cc5a470bd988a439f244af803cf0186161fd9d1cecf5.png",
+            "sha256": "bd1e6fdd0b1568db0909cc5a470bd988a439f244af803cf0186161fd9d1cecf5",
             "width": 1440,
             "height": 900
           }
@@ -1170,9 +1405,26 @@
           "label": "When the user selects the chat titled \"Recent chat\" → Click \"history-chat (Recent chat)\"",
           "beforeLabel": null,
           "afterLabel": "When the user selects the chat titled \"Recent chat\" → Click \"history-chat (Recent chat)\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 15,
+              "keyword": "When",
+              "text": "the user selects the chat titled \"Recent chat\"",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"history-chat (Recent chat)\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/44d4d78160cac41d457360a80725b4bfecfce747b34fcc62c7260e90d0b6d030.png",
+            "file": "screenshots/after/aca077fea7f17a590cadc6ec69ae59b21c9086d39c84ac90e1452e99deb2f27e.png",
+            "sha256": "aca077fea7f17a590cadc6ec69ae59b21c9086d39c84ac90e1452e99deb2f27e",
             "width": 1440,
             "height": 900
           }
@@ -1182,9 +1434,20 @@
           "label": "Then the user sees that chat's saved conversation",
           "beforeLabel": null,
           "afterLabel": "Then the user sees that chat's saved conversation",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 16,
+              "keyword": "Then",
+              "text": "the user sees that chat's saved conversation",
+              "group": "Desktop layout and history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/44d4d78160cac41d457360a80725b4bfecfce747b34fcc62c7260e90d0b6d030.png",
+            "file": "screenshots/after/aca077fea7f17a590cadc6ec69ae59b21c9086d39c84ac90e1452e99deb2f27e.png",
+            "sha256": "aca077fea7f17a590cadc6ec69ae59b21c9086d39c84ac90e1452e99deb2f27e",
             "width": 1440,
             "height": 900
           }
@@ -1194,9 +1457,26 @@
           "label": "When the user submits \"Reply in Markdown\" using the send icon → Fill \"Message\" \"Reply in Markdown\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Reply in Markdown\" using the send icon → Fill \"Message\" \"Reply in Markdown\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 17,
+              "keyword": "When",
+              "text": "the user submits \"Reply in Markdown\" using the send icon",
+              "group": "Send and streamed Markdown"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"Reply in Markdown\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/e39cf2aca4427d5fe947fca2cf9e0a2faac72e19d1f9f221bcb10676b379f701.png",
+            "file": "screenshots/after/918fb51bb3be2e2eccdee5469e79a45c631e5c8d5ebf72250e7ec04990811a88.png",
+            "sha256": "918fb51bb3be2e2eccdee5469e79a45c631e5c8d5ebf72250e7ec04990811a88",
             "width": 1440,
             "height": 900
           }
@@ -1206,9 +1486,26 @@
           "label": "When the user submits \"Reply in Markdown\" using the send icon → Click \"Send message\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Reply in Markdown\" using the send icon → Click \"Send message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 17,
+              "keyword": "When",
+              "text": "the user submits \"Reply in Markdown\" using the send icon",
+              "group": "Send and streamed Markdown"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Send message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/30723acb2f0dd0389a15a10f6e8e247a84eba13800909823b4b35df38aa8ac85.png",
+            "file": "screenshots/after/cd673b0ad92b5eac109ad94a279fd5b1239e030eff32d93702ca6e35ccb347f6.png",
+            "sha256": "cd673b0ad92b5eac109ad94a279fd5b1239e030eff32d93702ca6e35ccb347f6",
             "width": 1440,
             "height": 900
           }
@@ -1218,9 +1515,20 @@
           "label": "Then the submitted user message is aligned on the right",
           "beforeLabel": null,
           "afterLabel": "Then the submitted user message is aligned on the right",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 18,
+              "keyword": "Then",
+              "text": "the submitted user message is aligned on the right",
+              "group": "Send and streamed Markdown"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/cd801439c485d5cac98fbacabd523c86f237ca2931606765b5d945fd9ef68344.png",
+            "file": "screenshots/after/a41e1d9dbd32a5d6d3aa60dfcfeb34cc19ce3a4435960f4be3f7f5af9f864b33.png",
+            "sha256": "a41e1d9dbd32a5d6d3aa60dfcfeb34cc19ce3a4435960f4be3f7f5af9f864b33",
             "width": 1440,
             "height": 900
           }
@@ -1230,9 +1538,20 @@
           "label": "Then one response grows on the left with \"# header\", \"2nd message\", and \"## small header\" in that order over two seconds",
           "beforeLabel": null,
           "afterLabel": "Then one response grows on the left with \"# header\", \"2nd message\", and \"## small header\" in that order over two seconds",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 19,
+              "keyword": "Then",
+              "text": "one response grows on the left with \"# header\", \"2nd message\", and \"## small header\" in that order over two seconds",
+              "group": "Send and streamed Markdown"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/b487651ce698e7e3be35ff6ee24485ab89996b3d516dcee831e895d8132df747.png",
+            "file": "screenshots/after/2869240c8077526d4bd9a5afdb0d913ecc1df306de5922415b4722d5dff5b10f.png",
+            "sha256": "2869240c8077526d4bd9a5afdb0d913ecc1df306de5922415b4722d5dff5b10f",
             "width": 1440,
             "height": 900
           }
@@ -1242,9 +1561,20 @@
           "label": "Then the response renders \"header\" as a level-one heading, \"2nd message\" as a paragraph, and \"small header\" as a level-two heading",
           "beforeLabel": null,
           "afterLabel": "Then the response renders \"header\" as a level-one heading, \"2nd message\" as a paragraph, and \"small header\" as a level-two heading",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 20,
+              "keyword": "Then",
+              "text": "the response renders \"header\" as a level-one heading, \"2nd message\" as a paragraph, and \"small header\" as a level-two heading",
+              "group": "Send and streamed Markdown"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/b487651ce698e7e3be35ff6ee24485ab89996b3d516dcee831e895d8132df747.png",
+            "file": "screenshots/after/2869240c8077526d4bd9a5afdb0d913ecc1df306de5922415b4722d5dff5b10f.png",
+            "sha256": "2869240c8077526d4bd9a5afdb0d913ecc1df306de5922415b4722d5dff5b10f",
             "width": 1440,
             "height": 900
           }
@@ -1254,9 +1584,20 @@
           "label": "Then the chat titled \"Recent chat\" is first in chat history",
           "beforeLabel": null,
           "afterLabel": "Then the chat titled \"Recent chat\" is first in chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 21,
+              "keyword": "Then",
+              "text": "the chat titled \"Recent chat\" is first in chat history",
+              "group": "Send and streamed Markdown"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/b487651ce698e7e3be35ff6ee24485ab89996b3d516dcee831e895d8132df747.png",
+            "file": "screenshots/after/2869240c8077526d4bd9a5afdb0d913ecc1df306de5922415b4722d5dff5b10f.png",
+            "sha256": "2869240c8077526d4bd9a5afdb0d913ecc1df306de5922415b4722d5dff5b10f",
             "width": 1440,
             "height": 900
           }
@@ -1266,9 +1607,26 @@
           "label": "When the user clicks \"New Chat\" → Click \"New Chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user clicks \"New Chat\" → Click \"New Chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 22,
+              "keyword": "When",
+              "text": "the user clicks \"New Chat\"",
+              "group": "New chat and title"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"New Chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/308ecfe089086ea994cbde99b992a128f1b36435d028927c81ae4195f091aaa1.png",
+            "file": "screenshots/after/7aee901c9c233953b58e016442703c4cd15828e2e73c9a5afe060585162f848d.png",
+            "sha256": "7aee901c9c233953b58e016442703c4cd15828e2e73c9a5afe060585162f848d",
             "width": 1440,
             "height": 900
           }
@@ -1278,9 +1636,20 @@
           "label": "Then the user sees the new chat view without creating a saved chat",
           "beforeLabel": null,
           "afterLabel": "Then the user sees the new chat view without creating a saved chat",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 23,
+              "keyword": "Then",
+              "text": "the user sees the new chat view without creating a saved chat",
+              "group": "New chat and title"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/815ac470263a4e702a1e58c93e34a42e03024d7e61025f4f8bfaec4136aa4c0e.png",
+            "file": "screenshots/after/badfcef616fd13c4d432f663a4ce548669683a2f422528b5ba0c672465156286.png",
+            "sha256": "badfcef616fd13c4d432f663a4ce548669683a2f422528b5ba0c672465156286",
             "width": 1440,
             "height": 900
           }
@@ -1290,9 +1659,26 @@
           "label": "When the user types \"Build streaming chat today\" into the composer → Fill \"Message\" \"Build streaming chat today\"",
           "beforeLabel": null,
           "afterLabel": "When the user types \"Build streaming chat today\" into the composer → Fill \"Message\" \"Build streaming chat today\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 24,
+              "keyword": "When",
+              "text": "the user types \"Build streaming chat today\" into the composer",
+              "group": "New chat and title"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"Build streaming chat today\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/f49760492d7332d20f15f19ca3db48564212543ffdf184b5d357b3468a1a19cd.png",
+            "file": "screenshots/after/1fab1781e3ad29fd73e0aaf3581818c09667f2687698c8ecebaff1ef4c3b2d76.png",
+            "sha256": "1fab1781e3ad29fd73e0aaf3581818c09667f2687698c8ecebaff1ef4c3b2d76",
             "width": 1440,
             "height": 900
           }
@@ -1302,9 +1688,20 @@
           "label": "Then no new chat has been added to chat history",
           "beforeLabel": null,
           "afterLabel": "Then no new chat has been added to chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 25,
+              "keyword": "Then",
+              "text": "no new chat has been added to chat history",
+              "group": "New chat and title"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/6fb6dc998d9e4a07bcdea4ceb47b6f55d1c4bc7a045e93ccdcfe2580e34e647f.png",
+            "file": "screenshots/after/af2725c1a7a5c941f301cc167973fdb2c88671ca4b4780a2e89d609e14add61a.png",
+            "sha256": "af2725c1a7a5c941f301cc167973fdb2c88671ca4b4780a2e89d609e14add61a",
             "width": 1440,
             "height": 900
           }
@@ -1314,9 +1711,26 @@
           "label": "When the user submits the composer using Enter → Press \"Message\" \"Enter\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits the composer using Enter → Press \"Message\" \"Enter\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 26,
+              "keyword": "When",
+              "text": "the user submits the composer using Enter",
+              "group": "New chat and title"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Press \"Message\" \"Enter\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/85737909cbbbf72374463d6a5825e033c074839624e9b660516f5e51df85cb2c.png",
+            "file": "screenshots/after/d598563abbaaa8a7304e8a8271e7b4db6b553e978f5b4453103031f1bcbd7608.png",
+            "sha256": "d598563abbaaa8a7304e8a8271e7b4db6b553e978f5b4453103031f1bcbd7608",
             "width": 1440,
             "height": 900
           }
@@ -1326,9 +1740,20 @@
           "label": "Then exactly one new chat titled \"Build streaming chat\" appears first in chat history",
           "beforeLabel": null,
           "afterLabel": "Then exactly one new chat titled \"Build streaming chat\" appears first in chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 27,
+              "keyword": "Then",
+              "text": "exactly one new chat titled \"Build streaming chat\" appears first in chat history",
+              "group": "New chat and title"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/33d7a403dbe2fd34f5b764614cd33258ebfafd0cfbe7ddaf62a69b829d10a68d.png",
+            "file": "screenshots/after/4ca4489cc08f345edbda1092b6a3b8d0743d72a43052ec9db4c609a8ddcf6480.png",
+            "sha256": "4ca4489cc08f345edbda1092b6a3b8d0743d72a43052ec9db4c609a8ddcf6480",
             "width": 1440,
             "height": 900
           }
@@ -1338,9 +1763,20 @@
           "label": "When the response finishes",
           "beforeLabel": null,
           "afterLabel": "When the response finishes",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 28,
+              "keyword": "When",
+              "text": "the response finishes",
+              "group": "New chat and title"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/ec846876d32bf71604e5da61d2297d8c613533ec19218b643f2dde0711031b40.png",
+            "file": "screenshots/after/916ffec40962f7979501ffca596e4db0f81f25380e19e464106f0e527dc29c79.png",
+            "sha256": "916ffec40962f7979501ffca596e4db0f81f25380e19e464106f0e527dc29c79",
             "width": 1440,
             "height": 900
           }
@@ -1350,9 +1786,26 @@
           "label": "When the user renames the current chat to \"Renamed chat\" → Click \"Rename chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user renames the current chat to \"Renamed chat\" → Click \"Rename chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 29,
+              "keyword": "When",
+              "text": "the user renames the current chat to \"Renamed chat\"",
+              "group": "Rename"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Rename chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/e21b9f88de2f8870c99a56eec58c471b3ae169e2b5952fecedf9e217a3a209b6.png",
+            "file": "screenshots/after/b769aaf7322e1e2d1ac3bda800a4e8b94f07034caf66c1544bede42df89be30f.png",
+            "sha256": "b769aaf7322e1e2d1ac3bda800a4e8b94f07034caf66c1544bede42df89be30f",
             "width": 1440,
             "height": 900
           }
@@ -1362,9 +1815,26 @@
           "label": "When the user renames the current chat to \"Renamed chat\" → Fill \"Title\" \"Renamed chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user renames the current chat to \"Renamed chat\" → Fill \"Title\" \"Renamed chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 29,
+              "keyword": "When",
+              "text": "the user renames the current chat to \"Renamed chat\"",
+              "group": "Rename"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Fill \"Title\" \"Renamed chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/943a1351e1e92cb308bfa999a94ce27f5d021f12806dc81c0bf6fc6c7dd2b836.png",
+            "file": "screenshots/after/7f54cc1075512021710df1a610c05f1fd46be0344dd9e704d1a0d5fb279b4447.png",
+            "sha256": "7f54cc1075512021710df1a610c05f1fd46be0344dd9e704d1a0d5fb279b4447",
             "width": 1440,
             "height": 900
           }
@@ -1374,9 +1844,26 @@
           "label": "When the user renames the current chat to \"Renamed chat\" → Click \"Save title\"",
           "beforeLabel": null,
           "afterLabel": "When the user renames the current chat to \"Renamed chat\" → Click \"Save title\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 29,
+              "keyword": "When",
+              "text": "the user renames the current chat to \"Renamed chat\"",
+              "group": "Rename"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "label": "Click \"Save title\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/6551917e3c5e26c2227de3354dab13ed930daf2d2e4cb6bc8c0e81079481a074.png",
+            "file": "screenshots/after/06c3049d0084be8f30df0c655d7782f98c2bb2fde585491036074821daf8ab8a.png",
+            "sha256": "06c3049d0084be8f30df0c655d7782f98c2bb2fde585491036074821daf8ab8a",
             "width": 1440,
             "height": 900
           }
@@ -1386,9 +1873,20 @@
           "label": "Then chat history shows \"Renamed chat\" in the same position",
           "beforeLabel": null,
           "afterLabel": "Then chat history shows \"Renamed chat\" in the same position",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 30,
+              "keyword": "Then",
+              "text": "chat history shows \"Renamed chat\" in the same position",
+              "group": "Rename"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/6551917e3c5e26c2227de3354dab13ed930daf2d2e4cb6bc8c0e81079481a074.png",
+            "file": "screenshots/after/06c3049d0084be8f30df0c655d7782f98c2bb2fde585491036074821daf8ab8a.png",
+            "sha256": "06c3049d0084be8f30df0c655d7782f98c2bb2fde585491036074821daf8ab8a",
             "width": 1440,
             "height": 900
           }
@@ -1398,9 +1896,26 @@
           "label": "When the user submits \"Second message\" using the send icon → Fill \"Message\" \"Second message\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Second message\" using the send icon → Fill \"Message\" \"Second message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 31,
+              "keyword": "When",
+              "text": "the user submits \"Second message\" using the send icon",
+              "group": "Rename"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"Second message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/6a6a61a594b17cad59c279bf749e2a40a4ee0a54e12c3efeb5ddc10d6da27dc2.png",
+            "file": "screenshots/after/4effb4363d5d86bd9e0493ff13ae17152973cfc5fdca833f35b0f922362472c9.png",
+            "sha256": "4effb4363d5d86bd9e0493ff13ae17152973cfc5fdca833f35b0f922362472c9",
             "width": 1440,
             "height": 900
           }
@@ -1410,9 +1925,26 @@
           "label": "When the user submits \"Second message\" using the send icon → Click \"Send message\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Second message\" using the send icon → Click \"Send message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 31,
+              "keyword": "When",
+              "text": "the user submits \"Second message\" using the send icon",
+              "group": "Rename"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Send message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/b1cac1a9c0c3dc3dfff6a2c6490a14bcec34b1be7f8dfef1f3c9b2ba5d37d57f.png",
+            "file": "screenshots/after/9271abaf18ab70f09928aef50185b3f05be17c0c13532da16d28c4b59c5a4462.png",
+            "sha256": "9271abaf18ab70f09928aef50185b3f05be17c0c13532da16d28c4b59c5a4462",
             "width": 1440,
             "height": 900
           }
@@ -1422,9 +1954,20 @@
           "label": "When the response finishes",
           "beforeLabel": null,
           "afterLabel": "When the response finishes",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 32,
+              "keyword": "When",
+              "text": "the response finishes",
+              "group": "Rename"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/7ceafd414c6d17428af3096330a280d4cb7164a64895cc775e5f026f6a6e181d.png",
+            "file": "screenshots/after/1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238.png",
+            "sha256": "1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238",
             "width": 1440,
             "height": 900
           }
@@ -1434,9 +1977,20 @@
           "label": "Then the current chat is titled \"Renamed chat\"",
           "beforeLabel": null,
           "afterLabel": "Then the current chat is titled \"Renamed chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 33,
+              "keyword": "Then",
+              "text": "the current chat is titled \"Renamed chat\"",
+              "group": "Rename"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/7ceafd414c6d17428af3096330a280d4cb7164a64895cc775e5f026f6a6e181d.png",
+            "file": "screenshots/after/1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238.png",
+            "sha256": "1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238",
             "width": 1440,
             "height": 900
           }
@@ -1446,9 +2000,26 @@
           "label": "When the user clears browser cache, cookies, and site storage and refreshes the page → Navigate to \"/develop\"",
           "beforeLabel": null,
           "afterLabel": "When the user clears browser cache, cookies, and site storage and refreshes the page → Navigate to \"/develop\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 34,
+              "keyword": "When",
+              "text": "the user clears browser cache, cookies, and site storage and refreshes the page",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Navigate to \"/develop\""
+            }
+          },
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
@@ -1458,9 +2029,20 @@
           "label": "Then the user is asked to sign in",
           "beforeLabel": null,
           "afterLabel": "Then the user is asked to sign in",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 35,
+              "keyword": "Then",
+              "text": "the user is asked to sign in",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
@@ -1470,21 +2052,55 @@
           "label": "When the user signs in to the same account and opens the Develop page → Navigate to \"/login\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs in to the same account and opens the Develop page → Navigate to \"/login\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 36,
+              "keyword": "When",
+              "text": "the user signs in to the same account and opens the Develop page",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Navigate to \"/login\""
+            }
+          },
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
         },
         {
           "change": "added",
-          "label": "When the user signs in to the same account and opens the Develop page → Fill \"email-input\" \"acceptance-a0deec44-7d25-4dfc-b48f-eb2b200ec496@example.com\"",
+          "label": "When the user signs in to the same account and opens the Develop page → Fill \"email-input\" \"acceptance-1da1e3ff-82a9-47f7-9701-b5c0a5c07250@example.com\"",
           "beforeLabel": null,
-          "afterLabel": "When the user signs in to the same account and opens the Develop page → Fill \"email-input\" \"acceptance-a0deec44-7d25-4dfc-b48f-eb2b200ec496@example.com\"",
+          "afterLabel": "When the user signs in to the same account and opens the Develop page → Fill \"email-input\" \"acceptance-1da1e3ff-82a9-47f7-9701-b5c0a5c07250@example.com\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 36,
+              "keyword": "When",
+              "text": "the user signs in to the same account and opens the Develop page",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Fill \"email-input\" \"acceptance-1da1e3ff-82a9-47f7-9701-b5c0a5c07250@example.com\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/8badfb9d84e5761e668ada7a481424c3e029442d03713e2aad59fbc9544b6e93.png",
+            "file": "screenshots/after/472b493edc7972d246798d707ee7e4055367e9d693bc39b2c38a806c268f1d10.png",
+            "sha256": "472b493edc7972d246798d707ee7e4055367e9d693bc39b2c38a806c268f1d10",
             "width": 1440,
             "height": 900
           }
@@ -1494,9 +2110,26 @@
           "label": "When the user signs in to the same account and opens the Develop page → Fill \"password-input\" \"[redacted]\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs in to the same account and opens the Develop page → Fill \"password-input\" \"[redacted]\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 36,
+              "keyword": "When",
+              "text": "the user signs in to the same account and opens the Develop page",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "label": "Fill \"password-input\" \"[redacted]\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/c23a7014f64d43889bc6ca50ae7a0dbcdb0fba8f24a961d82ac945f4b6d48c8b.png",
+            "file": "screenshots/after/57f1ed8087be34c0210834901fb8398e5621f5a237e39e6df609f798eaa72994.png",
+            "sha256": "57f1ed8087be34c0210834901fb8398e5621f5a237e39e6df609f798eaa72994",
             "width": 1440,
             "height": 900
           }
@@ -1506,9 +2139,26 @@
           "label": "When the user signs in to the same account and opens the Develop page → Click \"Log In\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs in to the same account and opens the Develop page → Click \"Log In\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 36,
+              "keyword": "When",
+              "text": "the user signs in to the same account and opens the Develop page",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 4,
+              "label": "Click \"Log In\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/663ebc902df6ab30e8bb7f258c88556ab607aa7b2d70346d0437eb9ed4173134.png",
+            "file": "screenshots/after/6fda8e4e1394e7926a5618e145f87995d0018901022f187dccbadf4810f8ec2d.png",
+            "sha256": "6fda8e4e1394e7926a5618e145f87995d0018901022f187dccbadf4810f8ec2d",
             "width": 1440,
             "height": 900
           }
@@ -1518,9 +2168,26 @@
           "label": "When the user signs in to the same account and opens the Develop page → Navigate to \"/develop\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs in to the same account and opens the Develop page → Navigate to \"/develop\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 36,
+              "keyword": "When",
+              "text": "the user signs in to the same account and opens the Develop page",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 5,
+              "label": "Navigate to \"/develop\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/529b9fa174fdda6d913a3ad2d1fa1b9b3bfc1d01eaf77d6d4e45cfc819785d50.png",
+            "file": "screenshots/after/a5f742b4f6b033787058b8ac4cebbcea0fb505544b572b5f129c4905b6f2b310.png",
+            "sha256": "a5f742b4f6b033787058b8ac4cebbcea0fb505544b572b5f129c4905b6f2b310",
             "width": 1440,
             "height": 900
           }
@@ -1530,9 +2197,20 @@
           "label": "Then chat history still contains \"Renamed chat\"",
           "beforeLabel": null,
           "afterLabel": "Then chat history still contains \"Renamed chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 37,
+              "keyword": "Then",
+              "text": "chat history still contains \"Renamed chat\"",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/529b9fa174fdda6d913a3ad2d1fa1b9b3bfc1d01eaf77d6d4e45cfc819785d50.png",
+            "file": "screenshots/after/a5f742b4f6b033787058b8ac4cebbcea0fb505544b572b5f129c4905b6f2b310.png",
+            "sha256": "a5f742b4f6b033787058b8ac4cebbcea0fb505544b572b5f129c4905b6f2b310",
             "width": 1440,
             "height": 900
           }
@@ -1542,9 +2220,26 @@
           "label": "When the user selects the chat titled \"Renamed chat\" → Click \"history-chat (Renamed chat)\"",
           "beforeLabel": null,
           "afterLabel": "When the user selects the chat titled \"Renamed chat\" → Click \"history-chat (Renamed chat)\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 38,
+              "keyword": "When",
+              "text": "the user selects the chat titled \"Renamed chat\"",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"history-chat (Renamed chat)\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/7ceafd414c6d17428af3096330a280d4cb7164a64895cc775e5f026f6a6e181d.png",
+            "file": "screenshots/after/1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238.png",
+            "sha256": "1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238",
             "width": 1440,
             "height": 900
           }
@@ -1554,9 +2249,20 @@
           "label": "Then the conversation contains the two submitted user messages and their two completed responses in order",
           "beforeLabel": null,
           "afterLabel": "Then the conversation contains the two submitted user messages and their two completed responses in order",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 39,
+              "keyword": "Then",
+              "text": "the conversation contains the two submitted user messages and their two completed responses in order",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/7ceafd414c6d17428af3096330a280d4cb7164a64895cc775e5f026f6a6e181d.png",
+            "file": "screenshots/after/1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238.png",
+            "sha256": "1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238",
             "width": 1440,
             "height": 900
           }
@@ -1566,9 +2272,20 @@
           "label": "Then saved user messages are aligned on the right and saved Markdown responses are aligned on the left",
           "beforeLabel": null,
           "afterLabel": "Then saved user messages are aligned on the right and saved Markdown responses are aligned on the left",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 40,
+              "keyword": "Then",
+              "text": "saved user messages are aligned on the right and saved Markdown responses are aligned on the left",
+              "group": "Browser-reset persistence"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/7ceafd414c6d17428af3096330a280d4cb7164a64895cc775e5f026f6a6e181d.png",
+            "file": "screenshots/after/1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238.png",
+            "sha256": "1cd9a2ca907f53d8780246e041d6367937729d6c71dc843fb30e68dde2796238",
             "width": 1440,
             "height": 900
           }
@@ -1578,9 +2295,26 @@
           "label": "When the user requests deletion of the current chat → Click \"Delete chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user requests deletion of the current chat → Click \"Delete chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 41,
+              "keyword": "When",
+              "text": "the user requests deletion of the current chat",
+              "group": "Delete current chat"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Delete chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/49c97640214e04ae552aadea376e6191d25d0315e08629c1b94c3b64494365b2.png",
+            "file": "screenshots/after/3f799d3a5f618251c6f59ba820be6a3c3c3b8b17e2f1d730ae911b12398ca911.png",
+            "sha256": "3f799d3a5f618251c6f59ba820be6a3c3c3b8b17e2f1d730ae911b12398ca911",
             "width": 1440,
             "height": 900
           }
@@ -1590,9 +2324,20 @@
           "label": "Then a confirmation dialog identifies the chat to be deleted",
           "beforeLabel": null,
           "afterLabel": "Then a confirmation dialog identifies the chat to be deleted",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 42,
+              "keyword": "Then",
+              "text": "a confirmation dialog identifies the chat to be deleted",
+              "group": "Delete current chat"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/302b9380d8108b33fa58b658fe583f49abf90b80ab8cc87a7296b1946749b9a0.png",
+            "file": "screenshots/after/6a811461d207bd5d0488b37ba83eb4af7d998c356c8c69cf8ff48d564bd1fe87.png",
+            "sha256": "6a811461d207bd5d0488b37ba83eb4af7d998c356c8c69cf8ff48d564bd1fe87",
             "width": 1440,
             "height": 900
           }
@@ -1602,9 +2347,26 @@
           "label": "When the user confirms deletion → Click \"Confirm deletion\"",
           "beforeLabel": null,
           "afterLabel": "When the user confirms deletion → Click \"Confirm deletion\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 43,
+              "keyword": "When",
+              "text": "the user confirms deletion",
+              "group": "Delete current chat"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Confirm deletion\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/bbdc604dca3aa66efd1f59bfc4818cced79e71af6d3a737c896705579f307793.png",
+            "file": "screenshots/after/c63345804f1d53c23292cc30082cad6095772c478c6d9bea47923e21895294af.png",
+            "sha256": "c63345804f1d53c23292cc30082cad6095772c478c6d9bea47923e21895294af",
             "width": 1440,
             "height": 900
           }
@@ -1614,9 +2376,20 @@
           "label": "Then \"Renamed chat\" is removed from chat history",
           "beforeLabel": null,
           "afterLabel": "Then \"Renamed chat\" is removed from chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 44,
+              "keyword": "Then",
+              "text": "\"Renamed chat\" is removed from chat history",
+              "group": "Delete current chat"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/50bd5a69a11681b7b35a24146be4af1940647a12ab53b6603aec2e6b40aa7a29.png",
+            "file": "screenshots/after/daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4.png",
+            "sha256": "daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4",
             "width": 1440,
             "height": 900
           }
@@ -1626,9 +2399,20 @@
           "label": "Then the user sees the new chat view",
           "beforeLabel": null,
           "afterLabel": "Then the user sees the new chat view",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 45,
+              "keyword": "Then",
+              "text": "the user sees the new chat view",
+              "group": "Delete current chat"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/50bd5a69a11681b7b35a24146be4af1940647a12ab53b6603aec2e6b40aa7a29.png",
+            "file": "screenshots/after/daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4.png",
+            "sha256": "daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4",
             "width": 1440,
             "height": 900
           }
@@ -1638,9 +2422,26 @@
           "label": "When the user refreshes the Develop page → Refresh \"Page\"",
           "beforeLabel": null,
           "afterLabel": "When the user refreshes the Develop page → Refresh \"Page\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 46,
+              "keyword": "When",
+              "text": "the user refreshes the Develop page",
+              "group": "Delete current chat"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Refresh \"Page\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/50bd5a69a11681b7b35a24146be4af1940647a12ab53b6603aec2e6b40aa7a29.png",
+            "file": "screenshots/after/daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4.png",
+            "sha256": "daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4",
             "width": 1440,
             "height": 900
           }
@@ -1650,9 +2451,20 @@
           "label": "Then chat history does not contain \"Renamed chat\"",
           "beforeLabel": null,
           "afterLabel": "Then chat history does not contain \"Renamed chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 47,
+              "keyword": "Then",
+              "text": "chat history does not contain \"Renamed chat\"",
+              "group": "Delete current chat"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/50bd5a69a11681b7b35a24146be4af1940647a12ab53b6603aec2e6b40aa7a29.png",
+            "file": "screenshots/after/daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4.png",
+            "sha256": "daeb4448baf21c63179dac63bc209580ed7c2d430cef954be3fc37439bb299e4",
             "width": 1440,
             "height": 900
           }
@@ -1814,7 +2626,7 @@
               "before": null,
               "after": {
                 "number": 2,
-                "label": "Fill \"email-input\" \"acceptance-c0c130f6-1540-4a9f-83f4-ddd31a4100a8@example.com\""
+                "label": "Fill \"email-input\" \"acceptance-ec30dade-fb02-4748-a626-876391d14405@example.com\""
               }
             },
             {
@@ -2905,7 +3717,7 @@
               "before": null,
               "after": {
                 "number": 1,
-                "label": "Click \"[data-chat-id=\\\"535b4206-cdd4-4e6b-b582-365e3fa106d5\\\"]\""
+                "label": "Click \"[data-chat-id=\\\"62c19d09-76af-4af2-8fd2-626da230d93a\\\"]\""
               }
             }
           ]
@@ -3272,7 +4084,7 @@
               "before": null,
               "after": {
                 "number": 4,
-                "label": "Fill \"email-input\" \"acceptance-2952405f-249e-4fa0-99be-76f2a05e8cda@example.com\""
+                "label": "Fill \"email-input\" \"acceptance-97c1846a-f310-4e28-99da-6dddc4b903a3@example.com\""
               }
             },
             {
@@ -3549,9 +4361,20 @@
           "label": "Given the user is using a desktop browser",
           "beforeLabel": null,
           "afterLabel": "Given the user is using a desktop browser",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "keyword": "Given",
+              "text": "the user is using a desktop browser",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
             "file": "screenshots/after/99db2a93b06fa1bf617f5c495e02dcf6c0b76961108491217e2cf4fed8699d35.png",
+            "sha256": "99db2a93b06fa1bf617f5c495e02dcf6c0b76961108491217e2cf4fed8699d35",
             "width": 1440,
             "height": 900
           }
@@ -3561,21 +4384,55 @@
           "label": "Given the user is signed in → Navigate to \"/login\"",
           "beforeLabel": null,
           "afterLabel": "Given the user is signed in → Navigate to \"/login\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "keyword": "Given",
+              "text": "the user is signed in",
+              "group": "History loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Navigate to \"/login\""
+            }
+          },
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
         },
         {
           "change": "added",
-          "label": "Given the user is signed in → Fill \"email-input\" \"acceptance-c0c130f6-1540-4a9f-83f4-ddd31a4100a8@example.com\"",
+          "label": "Given the user is signed in → Fill \"email-input\" \"acceptance-ec30dade-fb02-4748-a626-876391d14405@example.com\"",
           "beforeLabel": null,
-          "afterLabel": "Given the user is signed in → Fill \"email-input\" \"acceptance-c0c130f6-1540-4a9f-83f4-ddd31a4100a8@example.com\"",
+          "afterLabel": "Given the user is signed in → Fill \"email-input\" \"acceptance-ec30dade-fb02-4748-a626-876391d14405@example.com\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "keyword": "Given",
+              "text": "the user is signed in",
+              "group": "History loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Fill \"email-input\" \"acceptance-ec30dade-fb02-4748-a626-876391d14405@example.com\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/48dac128c7f4162631ea4c2a9f1fc600abc34d4830f618ca59bbe1bffc9eb0ec.png",
+            "file": "screenshots/after/1febda3b1f55ead00e71a0757c7ff7777950a0e1b95df485a3c016474cc12eed.png",
+            "sha256": "1febda3b1f55ead00e71a0757c7ff7777950a0e1b95df485a3c016474cc12eed",
             "width": 1440,
             "height": 900
           }
@@ -3585,9 +4442,26 @@
           "label": "Given the user is signed in → Fill \"password-input\" \"[redacted]\"",
           "beforeLabel": null,
           "afterLabel": "Given the user is signed in → Fill \"password-input\" \"[redacted]\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "keyword": "Given",
+              "text": "the user is signed in",
+              "group": "History loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "label": "Fill \"password-input\" \"[redacted]\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/c1e3a9f491db2b6e060dff6b9b4626635ed3e7f59f41841d32b7d0572a6e0fa0.png",
+            "file": "screenshots/after/a7671617c7dba2bd3f88960df8509a8f2c03abd1bd324251b23f29ce10c2bb0b.png",
+            "sha256": "a7671617c7dba2bd3f88960df8509a8f2c03abd1bd324251b23f29ce10c2bb0b",
             "width": 1440,
             "height": 900
           }
@@ -3597,9 +4471,26 @@
           "label": "Given the user is signed in → Click \"Log In\"",
           "beforeLabel": null,
           "afterLabel": "Given the user is signed in → Click \"Log In\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "keyword": "Given",
+              "text": "the user is signed in",
+              "group": "History loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 4,
+              "label": "Click \"Log In\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/bdb06c54238d6493934960f7a276c8ebc9460c3c8e4a1ec107bb45c087913fcd.png",
+            "file": "screenshots/after/d6ac8fd290d4a0ea3163b9d260fa74a0f575ce79ac3946d8cc97ca23908788ad.png",
+            "sha256": "d6ac8fd290d4a0ea3163b9d260fa74a0f575ce79ac3946d8cc97ca23908788ad",
             "width": 1440,
             "height": 900
           }
@@ -3609,9 +4500,20 @@
           "label": "Given the user has 23 chats in stable latest-user-message order",
           "beforeLabel": null,
           "afterLabel": "Given the user has 23 chats in stable latest-user-message order",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "keyword": "Given",
+              "text": "the user has 23 chats in stable latest-user-message order",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/e91434060e55133041e8acd41393cf3ce5363bfeb60c772928a309d241478554.png",
+            "file": "screenshots/after/1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c.png",
+            "sha256": "1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c",
             "width": 1440,
             "height": 900
           }
@@ -3621,9 +4523,20 @@
           "label": "Given the newest existing chat is titled \"Recent chat\"",
           "beforeLabel": null,
           "afterLabel": "Given the newest existing chat is titled \"Recent chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 4,
+              "keyword": "Given",
+              "text": "the newest existing chat is titled \"Recent chat\"",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/e91434060e55133041e8acd41393cf3ce5363bfeb60c772928a309d241478554.png",
+            "file": "screenshots/after/1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c.png",
+            "sha256": "1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c",
             "width": 1440,
             "height": 900
           }
@@ -3633,9 +4546,20 @@
           "label": "Given the user has a chat titled \"Recent chat\" with a saved conversation",
           "beforeLabel": null,
           "afterLabel": "Given the user has a chat titled \"Recent chat\" with a saved conversation",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 5,
+              "keyword": "Given",
+              "text": "the user has a chat titled \"Recent chat\" with a saved conversation",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/e91434060e55133041e8acd41393cf3ce5363bfeb60c772928a309d241478554.png",
+            "file": "screenshots/after/1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c.png",
+            "sha256": "1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c",
             "width": 1440,
             "height": 900
           }
@@ -3645,9 +4569,20 @@
           "label": "Given another user has a chat titled \"Private chat\" with a saved conversation",
           "beforeLabel": null,
           "afterLabel": "Given another user has a chat titled \"Private chat\" with a saved conversation",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 6,
+              "keyword": "Given",
+              "text": "another user has a chat titled \"Private chat\" with a saved conversation",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/e91434060e55133041e8acd41393cf3ce5363bfeb60c772928a309d241478554.png",
+            "file": "screenshots/after/1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c.png",
+            "sha256": "1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c",
             "width": 1440,
             "height": 900
           }
@@ -3657,9 +4592,20 @@
           "label": "Given the other user is an administrator",
           "beforeLabel": null,
           "afterLabel": "Given the other user is an administrator",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 7,
+              "keyword": "Given",
+              "text": "the other user is an administrator",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/e91434060e55133041e8acd41393cf3ce5363bfeb60c772928a309d241478554.png",
+            "file": "screenshots/after/1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c.png",
+            "sha256": "1a67fe6a1bebda36e62e73c44f42639a73840c6960664c8756cad70b4889d70c",
             "width": 1440,
             "height": 900
           }
@@ -3669,9 +4615,26 @@
           "label": "When the user opens the Develop page while chat history is delayed → Navigate to \"/develop\"",
           "beforeLabel": null,
           "afterLabel": "When the user opens the Develop page while chat history is delayed → Navigate to \"/develop\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 8,
+              "keyword": "When",
+              "text": "the user opens the Develop page while chat history is delayed",
+              "group": "History loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Navigate to \"/develop\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/e9cb3860c76f02a78c9aea0a716a41b255374531ea49e29d0594749fec62860f.png",
+            "file": "screenshots/after/c559b2c55fd0420b5efb46215bbd6406ffb0f3d83e386832fff906297f741bd9.png",
+            "sha256": "c559b2c55fd0420b5efb46215bbd6406ffb0f3d83e386832fff906297f741bd9",
             "width": 1440,
             "height": 900
           }
@@ -3681,9 +4644,20 @@
           "label": "Then chat history shows a loading state rather than an empty result",
           "beforeLabel": null,
           "afterLabel": "Then chat history shows a loading state rather than an empty result",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 9,
+              "keyword": "Then",
+              "text": "chat history shows a loading state rather than an empty result",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/e9cb3860c76f02a78c9aea0a716a41b255374531ea49e29d0594749fec62860f.png",
+            "file": "screenshots/after/c559b2c55fd0420b5efb46215bbd6406ffb0f3d83e386832fff906297f741bd9.png",
+            "sha256": "c559b2c55fd0420b5efb46215bbd6406ffb0f3d83e386832fff906297f741bd9",
             "width": 1440,
             "height": 900
           }
@@ -3693,9 +4667,20 @@
           "label": "When the chat-history request fails",
           "beforeLabel": null,
           "afterLabel": "When the chat-history request fails",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 10,
+              "keyword": "When",
+              "text": "the chat-history request fails",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/044e6e947164cc051916885b59750e73d219535f10c2a91bcbb2530c4499980c.png",
+            "file": "screenshots/after/8fb540bcb51e3b9df6b5e03791b75030d2233ada9fa169f3716d50ec594f01db.png",
+            "sha256": "8fb540bcb51e3b9df6b5e03791b75030d2233ada9fa169f3716d50ec594f01db",
             "width": 1440,
             "height": 900
           }
@@ -3705,9 +4690,20 @@
           "label": "Then chat history shows an error with a retry action",
           "beforeLabel": null,
           "afterLabel": "Then chat history shows an error with a retry action",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 11,
+              "keyword": "Then",
+              "text": "chat history shows an error with a retry action",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/044e6e947164cc051916885b59750e73d219535f10c2a91bcbb2530c4499980c.png",
+            "file": "screenshots/after/8fb540bcb51e3b9df6b5e03791b75030d2233ada9fa169f3716d50ec594f01db.png",
+            "sha256": "8fb540bcb51e3b9df6b5e03791b75030d2233ada9fa169f3716d50ec594f01db",
             "width": 1440,
             "height": 900
           }
@@ -3717,9 +4713,26 @@
           "label": "When the user retries loading chat history successfully → Click \"Retry history\"",
           "beforeLabel": null,
           "afterLabel": "When the user retries loading chat history successfully → Click \"Retry history\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 12,
+              "keyword": "When",
+              "text": "the user retries loading chat history successfully",
+              "group": "History loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Retry history\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/6ec32410e74e229fa5cee3f4158a4d9925d6aa2dc3c46add04557b28d9ebf414.png",
+            "file": "screenshots/after/38534bcd82a67862eeb175e5c62fd9889409903a8f9e250736f3a4f72b9ed35d.png",
+            "sha256": "38534bcd82a67862eeb175e5c62fd9889409903a8f9e250736f3a4f72b9ed35d",
             "width": 1440,
             "height": 900
           }
@@ -3729,9 +4742,20 @@
           "label": "Then chat history shows the latest 10 chats in stable order without duplicates",
           "beforeLabel": null,
           "afterLabel": "Then chat history shows the latest 10 chats in stable order without duplicates",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 13,
+              "keyword": "Then",
+              "text": "chat history shows the latest 10 chats in stable order without duplicates",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/6ec32410e74e229fa5cee3f4158a4d9925d6aa2dc3c46add04557b28d9ebf414.png",
+            "file": "screenshots/after/38534bcd82a67862eeb175e5c62fd9889409903a8f9e250736f3a4f72b9ed35d.png",
+            "sha256": "38534bcd82a67862eeb175e5c62fd9889409903a8f9e250736f3a4f72b9ed35d",
             "width": 1440,
             "height": 900
           }
@@ -3741,9 +4765,26 @@
           "label": "When the user scrolls to the end of chat history while the next page fails → Scroll to end of chat history",
           "beforeLabel": null,
           "afterLabel": "When the user scrolls to the end of chat history while the next page fails → Scroll to end of chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 14,
+              "keyword": "When",
+              "text": "the user scrolls to the end of chat history while the next page fails",
+              "group": "History loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Scroll to end of chat history"
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/d2fd99aada95204520251d6f77b3b6fbc9256643efd889fe30beb3ebe485b5b6.png",
+            "file": "screenshots/after/711b18e29eb17bc0e0fb1e351b9f0adb8c127e689b5cc3634abd16877c9b4f0e.png",
+            "sha256": "711b18e29eb17bc0e0fb1e351b9f0adb8c127e689b5cc3634abd16877c9b4f0e",
             "width": 1440,
             "height": 900
           }
@@ -3753,9 +4794,20 @@
           "label": "Then the existing 10 chats remain visible with a retry action",
           "beforeLabel": null,
           "afterLabel": "Then the existing 10 chats remain visible with a retry action",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 15,
+              "keyword": "Then",
+              "text": "the existing 10 chats remain visible with a retry action",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/d2fd99aada95204520251d6f77b3b6fbc9256643efd889fe30beb3ebe485b5b6.png",
+            "file": "screenshots/after/711b18e29eb17bc0e0fb1e351b9f0adb8c127e689b5cc3634abd16877c9b4f0e.png",
+            "sha256": "711b18e29eb17bc0e0fb1e351b9f0adb8c127e689b5cc3634abd16877c9b4f0e",
             "width": 1440,
             "height": 900
           }
@@ -3765,9 +4817,26 @@
           "label": "When the user retries loading the next history page successfully → Click \"Retry history\"",
           "beforeLabel": null,
           "afterLabel": "When the user retries loading the next history page successfully → Click \"Retry history\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 16,
+              "keyword": "When",
+              "text": "the user retries loading the next history page successfully",
+              "group": "History loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Retry history\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/ecf770fa91dad13b2a8772bc8a6026e9a05672a07bc466c6f6c675907f411b2c.png",
+            "file": "screenshots/after/b6d869ff37dd11e3b5f5c28fb07d0f689e0df06268bac01a0a23a1a07a91b79e.png",
+            "sha256": "b6d869ff37dd11e3b5f5c28fb07d0f689e0df06268bac01a0a23a1a07a91b79e",
             "width": 1440,
             "height": 900
           }
@@ -3777,9 +4846,20 @@
           "label": "Then chat history shows the latest 20 chats in stable order without duplicates",
           "beforeLabel": null,
           "afterLabel": "Then chat history shows the latest 20 chats in stable order without duplicates",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 17,
+              "keyword": "Then",
+              "text": "chat history shows the latest 20 chats in stable order without duplicates",
+              "group": "History loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/ecf770fa91dad13b2a8772bc8a6026e9a05672a07bc466c6f6c675907f411b2c.png",
+            "file": "screenshots/after/b6d869ff37dd11e3b5f5c28fb07d0f689e0df06268bac01a0a23a1a07a91b79e.png",
+            "sha256": "b6d869ff37dd11e3b5f5c28fb07d0f689e0df06268bac01a0a23a1a07a91b79e",
             "width": 1440,
             "height": 900
           }
@@ -3789,9 +4869,26 @@
           "label": "When the user clicks \"New Chat\" → Click \"New Chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user clicks \"New Chat\" → Click \"New Chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 18,
+              "keyword": "When",
+              "text": "the user clicks \"New Chat\"",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"New Chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/c1df4a9e51ea7b268f3c7860a3a2810b60fc46f47df7109f1bd9a8396ea21475.png",
+            "file": "screenshots/after/a12e04cda25525fbaaf9a8497779abaf206383e624a0664fe0acda4cc5b5141b.png",
+            "sha256": "a12e04cda25525fbaaf9a8497779abaf206383e624a0664fe0acda4cc5b5141b",
             "width": 1440,
             "height": 900
           }
@@ -3801,9 +4898,26 @@
           "label": "When the user attempts to submit whitespace-only text using Enter and the send icon → Fill \"Message\" \" \\n\\t \"",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to submit whitespace-only text using Enter and the send icon → Fill \"Message\" \" \\n\\t \"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 19,
+              "keyword": "When",
+              "text": "the user attempts to submit whitespace-only text using Enter and the send icon",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \" \\n\\t \""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/60b9dcdc4b918b962cf1231454ed8f0871ca65ea51d9f128a6ead9f376a7e00d.png",
+            "file": "screenshots/after/fbd0e9211c610583b5eec711b15e7824360730e8e49afe8f722f37e0b5a9d811.png",
+            "sha256": "fbd0e9211c610583b5eec711b15e7824360730e8e49afe8f722f37e0b5a9d811",
             "width": 1440,
             "height": 900
           }
@@ -3813,9 +4927,26 @@
           "label": "When the user attempts to submit whitespace-only text using Enter and the send icon → Press \"Message\" \"Enter\"",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to submit whitespace-only text using Enter and the send icon → Press \"Message\" \"Enter\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 19,
+              "keyword": "When",
+              "text": "the user attempts to submit whitespace-only text using Enter and the send icon",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Press \"Message\" \"Enter\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/25682778d1a57a6462256425ad515c65812909c3ed6f26bb5f8ea53f8fbc7a2d.png",
+            "file": "screenshots/after/df787e87678093efb98acaf91d031c3547822ed712a61b36672c600bd10ee1ba.png",
+            "sha256": "df787e87678093efb98acaf91d031c3547822ed712a61b36672c600bd10ee1ba",
             "width": 1440,
             "height": 900
           }
@@ -3825,9 +4956,26 @@
           "label": "When the user attempts to submit whitespace-only text using Enter and the send icon → Attempt to click disabled \"Send message\"",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to submit whitespace-only text using Enter and the send icon → Attempt to click disabled \"Send message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 19,
+              "keyword": "When",
+              "text": "the user attempts to submit whitespace-only text using Enter and the send icon",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "label": "Attempt to click disabled \"Send message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/25682778d1a57a6462256425ad515c65812909c3ed6f26bb5f8ea53f8fbc7a2d.png",
+            "file": "screenshots/after/df787e87678093efb98acaf91d031c3547822ed712a61b36672c600bd10ee1ba.png",
+            "sha256": "df787e87678093efb98acaf91d031c3547822ed712a61b36672c600bd10ee1ba",
             "width": 1440,
             "height": 900
           }
@@ -3837,9 +4985,20 @@
           "label": "Then no chat, user message, or response is created",
           "beforeLabel": null,
           "afterLabel": "Then no chat, user message, or response is created",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 20,
+              "keyword": "Then",
+              "text": "no chat, user message, or response is created",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/25682778d1a57a6462256425ad515c65812909c3ed6f26bb5f8ea53f8fbc7a2d.png",
+            "file": "screenshots/after/df787e87678093efb98acaf91d031c3547822ed712a61b36672c600bd10ee1ba.png",
+            "sha256": "df787e87678093efb98acaf91d031c3547822ed712a61b36672c600bd10ee1ba",
             "width": 1440,
             "height": 900
           }
@@ -3849,9 +5008,26 @@
           "label": "When the user inserts a newline in the composer using Shift+Enter → Fill \"Message\" \"First line\"",
           "beforeLabel": null,
           "afterLabel": "When the user inserts a newline in the composer using Shift+Enter → Fill \"Message\" \"First line\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 21,
+              "keyword": "When",
+              "text": "the user inserts a newline in the composer using Shift+Enter",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"First line\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/5989d7ba4756173263df669f519fc0ff066e1d3baff8fc83148bc2d2115908f6.png",
+            "file": "screenshots/after/988b474eba43cfd4592ed9181d902805467875ca4f0f02e68b67f47ae435534f.png",
+            "sha256": "988b474eba43cfd4592ed9181d902805467875ca4f0f02e68b67f47ae435534f",
             "width": 1440,
             "height": 900
           }
@@ -3861,9 +5037,26 @@
           "label": "When the user inserts a newline in the composer using Shift+Enter → Press \"Message\" \"Shift+Enter\"",
           "beforeLabel": null,
           "afterLabel": "When the user inserts a newline in the composer using Shift+Enter → Press \"Message\" \"Shift+Enter\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 21,
+              "keyword": "When",
+              "text": "the user inserts a newline in the composer using Shift+Enter",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Press \"Message\" \"Shift+Enter\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/24388c706c66d842d39845746205b74333c7f7f0106646ac07073431c1da80b2.png",
+            "file": "screenshots/after/310d6891a5e9aa912614efede9f1f0e6397590cead191881e504eaee7d99645d.png",
+            "sha256": "310d6891a5e9aa912614efede9f1f0e6397590cead191881e504eaee7d99645d",
             "width": 1440,
             "height": 900
           }
@@ -3873,9 +5066,20 @@
           "label": "Then the composer contains the newline without submitting a user message",
           "beforeLabel": null,
           "afterLabel": "Then the composer contains the newline without submitting a user message",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 22,
+              "keyword": "Then",
+              "text": "the composer contains the newline without submitting a user message",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/836f64c620c6b4077538f6ce46f0824540aabc605d02d854029f79fefa91085c.png",
+            "file": "screenshots/after/127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f.png",
+            "sha256": "127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f",
             "width": 1440,
             "height": 900
           }
@@ -3885,9 +5089,26 @@
           "label": "When the user presses Enter while input-method composition is active → Dispatch \"Message\" \"compositionstart\"",
           "beforeLabel": null,
           "afterLabel": "When the user presses Enter while input-method composition is active → Dispatch \"Message\" \"compositionstart\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 23,
+              "keyword": "When",
+              "text": "the user presses Enter while input-method composition is active",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Dispatch \"Message\" \"compositionstart\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/836f64c620c6b4077538f6ce46f0824540aabc605d02d854029f79fefa91085c.png",
+            "file": "screenshots/after/127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f.png",
+            "sha256": "127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f",
             "width": 1440,
             "height": 900
           }
@@ -3897,9 +5118,26 @@
           "label": "When the user presses Enter while input-method composition is active → Dispatch \"Message\" \"keydown\"",
           "beforeLabel": null,
           "afterLabel": "When the user presses Enter while input-method composition is active → Dispatch \"Message\" \"keydown\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 23,
+              "keyword": "When",
+              "text": "the user presses Enter while input-method composition is active",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Dispatch \"Message\" \"keydown\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/836f64c620c6b4077538f6ce46f0824540aabc605d02d854029f79fefa91085c.png",
+            "file": "screenshots/after/127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f.png",
+            "sha256": "127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f",
             "width": 1440,
             "height": 900
           }
@@ -3909,9 +5147,20 @@
           "label": "Then no user message is submitted",
           "beforeLabel": null,
           "afterLabel": "Then no user message is submitted",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 24,
+              "keyword": "Then",
+              "text": "no user message is submitted",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/836f64c620c6b4077538f6ce46f0824540aabc605d02d854029f79fefa91085c.png",
+            "file": "screenshots/after/127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f.png",
+            "sha256": "127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f",
             "width": 1440,
             "height": 900
           }
@@ -3921,9 +5170,26 @@
           "label": "When the user finishes input-method composition → Dispatch \"Message\" \"compositionend\"",
           "beforeLabel": null,
           "afterLabel": "When the user finishes input-method composition → Dispatch \"Message\" \"compositionend\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 25,
+              "keyword": "When",
+              "text": "the user finishes input-method composition",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Dispatch \"Message\" \"compositionend\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/836f64c620c6b4077538f6ce46f0824540aabc605d02d854029f79fefa91085c.png",
+            "file": "screenshots/after/127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f.png",
+            "sha256": "127e494a364c76872319af9f2e62af92f74131da4532c5d6a4a021fd1bf9ec4f",
             "width": 1440,
             "height": 900
           }
@@ -3933,9 +5199,26 @@
           "label": "When the user types \"Short\" into the composer → Fill \"Message\" \"Short\"",
           "beforeLabel": null,
           "afterLabel": "When the user types \"Short\" into the composer → Fill \"Message\" \"Short\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 26,
+              "keyword": "When",
+              "text": "the user types \"Short\" into the composer",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"Short\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/90de217618e367c65f42feb84affff690293526d225ccd9fb9f83f34e1d89b38.png",
+            "file": "screenshots/after/495e8fd7b3e84b7c8311a1f1b7860fb95bbba9e6ff6b009dd35ea3c76511c953.png",
+            "sha256": "495e8fd7b3e84b7c8311a1f1b7860fb95bbba9e6ff6b009dd35ea3c76511c953",
             "width": 1440,
             "height": 900
           }
@@ -3945,9 +5228,26 @@
           "label": "When the user submits the composer using Enter → Press \"Message\" \"Enter\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits the composer using Enter → Press \"Message\" \"Enter\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 27,
+              "keyword": "When",
+              "text": "the user submits the composer using Enter",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Press \"Message\" \"Enter\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/c39ab2e2816cf67958517db0defccfc8814dd3a6cd744fbb70f4ebc7440defc0.png",
+            "file": "screenshots/after/a95d438482d262925409b2c9b8b3c4c8461dbf95560a8c35979464ceaa80fc71.png",
+            "sha256": "a95d438482d262925409b2c9b8b3c4c8461dbf95560a8c35979464ceaa80fc71",
             "width": 1440,
             "height": 900
           }
@@ -3957,9 +5257,20 @@
           "label": "When the response finishes",
           "beforeLabel": null,
           "afterLabel": "When the response finishes",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 28,
+              "keyword": "When",
+              "text": "the response finishes",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/b6ee6ad1973599709ad024e181c1f9e1172155a6da544176c092f5c9d1268eef.png",
+            "file": "screenshots/after/7555677593f21a726b838ae9e05f4d7301837ec32220df3dd9da0411981d02d4.png",
+            "sha256": "7555677593f21a726b838ae9e05f4d7301837ec32220df3dd9da0411981d02d4",
             "width": 1440,
             "height": 900
           }
@@ -3969,9 +5280,20 @@
           "label": "Then the current chat is titled \"Short\"",
           "beforeLabel": null,
           "afterLabel": "Then the current chat is titled \"Short\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 29,
+              "keyword": "Then",
+              "text": "the current chat is titled \"Short\"",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/b6ee6ad1973599709ad024e181c1f9e1172155a6da544176c092f5c9d1268eef.png",
+            "file": "screenshots/after/7555677593f21a726b838ae9e05f4d7301837ec32220df3dd9da0411981d02d4.png",
+            "sha256": "7555677593f21a726b838ae9e05f4d7301837ec32220df3dd9da0411981d02d4",
             "width": 1440,
             "height": 900
           }
@@ -3981,9 +5303,26 @@
           "label": "When the user clicks \"New Chat\" → Click \"New Chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user clicks \"New Chat\" → Click \"New Chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 30,
+              "keyword": "When",
+              "text": "the user clicks \"New Chat\"",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"New Chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/6e2de6e844a6f17c2a59f2dcf2bbf2e2c93f8de9f4fe923d08f5fd4ebf2419c5.png",
+            "file": "screenshots/after/0e759a8a6cc62f82ff34e783c6e9669ce4310daddca35256f96ced34d67f6878.png",
+            "sha256": "0e759a8a6cc62f82ff34e783c6e9669ce4310daddca35256f96ced34d67f6878",
             "width": 1440,
             "height": 900
           }
@@ -3993,9 +5332,26 @@
           "label": "When the user submits \"  🙂abcdefghijklmnopqrstuv  \" using the send icon → Fill \"Message\" \"  🙂abcdefghijklmnopqrstuv  \"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"  🙂abcdefghijklmnopqrstuv  \" using the send icon → Fill \"Message\" \"  🙂abcdefghijklmnopqrstuv  \"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 31,
+              "keyword": "When",
+              "text": "the user submits \"  🙂abcdefghijklmnopqrstuv  \" using the send icon",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"  🙂abcdefghijklmnopqrstuv  \""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/b0efb25284a742ac4aea7cc74a03a33fe6ef7238582e2431002176bb92b45a7b.png",
+            "file": "screenshots/after/e75cb4d9be8f114c7ac14c97089fe4ebc4605a6c180d26283d226e402363b50a.png",
+            "sha256": "e75cb4d9be8f114c7ac14c97089fe4ebc4605a6c180d26283d226e402363b50a",
             "width": 1440,
             "height": 900
           }
@@ -4005,9 +5361,26 @@
           "label": "When the user submits \"  🙂abcdefghijklmnopqrstuv  \" using the send icon → Click \"Send message\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"  🙂abcdefghijklmnopqrstuv  \" using the send icon → Click \"Send message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 31,
+              "keyword": "When",
+              "text": "the user submits \"  🙂abcdefghijklmnopqrstuv  \" using the send icon",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Send message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/69dc7dd0828ef8e3185baf643cadb27439514603a7062c2811d69fd57bf622ac.png",
+            "file": "screenshots/after/e6a7d468e71ddaf4b5a5bccc746243c2518e24b526ff5636422c49a000a8c562.png",
+            "sha256": "e6a7d468e71ddaf4b5a5bccc746243c2518e24b526ff5636422c49a000a8c562",
             "width": 1440,
             "height": 900
           }
@@ -4017,9 +5390,20 @@
           "label": "When the response finishes",
           "beforeLabel": null,
           "afterLabel": "When the response finishes",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 32,
+              "keyword": "When",
+              "text": "the response finishes",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/1e254607530ee4d72144bf331a7fa246fb4a4238af96b77cb6253365b4c5272b.png",
+            "file": "screenshots/after/e9819eef60ee311ab3e9318217dcd815458478ea7582602e16c2ef5e9b9b7b62.png",
+            "sha256": "e9819eef60ee311ab3e9318217dcd815458478ea7582602e16c2ef5e9b9b7b62",
             "width": 1440,
             "height": 900
           }
@@ -4029,9 +5413,20 @@
           "label": "Then the current chat is titled \"🙂abcdefghijklmnopqrs\"",
           "beforeLabel": null,
           "afterLabel": "Then the current chat is titled \"🙂abcdefghijklmnopqrs\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 33,
+              "keyword": "Then",
+              "text": "the current chat is titled \"🙂abcdefghijklmnopqrs\"",
+              "group": "Composer and title validation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/1e254607530ee4d72144bf331a7fa246fb4a4238af96b77cb6253365b4c5272b.png",
+            "file": "screenshots/after/e9819eef60ee311ab3e9318217dcd815458478ea7582602e16c2ef5e9b9b7b62.png",
+            "sha256": "e9819eef60ee311ab3e9318217dcd815458478ea7582602e16c2ef5e9b9b7b62",
             "width": 1440,
             "height": 900
           }
@@ -4041,9 +5436,26 @@
           "label": "When the user attempts to rename the current chat to whitespace-only text → Click \"Rename chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to rename the current chat to whitespace-only text → Click \"Rename chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 34,
+              "keyword": "When",
+              "text": "the user attempts to rename the current chat to whitespace-only text",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Rename chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/36bebc5a25c2625e90687fd100e839fa44a6f50bf9b14a0b6afa4fbc6d1e5d55.png",
+            "file": "screenshots/after/9646121fd215d4f719bd0104de3bc8af498fdc6b798e6e54cfdf091dac8a35a2.png",
+            "sha256": "9646121fd215d4f719bd0104de3bc8af498fdc6b798e6e54cfdf091dac8a35a2",
             "width": 1440,
             "height": 900
           }
@@ -4053,9 +5465,26 @@
           "label": "When the user attempts to rename the current chat to whitespace-only text → Fill \"Title\" \" \\t \"",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to rename the current chat to whitespace-only text → Fill \"Title\" \" \\t \"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 34,
+              "keyword": "When",
+              "text": "the user attempts to rename the current chat to whitespace-only text",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Fill \"Title\" \" \\t \""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/dfbe6355553ed6b86814eb35e00c237f23056a1792d0c785863e162937782416.png",
+            "file": "screenshots/after/3f42c879eef29aeeea44d4112ef049f2f973f3550171d1f91cd67bfc7caebc0e.png",
+            "sha256": "3f42c879eef29aeeea44d4112ef049f2f973f3550171d1f91cd67bfc7caebc0e",
             "width": 1440,
             "height": 900
           }
@@ -4065,9 +5494,26 @@
           "label": "When the user attempts to rename the current chat to whitespace-only text → Click \"Save title\"",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to rename the current chat to whitespace-only text → Click \"Save title\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 34,
+              "keyword": "When",
+              "text": "the user attempts to rename the current chat to whitespace-only text",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "label": "Click \"Save title\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/f09a5dff76e834c22c17aed2c07eb473201297554d30dcc2b86224b2f7e014f4.png",
+            "file": "screenshots/after/27b1ecdad509b32e99593e13885bb7780b6070b0b4e925d879286f7e00565693.png",
+            "sha256": "27b1ecdad509b32e99593e13885bb7780b6070b0b4e925d879286f7e00565693",
             "width": 1440,
             "height": 900
           }
@@ -4077,9 +5523,20 @@
           "label": "Then a title validation error is shown and the title remains \"🙂abcdefghijklmnopqrs\"",
           "beforeLabel": null,
           "afterLabel": "Then a title validation error is shown and the title remains \"🙂abcdefghijklmnopqrs\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 35,
+              "keyword": "Then",
+              "text": "a title validation error is shown and the title remains \"🙂abcdefghijklmnopqrs\"",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/4afe807408703b18a0349c54625443b324776f84ea6417c4b16ba3e48359ec11.png",
+            "file": "screenshots/after/338e125d1ad65277d46c215618d75490d4da92a26b225b8371462ef97d3b3ac6.png",
+            "sha256": "338e125d1ad65277d46c215618d75490d4da92a26b225b8371462ef97d3b3ac6",
             "width": 1440,
             "height": 900
           }
@@ -4089,9 +5546,26 @@
           "label": "When the user enters a different title and cancels renaming → Fill \"Title\" \"Unsaved replacement\"",
           "beforeLabel": null,
           "afterLabel": "When the user enters a different title and cancels renaming → Fill \"Title\" \"Unsaved replacement\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 36,
+              "keyword": "When",
+              "text": "the user enters a different title and cancels renaming",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Title\" \"Unsaved replacement\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/145c05238cbd8b04753f16a82a87ee07bfe6a077e78c66104d495daa23725c6d.png",
+            "file": "screenshots/after/e0462c61a75eb13d00c2a7619569530d4a34bd1e20534eab4f3f75b5057b2ecf.png",
+            "sha256": "e0462c61a75eb13d00c2a7619569530d4a34bd1e20534eab4f3f75b5057b2ecf",
             "width": 1440,
             "height": 900
           }
@@ -4101,9 +5575,26 @@
           "label": "When the user enters a different title and cancels renaming → Click \"Cancel\"",
           "beforeLabel": null,
           "afterLabel": "When the user enters a different title and cancels renaming → Click \"Cancel\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 36,
+              "keyword": "When",
+              "text": "the user enters a different title and cancels renaming",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Cancel\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/1b77116521149cbf8e0340bdd19311546a2dc33f3e4b8b88036aff0a5afc3064.png",
+            "file": "screenshots/after/6a9dd87831f2752af9748221c1493a02c1780ecd7b482a962dd7d8b4c69e8712.png",
+            "sha256": "6a9dd87831f2752af9748221c1493a02c1780ecd7b482a962dd7d8b4c69e8712",
             "width": 1440,
             "height": 900
           }
@@ -4113,9 +5604,20 @@
           "label": "Then the current chat is titled \"🙂abcdefghijklmnopqrs\"",
           "beforeLabel": null,
           "afterLabel": "Then the current chat is titled \"🙂abcdefghijklmnopqrs\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 37,
+              "keyword": "Then",
+              "text": "the current chat is titled \"🙂abcdefghijklmnopqrs\"",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/b5dcc023023bf47c3069abc52c3468476f01cac9f1d80ecab76866c8e205c62c.png",
+            "file": "screenshots/after/3d1561550d9fc8790e142e083edef35d77c86cf4c364237db76ed0720af04c39.png",
+            "sha256": "3d1561550d9fc8790e142e083edef35d77c86cf4c364237db76ed0720af04c39",
             "width": 1440,
             "height": 900
           }
@@ -4125,9 +5627,26 @@
           "label": "When the user requests deletion of the current chat → Click \"Delete chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user requests deletion of the current chat → Click \"Delete chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 38,
+              "keyword": "When",
+              "text": "the user requests deletion of the current chat",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Delete chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/36b8204ea9af71789241b8ab596b7459688ff88d9f2de19d5e830b362207de26.png",
+            "file": "screenshots/after/811f959ac68105204a594de288a1f55e328c2c3aa5303ad14263ca567fde908a.png",
+            "sha256": "811f959ac68105204a594de288a1f55e328c2c3aa5303ad14263ca567fde908a",
             "width": 1440,
             "height": 900
           }
@@ -4137,9 +5656,20 @@
           "label": "Then a confirmation dialog identifies the chat to be deleted",
           "beforeLabel": null,
           "afterLabel": "Then a confirmation dialog identifies the chat to be deleted",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 39,
+              "keyword": "Then",
+              "text": "a confirmation dialog identifies the chat to be deleted",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/c028994cf7fc86d34a9fc096e5ff76b5a41263cd15af92c37b6283358f47c068.png",
+            "file": "screenshots/after/6e4669194532709d4060b7dc1a04479145025490833ea829458459f1c8b76a8f.png",
+            "sha256": "6e4669194532709d4060b7dc1a04479145025490833ea829458459f1c8b76a8f",
             "width": 1440,
             "height": 900
           }
@@ -4149,9 +5679,26 @@
           "label": "When the user cancels deletion → Click \"Cancel\"",
           "beforeLabel": null,
           "afterLabel": "When the user cancels deletion → Click \"Cancel\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 40,
+              "keyword": "When",
+              "text": "the user cancels deletion",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Cancel\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/68c0d069fca982a3ea86253d2355588696cf8062c1f9a5ff9b3b44a4fbb71e55.png",
+            "file": "screenshots/after/a472b102def11159cb7e6ab6d2c2b8730e536811451b9b4ca283fc829eae5ae9.png",
+            "sha256": "a472b102def11159cb7e6ab6d2c2b8730e536811451b9b4ca283fc829eae5ae9",
             "width": 1440,
             "height": 900
           }
@@ -4161,9 +5708,20 @@
           "label": "Then the current chat and its conversation are unchanged",
           "beforeLabel": null,
           "afterLabel": "Then the current chat and its conversation are unchanged",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 41,
+              "keyword": "Then",
+              "text": "the current chat and its conversation are unchanged",
+              "group": "Rename and delete cancellation"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/b5dcc023023bf47c3069abc52c3468476f01cac9f1d80ecab76866c8e205c62c.png",
+            "file": "screenshots/after/3d1561550d9fc8790e142e083edef35d77c86cf4c364237db76ed0720af04c39.png",
+            "sha256": "3d1561550d9fc8790e142e083edef35d77c86cf4c364237db76ed0720af04c39",
             "width": 1440,
             "height": 900
           }
@@ -4173,9 +5731,26 @@
           "label": "When the user renames the current chat while saving the title fails → Click \"Rename chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user renames the current chat while saving the title fails → Click \"Rename chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 42,
+              "keyword": "When",
+              "text": "the user renames the current chat while saving the title fails",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Rename chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/3179558c2f5866ad86806147f5a6be7a92c64960645fc8f73720eea7bde9bb12.png",
+            "file": "screenshots/after/98ad386bd25dbd31e3cdde0fc71f2a4ede13232a180aef8bdff49ae0b6a08653.png",
+            "sha256": "98ad386bd25dbd31e3cdde0fc71f2a4ede13232a180aef8bdff49ae0b6a08653",
             "width": 1440,
             "height": 900
           }
@@ -4185,9 +5760,26 @@
           "label": "When the user renames the current chat while saving the title fails → Fill \"Title\" \"Must not be saved\"",
           "beforeLabel": null,
           "afterLabel": "When the user renames the current chat while saving the title fails → Fill \"Title\" \"Must not be saved\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 42,
+              "keyword": "When",
+              "text": "the user renames the current chat while saving the title fails",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Fill \"Title\" \"Must not be saved\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/da577081a8119c27685d5cb12d74204dc9194f4c47b79bd4c7eeb826960b83d6.png",
+            "file": "screenshots/after/6086fda5762484b10e78da94e7b360c408313066c94c71a47fe2f81807be047a.png",
+            "sha256": "6086fda5762484b10e78da94e7b360c408313066c94c71a47fe2f81807be047a",
             "width": 1440,
             "height": 900
           }
@@ -4197,9 +5789,26 @@
           "label": "When the user renames the current chat while saving the title fails → Click \"Save title\"",
           "beforeLabel": null,
           "afterLabel": "When the user renames the current chat while saving the title fails → Click \"Save title\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 42,
+              "keyword": "When",
+              "text": "the user renames the current chat while saving the title fails",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "label": "Click \"Save title\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/61195fe5fbf3ed2ad216a7619686b0d78fb85ac9fa7f8cea25a8f49c54ab3ba3.png",
+            "file": "screenshots/after/5ee9bdc30de61fb420eb6e3b5e43ef7e27c54a1abf9a0a59690f7c3a2f01f75a.png",
+            "sha256": "5ee9bdc30de61fb420eb6e3b5e43ef7e27c54a1abf9a0a59690f7c3a2f01f75a",
             "width": 1440,
             "height": 900
           }
@@ -4209,9 +5818,20 @@
           "label": "Then the existing title remains visible with an error",
           "beforeLabel": null,
           "afterLabel": "Then the existing title remains visible with an error",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 43,
+              "keyword": "Then",
+              "text": "the existing title remains visible with an error",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/49e9890b36d125f6e55f55a0cda2446b97b25ddf834bef6b5eb94885a7bbb301.png",
+            "file": "screenshots/after/c9ee5f55b1629c3af168eabf7deecb026107be5f939edd57e84e770086168be0.png",
+            "sha256": "c9ee5f55b1629c3af168eabf7deecb026107be5f939edd57e84e770086168be0",
             "width": 1440,
             "height": 900
           }
@@ -4221,9 +5841,26 @@
           "label": "When the user requests deletion of the chat titled \"Recent chat\" → Click \"Delete Recent chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user requests deletion of the chat titled \"Recent chat\" → Click \"Delete Recent chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 44,
+              "keyword": "When",
+              "text": "the user requests deletion of the chat titled \"Recent chat\"",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Delete Recent chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/aa0fd19501371c0957d5fb674c5bc7f564c530203839d450d1eb111c41877389.png",
+            "file": "screenshots/after/803eaf66dd0a2bfa487127cb587c5a21be692e183dac364ac8c96efbaa11b28f.png",
+            "sha256": "803eaf66dd0a2bfa487127cb587c5a21be692e183dac364ac8c96efbaa11b28f",
             "width": 1440,
             "height": 900
           }
@@ -4233,9 +5870,20 @@
           "label": "Then a confirmation dialog identifies the chat to be deleted",
           "beforeLabel": null,
           "afterLabel": "Then a confirmation dialog identifies the chat to be deleted",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 45,
+              "keyword": "Then",
+              "text": "a confirmation dialog identifies the chat to be deleted",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/0dbaf99902dad2ad0ff1df9879b1f4db7d01ad21950c8cbda0f9620a0091c70d.png",
+            "file": "screenshots/after/887d24a53e8c63a1b74bb41721cbd102115e2bc58661370bbf3e563a8b273fbe.png",
+            "sha256": "887d24a53e8c63a1b74bb41721cbd102115e2bc58661370bbf3e563a8b273fbe",
             "width": 1440,
             "height": 900
           }
@@ -4245,9 +5893,26 @@
           "label": "When the user confirms deletion while the request fails → Click \"Confirm deletion\"",
           "beforeLabel": null,
           "afterLabel": "When the user confirms deletion while the request fails → Click \"Confirm deletion\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 46,
+              "keyword": "When",
+              "text": "the user confirms deletion while the request fails",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Confirm deletion\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/e7e4d5503ad9ee2329c8738f13f33353a83409f26928d887aa30cb7d1dddac71.png",
+            "file": "screenshots/after/1bf2b1d876b94bc69c46d6378d4202c05618678922ddd69661e0b6c7f594c354.png",
+            "sha256": "1bf2b1d876b94bc69c46d6378d4202c05618678922ddd69661e0b6c7f594c354",
             "width": 1440,
             "height": 900
           }
@@ -4257,9 +5922,20 @@
           "label": "Then the chat remains in chat history with an error and the current conversation is unchanged",
           "beforeLabel": null,
           "afterLabel": "Then the chat remains in chat history with an error and the current conversation is unchanged",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 47,
+              "keyword": "Then",
+              "text": "the chat remains in chat history with an error and the current conversation is unchanged",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/e7e4d5503ad9ee2329c8738f13f33353a83409f26928d887aa30cb7d1dddac71.png",
+            "file": "screenshots/after/1bf2b1d876b94bc69c46d6378d4202c05618678922ddd69661e0b6c7f594c354.png",
+            "sha256": "1bf2b1d876b94bc69c46d6378d4202c05618678922ddd69661e0b6c7f594c354",
             "width": 1440,
             "height": 900
           }
@@ -4269,9 +5945,26 @@
           "label": "When the user retries deletion successfully → Click \"Confirm deletion\"",
           "beforeLabel": null,
           "afterLabel": "When the user retries deletion successfully → Click \"Confirm deletion\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 48,
+              "keyword": "When",
+              "text": "the user retries deletion successfully",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Confirm deletion\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/3a2c4d6382d8b70d323fbba9629e74e889dd2443ecce305d45d0d3e6f6f6bd62.png",
+            "file": "screenshots/after/4c671585e82efbc41c3768963d59a862a576b49deda6c407487da196e614e59e.png",
+            "sha256": "4c671585e82efbc41c3768963d59a862a576b49deda6c407487da196e614e59e",
             "width": 1440,
             "height": 900
           }
@@ -4281,9 +5974,20 @@
           "label": "Then \"Recent chat\" is removed from chat history",
           "beforeLabel": null,
           "afterLabel": "Then \"Recent chat\" is removed from chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 49,
+              "keyword": "Then",
+              "text": "\"Recent chat\" is removed from chat history",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/404b37a9589acc0bb68f4f21fb2836ec96bb0e26f6801772357e2847b6fad6df.png",
+            "file": "screenshots/after/1bdd27cdca48bcbd7e29bafe39dea221bda8fb7bb43ba1041d2f37fff7a1ed2d.png",
+            "sha256": "1bdd27cdca48bcbd7e29bafe39dea221bda8fb7bb43ba1041d2f37fff7a1ed2d",
             "width": 1440,
             "height": 900
           }
@@ -4293,9 +5997,20 @@
           "label": "Then the current chat and its conversation are unchanged",
           "beforeLabel": null,
           "afterLabel": "Then the current chat and its conversation are unchanged",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 50,
+              "keyword": "Then",
+              "text": "the current chat and its conversation are unchanged",
+              "group": "Rename and delete failures"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/404b37a9589acc0bb68f4f21fb2836ec96bb0e26f6801772357e2847b6fad6df.png",
+            "file": "screenshots/after/1bdd27cdca48bcbd7e29bafe39dea221bda8fb7bb43ba1041d2f37fff7a1ed2d.png",
+            "sha256": "1bdd27cdca48bcbd7e29bafe39dea221bda8fb7bb43ba1041d2f37fff7a1ed2d",
             "width": 1440,
             "height": 900
           }
@@ -4305,9 +6020,26 @@
           "label": "When the user clicks \"New Chat\" → Click \"New Chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user clicks \"New Chat\" → Click \"New Chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 51,
+              "keyword": "When",
+              "text": "the user clicks \"New Chat\"",
+              "group": "User-message save failure"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"New Chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/9803d1e7b14f06a3c7d67c7829086da1ab39cddfe2ffefde4f1dc2cab185d43d.png",
+            "file": "screenshots/after/d27b430caadf0babc825f639902501f8dfbb2f28cd2598b12d3c075351b1c1ea.png",
+            "sha256": "d27b430caadf0babc825f639902501f8dfbb2f28cd2598b12d3c075351b1c1ea",
             "width": 1440,
             "height": 900
           }
@@ -4317,9 +6049,26 @@
           "label": "When the user submits \"Retain this draft\" while saving the user message fails → Fill \"Message\" \"Retain this draft\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Retain this draft\" while saving the user message fails → Fill \"Message\" \"Retain this draft\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 52,
+              "keyword": "When",
+              "text": "the user submits \"Retain this draft\" while saving the user message fails",
+              "group": "User-message save failure"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"Retain this draft\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/0d0ef3231917281dbe8d8606ed5b6f3bb52d5aa9706209e3425c6916e277f751.png",
+            "file": "screenshots/after/ad9442c3ef69285a7011bb79a3be96f6a40942c20c3e5d360511bd9b0834edcc.png",
+            "sha256": "ad9442c3ef69285a7011bb79a3be96f6a40942c20c3e5d360511bd9b0834edcc",
             "width": 1440,
             "height": 900
           }
@@ -4329,9 +6078,26 @@
           "label": "When the user submits \"Retain this draft\" while saving the user message fails → Click \"Send message\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Retain this draft\" while saving the user message fails → Click \"Send message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 52,
+              "keyword": "When",
+              "text": "the user submits \"Retain this draft\" while saving the user message fails",
+              "group": "User-message save failure"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Send message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/2c2352ec9860ccda770854462135ddbe6a404822aa15975a013af29d2f66ac03.png",
+            "file": "screenshots/after/9d7aad0b57ddc86672564e90518f91ff14d973c6cf84ce41387d9241a50dacfe.png",
+            "sha256": "9d7aad0b57ddc86672564e90518f91ff14d973c6cf84ce41387d9241a50dacfe",
             "width": 1440,
             "height": 900
           }
@@ -4341,9 +6107,20 @@
           "label": "Then an error is shown and the draft is retained without creating a chat or response",
           "beforeLabel": null,
           "afterLabel": "Then an error is shown and the draft is retained without creating a chat or response",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 53,
+              "keyword": "Then",
+              "text": "an error is shown and the draft is retained without creating a chat or response",
+              "group": "User-message save failure"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/d75d37d99f8b253691f4d92f28dc3b9e134fab878f6b4c25adf310e477aeb3c0.png",
+            "file": "screenshots/after/ffa9c5582faa21acb42c6a98b467bb8e84ccb48bded9dbcff1a52e5bd2585a33.png",
+            "sha256": "ffa9c5582faa21acb42c6a98b467bb8e84ccb48bded9dbcff1a52e5bd2585a33",
             "width": 1440,
             "height": 900
           }
@@ -4353,9 +6130,26 @@
           "label": "When the user manually retries submitting the retained draft successfully → Fill \"Message\" \"Retain this draft\"",
           "beforeLabel": null,
           "afterLabel": "When the user manually retries submitting the retained draft successfully → Fill \"Message\" \"Retain this draft\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 54,
+              "keyword": "When",
+              "text": "the user manually retries submitting the retained draft successfully",
+              "group": "User-message save failure"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"Retain this draft\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/12a8ad0ed7e3271e73953860e7ae75a49f9469c6fc778f3f89c4d21115959025.png",
+            "file": "screenshots/after/6b2a4f7ad6075306861a8f7ae355050113207d21bb35e1e4d38becc4db600588.png",
+            "sha256": "6b2a4f7ad6075306861a8f7ae355050113207d21bb35e1e4d38becc4db600588",
             "width": 1440,
             "height": 900
           }
@@ -4365,9 +6159,26 @@
           "label": "When the user manually retries submitting the retained draft successfully → Click \"Send message\"",
           "beforeLabel": null,
           "afterLabel": "When the user manually retries submitting the retained draft successfully → Click \"Send message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 54,
+              "keyword": "When",
+              "text": "the user manually retries submitting the retained draft successfully",
+              "group": "User-message save failure"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Send message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/6a171be34366b0e8659cd6e57746b65a0090748889d0d2503220f034d8249353.png",
+            "file": "screenshots/after/be4e495d59042f3554c37721e97b3f3f350b0080b7060f975b8a371c134ab81d.png",
+            "sha256": "be4e495d59042f3554c37721e97b3f3f350b0080b7060f975b8a371c134ab81d",
             "width": 1440,
             "height": 900
           }
@@ -4377,9 +6188,20 @@
           "label": "When the response finishes",
           "beforeLabel": null,
           "afterLabel": "When the response finishes",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 55,
+              "keyword": "When",
+              "text": "the response finishes",
+              "group": "User-message save failure"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/762092371a0dd28d05098f66ac2468d8d3a37e6f0e360dd205fb844a98c20f0b.png",
+            "file": "screenshots/after/e3de42289ef50347db74d56bebe1ea357589c3063511ed58e2c5be0890195a69.png",
+            "sha256": "e3de42289ef50347db74d56bebe1ea357589c3063511ed58e2c5be0890195a69",
             "width": 1440,
             "height": 900
           }
@@ -4389,21 +6211,49 @@
           "label": "Then exactly one new chat titled \"Retain this draft\" appears first in chat history",
           "beforeLabel": null,
           "afterLabel": "Then exactly one new chat titled \"Retain this draft\" appears first in chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 56,
+              "keyword": "Then",
+              "text": "exactly one new chat titled \"Retain this draft\" appears first in chat history",
+              "group": "User-message save failure"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/762092371a0dd28d05098f66ac2468d8d3a37e6f0e360dd205fb844a98c20f0b.png",
+            "file": "screenshots/after/e3de42289ef50347db74d56bebe1ea357589c3063511ed58e2c5be0890195a69.png",
+            "sha256": "e3de42289ef50347db74d56bebe1ea357589c3063511ed58e2c5be0890195a69",
             "width": 1440,
             "height": 900
           }
         },
         {
           "change": "added",
-          "label": "When the user selects another owned chat while loading its conversation fails → Click \"[data-chat-id=\\\"535b4206-cdd4-4e6b-b582-365e3fa106d5\\\"]\"",
+          "label": "When the user selects another owned chat while loading its conversation fails → Click \"[data-chat-id=\\\"62c19d09-76af-4af2-8fd2-626da230d93a\\\"]\"",
           "beforeLabel": null,
-          "afterLabel": "When the user selects another owned chat while loading its conversation fails → Click \"[data-chat-id=\\\"535b4206-cdd4-4e6b-b582-365e3fa106d5\\\"]\"",
+          "afterLabel": "When the user selects another owned chat while loading its conversation fails → Click \"[data-chat-id=\\\"62c19d09-76af-4af2-8fd2-626da230d93a\\\"]\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 57,
+              "keyword": "When",
+              "text": "the user selects another owned chat while loading its conversation fails",
+              "group": "Conversation loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"[data-chat-id=\\\"62c19d09-76af-4af2-8fd2-626da230d93a\\\"]\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/312fcc74b7a2ea25847b0f08d0fbfe54f99496b23fdb2705484dd3ba111d0e87.png",
+            "file": "screenshots/after/533274dec6d0b4a59bdc57aac197847899eacc5d5d1cb0facb41b2a56619d3d0.png",
+            "sha256": "533274dec6d0b4a59bdc57aac197847899eacc5d5d1cb0facb41b2a56619d3d0",
             "width": 1440,
             "height": 900
           }
@@ -4413,9 +6263,20 @@
           "label": "Then a conversation error with a retry action is shown without another chat's messages",
           "beforeLabel": null,
           "afterLabel": "Then a conversation error with a retry action is shown without another chat's messages",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 58,
+              "keyword": "Then",
+              "text": "a conversation error with a retry action is shown without another chat's messages",
+              "group": "Conversation loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/312fcc74b7a2ea25847b0f08d0fbfe54f99496b23fdb2705484dd3ba111d0e87.png",
+            "file": "screenshots/after/533274dec6d0b4a59bdc57aac197847899eacc5d5d1cb0facb41b2a56619d3d0.png",
+            "sha256": "533274dec6d0b4a59bdc57aac197847899eacc5d5d1cb0facb41b2a56619d3d0",
             "width": 1440,
             "height": 900
           }
@@ -4425,9 +6286,26 @@
           "label": "When the user retries loading that conversation successfully → Click \"Retry conversation\"",
           "beforeLabel": null,
           "afterLabel": "When the user retries loading that conversation successfully → Click \"Retry conversation\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 59,
+              "keyword": "When",
+              "text": "the user retries loading that conversation successfully",
+              "group": "Conversation loading and retry"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Retry conversation\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/e1263b7df35692c72a2cbc5a93bbab3f19b522c4edf849ff82446116e950bc1f.png",
+            "file": "screenshots/after/c8d4caeb72255623d4a173876d3692924a2e56ad33c54beb31e47da7b358c102.png",
+            "sha256": "c8d4caeb72255623d4a173876d3692924a2e56ad33c54beb31e47da7b358c102",
             "width": 1440,
             "height": 900
           }
@@ -4437,9 +6315,20 @@
           "label": "Then the user sees that chat's saved conversation",
           "beforeLabel": null,
           "afterLabel": "Then the user sees that chat's saved conversation",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 60,
+              "keyword": "Then",
+              "text": "the user sees that chat's saved conversation",
+              "group": "Conversation loading and retry"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/e1263b7df35692c72a2cbc5a93bbab3f19b522c4edf849ff82446116e950bc1f.png",
+            "file": "screenshots/after/c8d4caeb72255623d4a173876d3692924a2e56ad33c54beb31e47da7b358c102.png",
+            "sha256": "c8d4caeb72255623d4a173876d3692924a2e56ad33c54beb31e47da7b358c102",
             "width": 1440,
             "height": 900
           }
@@ -4449,9 +6338,26 @@
           "label": "When the user submits \"Interrupted response\" using the send icon → Fill \"Message\" \"Interrupted response\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Interrupted response\" using the send icon → Fill \"Message\" \"Interrupted response\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 61,
+              "keyword": "When",
+              "text": "the user submits \"Interrupted response\" using the send icon",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"Interrupted response\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/b2c78f082bf73eb7b5f0afe018eb0e7c509e669d5674a806f6d3ded51fe5bd48.png",
+            "file": "screenshots/after/0044c97364250a27bc9f277222c2cb54e6cc3cb0395086e27bf18ebd885f5f8e.png",
+            "sha256": "0044c97364250a27bc9f277222c2cb54e6cc3cb0395086e27bf18ebd885f5f8e",
             "width": 1440,
             "height": 900
           }
@@ -4461,9 +6367,26 @@
           "label": "When the user submits \"Interrupted response\" using the send icon → Click \"Send message\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Interrupted response\" using the send icon → Click \"Send message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 61,
+              "keyword": "When",
+              "text": "the user submits \"Interrupted response\" using the send icon",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Send message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/ec14dc226aa4169ec2ce8084d5c350c4d158ac5ea16e996eb42ab38ded528f33.png",
+            "file": "screenshots/after/274df0ff25db4f90a793c0aac0025fdbcd581f85e24270b47eb3468d80a74c12.png",
+            "sha256": "274df0ff25db4f90a793c0aac0025fdbcd581f85e24270b47eb3468d80a74c12",
             "width": 1440,
             "height": 900
           }
@@ -4473,9 +6396,20 @@
           "label": "Then further user-message submission is disabled while the response is streaming",
           "beforeLabel": null,
           "afterLabel": "Then further user-message submission is disabled while the response is streaming",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 62,
+              "keyword": "Then",
+              "text": "further user-message submission is disabled while the response is streaming",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/fd7e570e374028a461049b8a2e3567876190c2ca878f9520e9f832e5fa532180.png",
+            "file": "screenshots/after/7bfe35dbe17c49d059ccf941fa589d7ff43258546657519a4a8720b3430ad5b9.png",
+            "sha256": "7bfe35dbe17c49d059ccf941fa589d7ff43258546657519a4a8720b3430ad5b9",
             "width": 1440,
             "height": 900
           }
@@ -4485,9 +6419,26 @@
           "label": "When the user attempts to submit again using Enter and the send icon during streaming → Dispatch \"Message\" \"keydown\"",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to submit again using Enter and the send icon during streaming → Dispatch \"Message\" \"keydown\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 63,
+              "keyword": "When",
+              "text": "the user attempts to submit again using Enter and the send icon during streaming",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Dispatch \"Message\" \"keydown\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/b094c8f646413384d8a39690317845f61130c7c74170ef8815e0b665ca5da290.png",
+            "file": "screenshots/after/bc11267e0a3fcb5a711214ee5ee6399b96c0ee0675fe079da483ae93364b1e38.png",
+            "sha256": "bc11267e0a3fcb5a711214ee5ee6399b96c0ee0675fe079da483ae93364b1e38",
             "width": 1440,
             "height": 900
           }
@@ -4497,9 +6448,26 @@
           "label": "When the user attempts to submit again using Enter and the send icon during streaming → Attempt to click disabled \"Send message\"",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to submit again using Enter and the send icon during streaming → Attempt to click disabled \"Send message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 63,
+              "keyword": "When",
+              "text": "the user attempts to submit again using Enter and the send icon during streaming",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Attempt to click disabled \"Send message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/b094c8f646413384d8a39690317845f61130c7c74170ef8815e0b665ca5da290.png",
+            "file": "screenshots/after/9c24d96c3c438c42b2a7fa2959165619232b4f5f52f46abc8bd79f4d2d2fc043.png",
+            "sha256": "9c24d96c3c438c42b2a7fa2959165619232b4f5f52f46abc8bd79f4d2d2fc043",
             "width": 1440,
             "height": 900
           }
@@ -4509,9 +6477,20 @@
           "label": "Then only one user message and one response are created for that submission",
           "beforeLabel": null,
           "afterLabel": "Then only one user message and one response are created for that submission",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 64,
+              "keyword": "Then",
+              "text": "only one user message and one response are created for that submission",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/b094c8f646413384d8a39690317845f61130c7c74170ef8815e0b665ca5da290.png",
+            "file": "screenshots/after/9c24d96c3c438c42b2a7fa2959165619232b4f5f52f46abc8bd79f4d2d2fc043.png",
+            "sha256": "9c24d96c3c438c42b2a7fa2959165619232b4f5f52f46abc8bd79f4d2d2fc043",
             "width": 1440,
             "height": 900
           }
@@ -4521,9 +6500,20 @@
           "label": "When the response stream fails after its first chunk",
           "beforeLabel": null,
           "afterLabel": "When the response stream fails after its first chunk",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 65,
+              "keyword": "When",
+              "text": "the response stream fails after its first chunk",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/c8479600534467cf4640fabd458fe6a7744e564aa99691b134361c330f59ff05.png",
+            "file": "screenshots/after/2317214d9a86e3f82cf009789033be4ed2e76e8d4d314ee961453bbe44edb56c.png",
+            "sha256": "2317214d9a86e3f82cf009789033be4ed2e76e8d4d314ee961453bbe44edb56c",
             "width": 1440,
             "height": 900
           }
@@ -4533,9 +6523,20 @@
           "label": "Then the saved user message remains visible with an interrupted response and an error",
           "beforeLabel": null,
           "afterLabel": "Then the saved user message remains visible with an interrupted response and an error",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 66,
+              "keyword": "Then",
+              "text": "the saved user message remains visible with an interrupted response and an error",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/a7ee1c620ac7cd1ef19515c401a5e2c59cfc2590176b5738b720cd731cd009a7.png",
+            "file": "screenshots/after/1f3a36e03b882e226e3850e1cf8e907b287f90e3dfca53c507cd0958ed2d557e.png",
+            "sha256": "1f3a36e03b882e226e3850e1cf8e907b287f90e3dfca53c507cd0958ed2d557e",
             "width": 1440,
             "height": 900
           }
@@ -4545,9 +6546,26 @@
           "label": "When the user refreshes the Develop page and reopens that chat → Refresh \"Page\"",
           "beforeLabel": null,
           "afterLabel": "When the user refreshes the Develop page and reopens that chat → Refresh \"Page\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 67,
+              "keyword": "When",
+              "text": "the user refreshes the Develop page and reopens that chat",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Refresh \"Page\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/596b06d5dba88f6f9a63a6387e384b2347674db9ce481ac5c740c7ab6f3fac97.png",
+            "file": "screenshots/after/8a889201d1cb966c1fb14a2cc1c23ca49e98b3998dc9a5707e926bdf2ebb370c.png",
+            "sha256": "8a889201d1cb966c1fb14a2cc1c23ca49e98b3998dc9a5707e926bdf2ebb370c",
             "width": 1440,
             "height": 900
           }
@@ -4557,9 +6575,26 @@
           "label": "When the user refreshes the Develop page and reopens that chat → Click \"history-chat (🙂abcdefghijklmnopqrs)\"",
           "beforeLabel": null,
           "afterLabel": "When the user refreshes the Develop page and reopens that chat → Click \"history-chat (🙂abcdefghijklmnopqrs)\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 67,
+              "keyword": "When",
+              "text": "the user refreshes the Develop page and reopens that chat",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"history-chat (🙂abcdefghijklmnopqrs)\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/1b19473062ed818d008ba41962d6d7ddf70be6793f070077982ac9816635358b.png",
+            "file": "screenshots/after/75186ab5a83f276353329f15b6e997b05b130c8e07d47153191ef452d97cedae.png",
+            "sha256": "75186ab5a83f276353329f15b6e997b05b130c8e07d47153191ef452d97cedae",
             "width": 1440,
             "height": 900
           }
@@ -4569,9 +6604,20 @@
           "label": "Then the saved user message and interrupted response remain without claiming completion",
           "beforeLabel": null,
           "afterLabel": "Then the saved user message and interrupted response remain without claiming completion",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 68,
+              "keyword": "Then",
+              "text": "the saved user message and interrupted response remain without claiming completion",
+              "group": "Stream interruption and duplicate submission"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/1b19473062ed818d008ba41962d6d7ddf70be6793f070077982ac9816635358b.png",
+            "file": "screenshots/after/75186ab5a83f276353329f15b6e997b05b130c8e07d47153191ef452d97cedae.png",
+            "sha256": "75186ab5a83f276353329f15b6e997b05b130c8e07d47153191ef452d97cedae",
             "width": 1440,
             "height": 900
           }
@@ -4581,9 +6627,26 @@
           "label": "When the user submits \"Switch during streaming\" using the send icon → Fill \"Message\" \"Switch during streaming\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Switch during streaming\" using the send icon → Fill \"Message\" \"Switch during streaming\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 69,
+              "keyword": "When",
+              "text": "the user submits \"Switch during streaming\" using the send icon",
+              "group": "Changing chats during streaming"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Fill \"Message\" \"Switch during streaming\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/1873d1add93e764e3688cd400a3ec3b4ee92a359f5cd50d93c210fb06277715b.png",
+            "file": "screenshots/after/7a80cfb09caf85833b5ea35edb5492266463fe7eae40b7d6d4ffb1b4ca18a47d.png",
+            "sha256": "7a80cfb09caf85833b5ea35edb5492266463fe7eae40b7d6d4ffb1b4ca18a47d",
             "width": 1440,
             "height": 900
           }
@@ -4593,9 +6656,26 @@
           "label": "When the user submits \"Switch during streaming\" using the send icon → Click \"Send message\"",
           "beforeLabel": null,
           "afterLabel": "When the user submits \"Switch during streaming\" using the send icon → Click \"Send message\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 69,
+              "keyword": "When",
+              "text": "the user submits \"Switch during streaming\" using the send icon",
+              "group": "Changing chats during streaming"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Send message\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/ebd3336147aba2f29259eb9fef31ad70766fc374660de358900927df2bce097a.png",
+            "file": "screenshots/after/83319d75c6856dcd368a3e00d7f1c0bd93c2e48aec6e8efccc22f94f423bc2c6.png",
+            "sha256": "83319d75c6856dcd368a3e00d7f1c0bd93c2e48aec6e8efccc22f94f423bc2c6",
             "width": 1440,
             "height": 900
           }
@@ -4605,9 +6685,26 @@
           "label": "When the user selects a different owned chat before the response finishes → Click \"history-chat (Retain this draft)\"",
           "beforeLabel": null,
           "afterLabel": "When the user selects a different owned chat before the response finishes → Click \"history-chat (Retain this draft)\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 70,
+              "keyword": "When",
+              "text": "the user selects a different owned chat before the response finishes",
+              "group": "Changing chats during streaming"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"history-chat (Retain this draft)\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/df3a818ab76cc1432dfbe90f3056021ac70e42044afca59762aa2fc2fa701052.png",
+            "file": "screenshots/after/d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2.png",
+            "sha256": "d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2",
             "width": 1440,
             "height": 900
           }
@@ -4617,9 +6714,20 @@
           "label": "Then the selected conversation is unaffected by late chunks from the previous chat",
           "beforeLabel": null,
           "afterLabel": "Then the selected conversation is unaffected by late chunks from the previous chat",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 71,
+              "keyword": "Then",
+              "text": "the selected conversation is unaffected by late chunks from the previous chat",
+              "group": "Changing chats during streaming"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/df3a818ab76cc1432dfbe90f3056021ac70e42044afca59762aa2fc2fa701052.png",
+            "file": "screenshots/after/d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2.png",
+            "sha256": "d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2",
             "width": 1440,
             "height": 900
           }
@@ -4629,9 +6737,20 @@
           "label": "Then chat history does not contain \"Private chat\"",
           "beforeLabel": null,
           "afterLabel": "Then chat history does not contain \"Private chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 72,
+              "keyword": "Then",
+              "text": "chat history does not contain \"Private chat\"",
+              "group": "Ownership"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/df3a818ab76cc1432dfbe90f3056021ac70e42044afca59762aa2fc2fa701052.png",
+            "file": "screenshots/after/d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2.png",
+            "sha256": "d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2",
             "width": 1440,
             "height": 900
           }
@@ -4641,9 +6760,20 @@
           "label": "When the user attempts to view, rename, delete, or submit a user message to the other user's chat by its identifier",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to view, rename, delete, or submit a user message to the other user's chat by its identifier",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 73,
+              "keyword": "When",
+              "text": "the user attempts to view, rename, delete, or submit a user message to the other user's chat by its identifier",
+              "group": "Ownership"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/df3a818ab76cc1432dfbe90f3056021ac70e42044afca59762aa2fc2fa701052.png",
+            "file": "screenshots/after/d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2.png",
+            "sha256": "d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2",
             "width": 1440,
             "height": 900
           }
@@ -4653,9 +6783,20 @@
           "label": "Then every operation is rejected without revealing or changing the other user's chat or conversation",
           "beforeLabel": null,
           "afterLabel": "Then every operation is rejected without revealing or changing the other user's chat or conversation",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 74,
+              "keyword": "Then",
+              "text": "every operation is rejected without revealing or changing the other user's chat or conversation",
+              "group": "Ownership"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/df3a818ab76cc1432dfbe90f3056021ac70e42044afca59762aa2fc2fa701052.png",
+            "file": "screenshots/after/d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2.png",
+            "sha256": "d58b241fad5ceb6f7125e5e3091576b88e84f1986e35e8af3cfa17ebbc489cb2",
             "width": 1440,
             "height": 900
           }
@@ -4665,9 +6806,26 @@
           "label": "When the user signs out and signs in as the other user in the same browser → Click \"user-menu\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs out and signs in as the other user in the same browser → Click \"user-menu\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 75,
+              "keyword": "When",
+              "text": "the user signs out and signs in as the other user in the same browser",
+              "group": "Account switching"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"user-menu\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/44f5e541d228abf9f4f7d0089c0c4d619e5f7ffc1195802aa5c29cc91ca0155f.png",
+            "file": "screenshots/after/6992b498e547218a8540947354f1122289c49c8a7131a1c62b1215f3122a0b9f.png",
+            "sha256": "6992b498e547218a8540947354f1122289c49c8a7131a1c62b1215f3122a0b9f",
             "width": 1440,
             "height": 900
           }
@@ -4677,9 +6835,26 @@
           "label": "When the user signs out and signs in as the other user in the same browser → Click \"Log Out\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs out and signs in as the other user in the same browser → Click \"Log Out\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 75,
+              "keyword": "When",
+              "text": "the user signs out and signs in as the other user in the same browser",
+              "group": "Account switching"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Log Out\""
+            }
+          },
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
@@ -4689,21 +6864,55 @@
           "label": "When the user signs out and signs in as the other user in the same browser → Navigate to \"/login\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs out and signs in as the other user in the same browser → Navigate to \"/login\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 75,
+              "keyword": "When",
+              "text": "the user signs out and signs in as the other user in the same browser",
+              "group": "Account switching"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "label": "Navigate to \"/login\""
+            }
+          },
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
         },
         {
           "change": "added",
-          "label": "When the user signs out and signs in as the other user in the same browser → Fill \"email-input\" \"acceptance-2952405f-249e-4fa0-99be-76f2a05e8cda@example.com\"",
+          "label": "When the user signs out and signs in as the other user in the same browser → Fill \"email-input\" \"acceptance-97c1846a-f310-4e28-99da-6dddc4b903a3@example.com\"",
           "beforeLabel": null,
-          "afterLabel": "When the user signs out and signs in as the other user in the same browser → Fill \"email-input\" \"acceptance-2952405f-249e-4fa0-99be-76f2a05e8cda@example.com\"",
+          "afterLabel": "When the user signs out and signs in as the other user in the same browser → Fill \"email-input\" \"acceptance-97c1846a-f310-4e28-99da-6dddc4b903a3@example.com\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 75,
+              "keyword": "When",
+              "text": "the user signs out and signs in as the other user in the same browser",
+              "group": "Account switching"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 4,
+              "label": "Fill \"email-input\" \"acceptance-97c1846a-f310-4e28-99da-6dddc4b903a3@example.com\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/81c2c21bc1888fc40365a0475ba2b08cbb0502c4fc54b94eb15004bfa3e574fb.png",
+            "file": "screenshots/after/b50b008bcf3e2b18dec0c20f87c5b4f508671042b466278190fe78bf3f22a212.png",
+            "sha256": "b50b008bcf3e2b18dec0c20f87c5b4f508671042b466278190fe78bf3f22a212",
             "width": 1440,
             "height": 900
           }
@@ -4713,9 +6922,26 @@
           "label": "When the user signs out and signs in as the other user in the same browser → Fill \"password-input\" \"[redacted]\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs out and signs in as the other user in the same browser → Fill \"password-input\" \"[redacted]\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 75,
+              "keyword": "When",
+              "text": "the user signs out and signs in as the other user in the same browser",
+              "group": "Account switching"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 5,
+              "label": "Fill \"password-input\" \"[redacted]\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/e9ce1d803a846055739e838a4ad327dbfc6aed7bd3b34e4b1360e66d67fe95af.png",
+            "file": "screenshots/after/739df7a551d02d671bccdc5b73ec995d51f3432f9a3f6fe438dc156a0ebf85ff.png",
+            "sha256": "739df7a551d02d671bccdc5b73ec995d51f3432f9a3f6fe438dc156a0ebf85ff",
             "width": 1440,
             "height": 900
           }
@@ -4725,9 +6951,26 @@
           "label": "When the user signs out and signs in as the other user in the same browser → Click \"Log In\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs out and signs in as the other user in the same browser → Click \"Log In\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 75,
+              "keyword": "When",
+              "text": "the user signs out and signs in as the other user in the same browser",
+              "group": "Account switching"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 6,
+              "label": "Click \"Log In\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/56c91c46788889b85197dbd073b14320754c15bbd282f67f6304334ce3444424.png",
+            "file": "screenshots/after/b2f77d44f1b2eef691d8f5fa80d19e3b60f78e9145228307a6b582f3976680c0.png",
+            "sha256": "b2f77d44f1b2eef691d8f5fa80d19e3b60f78e9145228307a6b582f3976680c0",
             "width": 1440,
             "height": 900
           }
@@ -4737,9 +6980,26 @@
           "label": "When the user opens the Develop page → Navigate to \"/develop\"",
           "beforeLabel": null,
           "afterLabel": "When the user opens the Develop page → Navigate to \"/develop\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 76,
+              "keyword": "When",
+              "text": "the user opens the Develop page",
+              "group": "Account switching"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Navigate to \"/develop\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/d04960501c7e79756d82dfe067248990a481e4e9301ef7165ef90d7b16ac294c.png",
+            "file": "screenshots/after/7ca8bf0dab2f937d265d44fa7721ddd52d67b5c505ad19e1c1e46c9487e24f75.png",
+            "sha256": "7ca8bf0dab2f937d265d44fa7721ddd52d67b5c505ad19e1c1e46c9487e24f75",
             "width": 1440,
             "height": 900
           }
@@ -4749,9 +7009,20 @@
           "label": "Then chat history contains only the other user's chats and no previous user's conversation is displayed",
           "beforeLabel": null,
           "afterLabel": "Then chat history contains only the other user's chats and no previous user's conversation is displayed",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 77,
+              "keyword": "Then",
+              "text": "chat history contains only the other user's chats and no previous user's conversation is displayed",
+              "group": "Account switching"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/d04960501c7e79756d82dfe067248990a481e4e9301ef7165ef90d7b16ac294c.png",
+            "file": "screenshots/after/7ca8bf0dab2f937d265d44fa7721ddd52d67b5c505ad19e1c1e46c9487e24f75.png",
+            "sha256": "7ca8bf0dab2f937d265d44fa7721ddd52d67b5c505ad19e1c1e46c9487e24f75",
             "width": 1440,
             "height": 900
           }
@@ -4761,9 +7032,20 @@
           "label": "When the user attempts to view, rename, delete, or submit a user message to the previous user's chat by its identifier",
           "beforeLabel": null,
           "afterLabel": "When the user attempts to view, rename, delete, or submit a user message to the previous user's chat by its identifier",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 78,
+              "keyword": "When",
+              "text": "the user attempts to view, rename, delete, or submit a user message to the previous user's chat by its identifier",
+              "group": "Account switching"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/d04960501c7e79756d82dfe067248990a481e4e9301ef7165ef90d7b16ac294c.png",
+            "file": "screenshots/after/7ca8bf0dab2f937d265d44fa7721ddd52d67b5c505ad19e1c1e46c9487e24f75.png",
+            "sha256": "7ca8bf0dab2f937d265d44fa7721ddd52d67b5c505ad19e1c1e46c9487e24f75",
             "width": 1440,
             "height": 900
           }
@@ -4773,9 +7055,20 @@
           "label": "Then every operation is rejected without revealing or changing the previous user's chat or conversation",
           "beforeLabel": null,
           "afterLabel": "Then every operation is rejected without revealing or changing the previous user's chat or conversation",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 79,
+              "keyword": "Then",
+              "text": "every operation is rejected without revealing or changing the previous user's chat or conversation",
+              "group": "Account switching"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/d04960501c7e79756d82dfe067248990a481e4e9301ef7165ef90d7b16ac294c.png",
+            "file": "screenshots/after/7ca8bf0dab2f937d265d44fa7721ddd52d67b5c505ad19e1c1e46c9487e24f75.png",
+            "sha256": "7ca8bf0dab2f937d265d44fa7721ddd52d67b5c505ad19e1c1e46c9487e24f75",
             "width": 1440,
             "height": 900
           }
@@ -4785,9 +7078,26 @@
           "label": "When the user selects the chat titled \"Private chat\" → Click \"history-chat (Private chat)\"",
           "beforeLabel": null,
           "afterLabel": "When the user selects the chat titled \"Private chat\" → Click \"history-chat (Private chat)\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 80,
+              "keyword": "When",
+              "text": "the user selects the chat titled \"Private chat\"",
+              "group": "Empty history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"history-chat (Private chat)\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/3ceff209870316352d5de7d7293dffc0f192e681753fef62f03f3cbec3f6aaac.png",
+            "file": "screenshots/after/f175034713cdac26a6537d1575c72f5ccc1b608396e8defaeeb13fe774a9d82f.png",
+            "sha256": "f175034713cdac26a6537d1575c72f5ccc1b608396e8defaeeb13fe774a9d82f",
             "width": 1440,
             "height": 900
           }
@@ -4797,9 +7107,26 @@
           "label": "When the user requests deletion of the current chat → Click \"Delete chat\"",
           "beforeLabel": null,
           "afterLabel": "When the user requests deletion of the current chat → Click \"Delete chat\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 81,
+              "keyword": "When",
+              "text": "the user requests deletion of the current chat",
+              "group": "Empty history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Delete chat\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/dce110bedb997f11aa53308b7cd77df5e8c123b59e2d4bdb4d41347288572f63.png",
+            "file": "screenshots/after/d70bd29675fe6be36dda415b064b7a36ca06fa357535de1f393312e90a83dde2.png",
+            "sha256": "d70bd29675fe6be36dda415b064b7a36ca06fa357535de1f393312e90a83dde2",
             "width": 1440,
             "height": 900
           }
@@ -4809,9 +7136,26 @@
           "label": "When the user confirms deletion → Click \"Confirm deletion\"",
           "beforeLabel": null,
           "afterLabel": "When the user confirms deletion → Click \"Confirm deletion\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 82,
+              "keyword": "When",
+              "text": "the user confirms deletion",
+              "group": "Empty history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"Confirm deletion\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/265d663e3963a98a152e0e88731d8f98f688b0a1c0d3bfcb5785862733e81927.png",
+            "file": "screenshots/after/348703e70f6b694415b9106e24e56400e21cb579cb1ec5fe4a4e9988e0fff24c.png",
+            "sha256": "348703e70f6b694415b9106e24e56400e21cb579cb1ec5fe4a4e9988e0fff24c",
             "width": 1440,
             "height": 900
           }
@@ -4821,9 +7165,26 @@
           "label": "Then chat history shows an empty state and no further page is requested → Scroll empty chat history",
           "beforeLabel": null,
           "afterLabel": "Then chat history shows an empty state and no further page is requested → Scroll empty chat history",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 83,
+              "keyword": "Then",
+              "text": "chat history shows an empty state and no further page is requested",
+              "group": "Empty history"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Scroll empty chat history"
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/c08dafcbf64da48ecaecb6332c75c367fa1c851c5caaecf340d475cbc2fb0688.png",
+            "file": "screenshots/after/1ad70fd4bf2c43141f57d8e59591b90968ad832fe8d1aa5e0b38346108e0a9e0.png",
+            "sha256": "1ad70fd4bf2c43141f57d8e59591b90968ad832fe8d1aa5e0b38346108e0a9e0",
             "width": 1440,
             "height": 900
           }
@@ -4833,9 +7194,20 @@
           "label": "Then the user sees the new chat view",
           "beforeLabel": null,
           "afterLabel": "Then the user sees the new chat view",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 84,
+              "keyword": "Then",
+              "text": "the user sees the new chat view",
+              "group": "Empty history"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
-            "file": "screenshots/after/c08dafcbf64da48ecaecb6332c75c367fa1c851c5caaecf340d475cbc2fb0688.png",
+            "file": "screenshots/after/1ad70fd4bf2c43141f57d8e59591b90968ad832fe8d1aa5e0b38346108e0a9e0.png",
+            "sha256": "1ad70fd4bf2c43141f57d8e59591b90968ad832fe8d1aa5e0b38346108e0a9e0",
             "width": 1440,
             "height": 900
           }
@@ -4845,9 +7217,26 @@
           "label": "When the user signs out and opens the Develop page → Click \"user-menu\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs out and opens the Develop page → Click \"user-menu\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 85,
+              "keyword": "When",
+              "text": "the user signs out and opens the Develop page",
+              "group": "Signed-out access"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 1,
+              "label": "Click \"user-menu\""
+            }
+          },
           "before": null,
           "after": {
-            "file": "screenshots/after/cb55f5726e5fe7970f5625224ef8815a79c0033a14a1a72dbebf2cf467740cae.png",
+            "file": "screenshots/after/bfbbd39598ba2da01c4a640c396e2b4297ab6d6ff2e1cddedc084e1c4a06cc98.png",
+            "sha256": "bfbbd39598ba2da01c4a640c396e2b4297ab6d6ff2e1cddedc084e1c4a06cc98",
             "width": 1440,
             "height": 900
           }
@@ -4857,9 +7246,26 @@
           "label": "When the user signs out and opens the Develop page → Click \"Log Out\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs out and opens the Develop page → Click \"Log Out\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 85,
+              "keyword": "When",
+              "text": "the user signs out and opens the Develop page",
+              "group": "Signed-out access"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 2,
+              "label": "Click \"Log Out\""
+            }
+          },
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
@@ -4869,9 +7275,26 @@
           "label": "When the user signs out and opens the Develop page → Navigate to \"/develop\"",
           "beforeLabel": null,
           "afterLabel": "When the user signs out and opens the Develop page → Navigate to \"/develop\"",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 85,
+              "keyword": "When",
+              "text": "the user signs out and opens the Develop page",
+              "group": "Signed-out access"
+            }
+          },
+          "action": {
+            "before": null,
+            "after": {
+              "number": 3,
+              "label": "Navigate to \"/develop\""
+            }
+          },
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
@@ -4881,9 +7304,20 @@
           "label": "Then the user is asked to sign in",
           "beforeLabel": null,
           "afterLabel": "Then the user is asked to sign in",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 86,
+              "keyword": "Then",
+              "text": "the user is asked to sign in",
+              "group": "Signed-out access"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
@@ -4893,9 +7327,20 @@
           "label": "When the signed-out user attempts to list chats, view a conversation, rename a chat, delete a chat, or submit a user message",
           "beforeLabel": null,
           "afterLabel": "When the signed-out user attempts to list chats, view a conversation, rename a chat, delete a chat, or submit a user message",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 87,
+              "keyword": "When",
+              "text": "the signed-out user attempts to list chats, view a conversation, rename a chat, delete a chat, or submit a user message",
+              "group": "Signed-out access"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
@@ -4905,9 +7350,20 @@
           "label": "Then every operation requires authentication without returning chat data",
           "beforeLabel": null,
           "afterLabel": "Then every operation requires authentication without returning chat data",
+          "step": {
+            "before": null,
+            "after": {
+              "number": 88,
+              "keyword": "Then",
+              "text": "every operation requires authentication without returning chat data",
+              "group": "Signed-out access"
+            }
+          },
+          "action": null,
           "before": null,
           "after": {
             "file": "screenshots/after/2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378.png",
+            "sha256": "2a1605f925bcfcc58a89ca8d143d7413843fb986b2c640c38d0b5827d6cc1378",
             "width": 1440,
             "height": 900
           }
@@ -4915,5 +7371,5 @@
       ]
     }
   ],
-  "reviewDigest": "517d2987eb72bb640da67670f1f7fc9fd804937999662f78f3433822965a08ba"
+  "reviewDigest": "5e959fed84f5622c29dac9d0881fb5f4389a4f02ae943656d126b0fc43db5591"
 }
