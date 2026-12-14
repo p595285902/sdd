@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test Report Comparison</title>
+<meta name="claude:search" content="A differences-only acceptance report viewer. Select scenarios, task groups, steps, and user actions in the left-hand tree to compare approved and current screenshots side by side. The page supports local report approval and offline screenshot review.">
+<style>
+/* The screenshot report's navigation tree beside an independently scrolling comparison canvas. */
+:root {
+  color-scheme: light;
+  --page: #f5f7fa; --surface: #ffffff; --ink: #1e293b; --muted: #64748b;
+  --line: #dce3ed; --accent: #265fc4; --selection: #e8f0ff;
+  --added: #23734c; --deleted: #b42338; --modified: #936000;
+  --heading: ui-sans-serif, system-ui, sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --code: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark; --page: #111823; --surface: #182230; --ink: #e6edf7;
+    --muted: #a4b3c9; --line: #334154; --accent: #99baff; --selection: #23395a;
+    --added: #8ed3b1; --deleted: #ff9aab; --modified: #ebc579;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark; --page: #111823; --surface: #182230; --ink: #e6edf7;
+  --muted: #a4b3c9; --line: #334154; --accent: #99baff; --selection: #23395a;
+  --added: #8ed3b1; --deleted: #ff9aab; --modified: #ebc579;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 var(--body); display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+header { background: var(--surface); border-bottom: 1px solid var(--line); display: grid; gap: 8px; padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.topline, .preview-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
+h1 { margin: 0; font: 650 20px/1.3 var(--heading); letter-spacing: -.025em; }
+h2, h3 { margin: 0; font: 600 15px/1.5 var(--heading); overflow-wrap: anywhere; min-width: 0; }
+p { margin: 0; }
+.meta { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.green, .added { color: var(--added); } .deleted { color: var(--deleted); } .modified { color: var(--modified); }
+.references { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+button, select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#approve { color: var(--surface); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+#approval-message { max-width: 100ch; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 32%) minmax(0, 1fr); }
+#steps { overflow: auto; border-right: 1px solid var(--line); background: var(--surface); padding-bottom: 24px; scroll-padding: 12px; }
+.panel-label { margin: 0; padding: 16px; color: var(--muted); font: 500 11px/1.4 var(--code); letter-spacing: .06em; }
+.filter { display: flex; align-items: center; gap: 12px; padding: 0 16px 16px; }
+.filter label { font-size: 12px; color: var(--muted); } .filter select { min-width: 0; flex: 1; }
+.scenario { border-top: 1px solid var(--line); padding-block: 16px 8px; }
+.scenario-heading, .task-group-heading, .actions-heading { display: flex; align-items: baseline; gap: 8px; padding-inline: 16px; list-style: none; cursor: pointer; }
+.scenario-heading::-webkit-details-marker, .task-group-heading::-webkit-details-marker, .actions-heading::-webkit-details-marker { display: none; }
+.scenario-heading h2, .task-group-heading h3 { flex: 1; }
+.chevron { display: inline-block; color: var(--muted); font-size: 18px; line-height: 1; }
+.scenario[open] > .scenario-heading .chevron, .task-group[open] > .task-group-heading .chevron, .actions[open] > .actions-heading .chevron { transform: rotate(90deg); }
+.source { margin: 6px 16px 12px; color: var(--muted); font: 11px/1.6 var(--code); overflow-wrap: anywhere; }
+.task-group { margin-block: 8px; border-top: 1px solid var(--line); }
+.task-group-heading { padding-block: 10px; background: var(--page); }
+.task-group h3 { font-size: 13px; }
+.group-count { color: var(--muted); font: 10px/1.6 var(--code); white-space: nowrap; }
+.step, .action { width: 100%; display: grid; grid-template-columns: 2ch 6em minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 12px 16px; border: 0; border-radius: 0; border-block: 1px solid transparent; background: var(--surface); color: var(--ink); text-align: left; font: inherit; overflow-wrap: anywhere; }
+.statement { position: relative; }
+.combined-step { padding-right: 44px; }
+.actions { margin-inline: 16px; border-left: 2px solid var(--line); }
+.actions-heading { position: absolute; top: 12px; right: 16px; padding: 0; color: var(--muted); }
+.action { padding: 10px 14px; }
+.step:hover, .action:hover { background: var(--page); }
+[aria-pressed="true"].step, [aria-pressed="true"].action, summary[aria-pressed="true"] { background: var(--selection); border-block-color: var(--line); }
+.number { color: var(--muted); font: 11px/1.7 var(--code); font-variant-numeric: tabular-nums; }
+.status { font: 10px/1.6 var(--code); text-transform: uppercase; letter-spacing: .035em; white-space: nowrap; }
+.step-text { min-width: 0; } .keyword { font-weight: 650; }
+.action-count { color: var(--muted); font: 11px/1.6 var(--code); white-space: nowrap; }
+.previous-value { display: block; margin-top: 4px; font-size: 12px; color: var(--deleted); }
+.change-note { margin: 0 16px 10px; font: 11px/1.6 var(--code); color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+#preview { min-width: 0; min-height: 0; overflow: auto; padding: 20px; }
+.preview-heading { align-items: flex-start; margin-bottom: 16px; }
+.preview-heading > div { min-width: 0; flex: 1; }
+#selection-title { font: 600 16px/1.4 var(--heading); }
+#capture-label { margin-top: 8px; }
+.capture-navigation { display: flex; align-items: center; gap: 10px; }
+#capture-count { color: var(--muted); font: 11px/1.5 var(--code); white-space: nowrap; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.preview-pane { min-width: 0; background: var(--surface); border: 1px solid var(--line); padding: 12px; display: grid; align-content: start; gap: 8px; }
+.preview-pane img { display: block; max-width: 100%; width: 100%; height: auto; }
+.empty { color: var(--muted); padding-block: 30px; text-align: center; }
+#no-differences { padding: 36px 16px; display: grid; gap: 12px; }
+#no-matches { padding: 16px; }
+@media (max-width: 700px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 45%) minmax(0, 1fr); }
+  #steps { border-right: 0; border-bottom: 1px solid var(--line); }
+  #preview { padding: 16px; } .pair { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><h1>Test report comparison</h1><button id="approve" type="button" disabled>Approve report</button></div>
+  <p id="summary" class="meta"></p>
+  <div class="references"><p class="green">Current report: all reported tests and captures passed.</p><p id="baseline" class="meta"></p><p id="candidate" class="meta"></p></div>
+  <p id="approval-message" class="meta" role="status">Offline review. Run npm --prefix acceptance-tests run report:compare to enable local approval.</p>
+</header>
+<section id="no-differences" hidden><h2>No differences</h2><p>The reports match. No unchanged scenarios, steps, or screenshots are stored in this comparison.</p></section>
+<main id="workbench">
+  <section id="steps" role="region" aria-label="Scenario, task group, step, and action differences" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
+    <p class="panel-label">↑ / ↓ select entries · ← collapse · → expand · differences only</p>
+    <div class="filter"><label for="filter">Show</label><select id="filter"><option value="all">All changes</option><option value="added">Added scenarios</option><option value="deleted">Deleted scenarios</option><option value="modified">Modified scenarios</option></select></div>
+    <p id="no-matches" class="meta" hidden>No changes match this filter.</p><div id="scenario-list"></div>
+  </section>
+  <section id="preview" role="region" aria-label="Selected screenshot comparison" aria-live="polite">
+    <div class="preview-heading"><div><h2 id="selection-title">Select a step or task group</h2><p id="capture-label" class="meta"></p></div><nav id="capture-navigation" class="capture-navigation" aria-label="Screenshots for the selected entry" hidden><button id="previous-capture" type="button" aria-label="Previous screenshot">←</button><span id="capture-count"></span><button id="next-capture" type="button" aria-label="Next screenshot">→</button></nav></div>
+    <p id="empty" class="empty">Select a changed step, task group, or user action to compare its screenshots.</p>
+    <div id="image-pair" class="pair" hidden><div class="preview-pane"><h3>Approved report</h3><p id="before-size" class="meta"></p><img id="before-image" alt="Approved screenshot before the change" decoding="async" hidden><p id="before-empty" class="empty"></p></div><div class="preview-pane"><h3>Current report</h3><p id="after-size" class="meta"></p><img id="after-image" alt="Current screenshot after the change" decoding="async" hidden><p id="after-empty" class="empty"></p></div></div>
+  </section>
+</main>
+<script type="application/json" id="comparison-data"><!--COMPARISON_DATA--></script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('comparison-data').textContent);
+const el = id => document.getElementById(id);
+let session = null, selectedButton = null, selectedCaptures = [], captureIndex = 0;
+let entries = [];
+const element = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
+const value = pair => pair.after || pair.before;
+const stepText = item => item ? `${item.keyword} ${item.text}`.trim() : '';
+const nodeKey = pair => JSON.stringify([pair.before?.number ?? null, pair.after?.number ?? null,
+  pair.before?.number || pair.after?.number ? '' : stepText(pair.after || pair.before)]);
+const status = pair => pair.change || (!pair.before ? 'added' : !pair.after ? 'deleted' : 'modified');
+el('summary').textContent = `${data.scenarios.length} changed scenario${data.scenarios.length === 1 ? '' : 's'} · ` + ['added', 'deleted', 'modified'].map(change => `${data.scenarios.filter(s => s.change === change).length} ${change}`).join(' · ');
+el('baseline').textContent = data.baselineDigest ? `Approved: ${new Date(data.baselineFinishedAt).toLocaleString()}` : 'No approved report yet; explicit first approval is required.';
+el('candidate').textContent = `Current: ${new Date(data.candidateFinishedAt).toLocaleString()}`;
+el('no-differences').hidden = Boolean(data.scenarios.length); el('workbench').hidden = !data.scenarios.length;
+
+function hierarchy(scenario) {
+  const steps = new Map();
+  function stepNode(pair) {
+    const key = nodeKey(pair);
+    if (!steps.has(key)) steps.set(key, { ...pair, captures: [], actions: new Map() });
+    return steps.get(key);
+  }
+  function actionNode(step, pair) {
+    const key = JSON.stringify([pair.before?.number ?? null, pair.after?.number ?? null,
+      pair.before?.number || pair.after?.number ? '' : (pair.after || pair.before)?.label]);
+    if (!step.actions.has(key)) step.actions.set(key, { ...pair, captures: [] });
+    return step.actions.get(key);
+  }
+  for (const step of scenario.steps) {
+    const node = stepNode(step);
+    for (const action of step.actions) actionNode(node, action);
+  }
+  for (const capture of scenario.screenshots) {
+    let pair = capture.step, action = capture.action;
+    if (!pair) {
+      // Older saved comparisons have labels rather than explicit step links.
+      const matches = (item, label) => item && label && (label === stepText(item) || label.startsWith(stepText(item) + ' → '));
+      const known = scenario.steps.find(step => matches(step.after, capture.afterLabel) || matches(step.before, capture.beforeLabel));
+      if (known) {
+        pair = known;
+        action = known.actions.find(item => (item.after && capture.afterLabel === `${stepText(known.after)} → ${item.after.label}`)
+          || (item.before && capture.beforeLabel === `${stepText(known.before)} → ${item.before.label}`));
+      } else {
+        const parse = label => { if (!label) return null; const text = label.split(' → ')[0], split = text.indexOf(' '); return { keyword: text.slice(0, split), text: text.slice(split + 1), group: '' }; };
+        pair = { before: parse(capture.beforeLabel), after: parse(capture.afterLabel) };
+      }
+    }
+    const node = stepNode(pair); node.captures.push(capture);
+    if (action) actionNode(node, action).captures.push(capture);
+  }
+  return [...steps.values()].sort((a, b) => value(a).number - value(b).number);
+}
+function disclosure(className, headingTag, title, change) {
+  const group = element('details', className); group.open = className !== 'actions';
+  const heading = element('summary', className + '-heading');
+  const chevron = element('span', 'chevron', '›'); chevron.setAttribute('aria-hidden', 'true');
+  heading.append(chevron, element(headingTag, '', title));
+  if (change) heading.append(element('span', 'status ' + change, change));
+  heading.setAttribute('aria-pressed', 'false'); heading.setAttribute('aria-controls', 'preview');
+  group.append(heading); return group;
+}
+function renderCapture() {
+  const capture = selectedCaptures[captureIndex];
+  el('image-pair').hidden = !capture; el('empty').hidden = Boolean(capture);
+  el('capture-navigation').hidden = selectedCaptures.length < 2;
+  el('capture-count').textContent = `${captureIndex + 1} / ${selectedCaptures.length}`;
+  el('previous-capture').disabled = captureIndex === 0; el('next-capture').disabled = captureIndex >= selectedCaptures.length - 1;
+  el('capture-label').textContent = capture ? `${capture.change}: ${capture.label}` : '';
+  for (const side of ['before', 'after']) {
+    const image = capture?.[side]; el(`${side}-image`).hidden = !image; el(`${side}-empty`).hidden = Boolean(image);
+    el(`${side}-size`).textContent = image ? `${image.width} × ${image.height} pixels · ${capture[side + 'Label']}` : '';
+    if (image) el(`${side}-image`).src = image.file;
+    else { el(`${side}-image`).removeAttribute('src'); el(`${side}-empty`).textContent = 'Screenshot is not present on this side.'; }
+  }
+}
+function select(button, captures, title, kind, last = false) {
+  if (selectedButton) selectedButton.setAttribute('aria-pressed', 'false');
+  selectedButton = button; button.setAttribute('aria-pressed', 'true');
+  selectedCaptures = captures; captureIndex = last ? Math.max(0, captures.length - 1) : 0;
+  el('selection-title').textContent = title;
+  el('empty').textContent = `No screenshot differences for this ${kind}. Unchanged screenshots were not copied.`;
+  renderCapture(); el('preview').scrollTop = 0;
+}
+function entryButton(className, pair, title) {
+  const button = element('button', className); button.type = 'button';
+  button.setAttribute('aria-pressed', 'false'); button.setAttribute('aria-controls', 'preview');
+  button.append(element('span', 'number', value(pair).number ? String(value(pair).number).padStart(2, '0') : '·'), element('span', 'status ' + status(pair), status(pair)));
+  const text = element('span', 'step-text');
+  if (className === 'step') text.append(element('span', 'keyword', value(pair).keyword + ' '), document.createTextNode(value(pair).text));
+  else text.textContent = title;
+  const old = className === 'step' ? stepText(pair.before) : pair.before?.label;
+  const current = className === 'step' ? stepText(pair.after) : pair.after?.label;
+  if (old && current && old !== current) text.append(element('span', 'previous-value', 'Before: ' + old));
+  if (pair.moved) text.append(element('span', 'action-count', ` · moved from ${pair.before.number} to ${pair.after.number}`));
+  button.append(text); return button;
+}
+function appendStep(parent, step, scenario, group, taskGroup) {
+  const statement = element('div', 'statement'), button = entryButton('step', step, stepText(value(step)));
+  const entry = { button, captures: step.captures, title: `${scenario.name} · ${stepText(value(step))}`, kind: 'step', group, taskGroup };
+  entries.push(entry); button.addEventListener('click', () => select(button, entry.captures, entry.title, entry.kind, true)); statement.append(button);
+  if (step.before?.group && step.after?.group && step.before.group !== step.after.group) statement.append(element('p', 'change-note', `Task group: ${step.before.group} → ${step.after.group}`));
+  if (step.before?.argument || step.after?.argument) statement.append(element('pre', 'change-note', JSON.stringify({ before: step.before?.argument, after: step.after?.argument }, null, 2)));
+  if (step.actions.size) {
+    button.classList.add('combined-step'); button.lastElementChild.append(document.createTextNode(' '), element('span', 'action-count', `${step.actions.size} action${step.actions.size === 1 ? '' : 's'}`));
+    const actions = disclosure('actions', 'span', '', null), heading = actions.firstElementChild;
+    heading.replaceChildren(heading.firstElementChild); heading.setAttribute('aria-label', 'User action differences for ' + stepText(value(step)));
+    entry.actionsGroup = actions; button.setAttribute('aria-expanded', 'false');
+    actions.addEventListener('toggle', () => button.setAttribute('aria-expanded', String(actions.open)));
+    for (const action of step.actions.values()) {
+      const child = entryButton('action', action, value(action).label);
+      const actionEntry = { button: child, captures: action.captures, title: `${scenario.name} · ${value(action).label}`, kind: 'action', group, taskGroup, actionsGroup: actions, parentEntry: entry };
+      entries.push(actionEntry); child.addEventListener('click', () => select(child, actionEntry.captures, actionEntry.title, actionEntry.kind)); actions.append(child);
+    }
+    statement.append(actions);
+  }
+  parent.append(statement);
+}
+function renderTree() {
+  el('scenario-list').replaceChildren(); entries = []; selectedButton = null;
+  const filter = el('filter').value; let count = 0;
+  for (const scenario of data.scenarios) {
+    if (filter !== 'all' && scenario.change !== filter) continue;
+    count++;
+    const group = disclosure('scenario', 'h2', scenario.name, scenario.change);
+    group.append(element('p', 'source', scenario.capability));
+    group.firstElementChild.addEventListener('click', () => select(group.firstElementChild, scenario.screenshots, scenario.name, 'scenario'));
+    const steps = hierarchy(scenario), taskGroups = new Map(), roots = [];
+    function taskGroup(name, record) {
+      if (!taskGroups.has(name)) {
+        const section = disclosure('task-group', 'h3', name, record?.change || 'modified');
+        const item = { section, record, steps: [] }; taskGroups.set(name, item); roots.push(item);
+        if (record?.before?.name && record.after?.name && record.before.name !== record.after.name) section.append(element('p', 'change-note', 'Before: ' + record.before.name));
+      }
+      return taskGroups.get(name);
+    }
+    for (const record of scenario.groups) taskGroup(value(record).name, record);
+    for (const step of steps) {
+      const name = step.after ? step.after.group : step.before?.group;
+      if (name) taskGroup(name).steps.push(step); else roots.push({ step });
+    }
+    const order = root => root.step ? value(root.step).number : root.steps.length ? Math.min(...root.steps.map(step => value(step).number)) : value(root.record)?.number || 0;
+    roots.sort((a, b) => order(a) - order(b));
+    for (const root of roots) {
+      if (root.step) { appendStep(group, root.step, scenario, group, null); continue; }
+      const heading = root.section.firstElementChild;
+      heading.insertBefore(element('span', 'group-count', `${root.steps.length} step${root.steps.length === 1 ? '' : 's'}`), heading.lastElementChild);
+      const captures = root.steps.flatMap(step => step.captures);
+      heading.addEventListener('click', () => select(heading, captures, `${scenario.name} · ${heading.querySelector('h3').textContent}`, 'task group'));
+      for (const step of root.steps) appendStep(root.section, step, scenario, group, root.section);
+      group.append(root.section);
+    }
+    el('scenario-list').append(group);
+  }
+  el('no-matches').hidden = Boolean(count);
+  const initial = entries.find(entry => visible(entry) && entry.captures.length) || entries.find(visible);
+  if (initial) select(initial.button, initial.captures, initial.title, initial.kind, true);
+  else { selectedCaptures = []; el('selection-title').textContent = 'Select a step or task group'; el('empty').textContent = 'No changes match this filter.'; renderCapture(); }
+}
+function visible(entry) {
+  let parent = entry.button.parentElement;
+  while (parent && parent !== el('scenario-list')) { if (parent instanceof HTMLDetailsElement && !parent.open) return false; parent = parent.parentElement; }
+  return true;
+}
+el('filter').addEventListener('change', renderTree); renderTree();
+el('previous-capture').addEventListener('click', () => { if (captureIndex > 0) { captureIndex--; renderCapture(); } });
+el('next-capture').addEventListener('click', () => { if (captureIndex + 1 < selectedCaptures.length) { captureIndex++; renderCapture(); } });
+document.addEventListener('keydown', event => {
+  if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key) || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.matches('input, textarea, select') || event.target.isContentEditable) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    const summary = event.target.closest('summary');
+    if (summary && el('scenario-list').contains(summary)) { event.preventDefault(); summary.parentElement.open = event.key === 'ArrowRight'; return; }
+    const entry = entries.find(item => item.button === document.activeElement) || entries.find(item => item.button === selectedButton);
+    if (!entry || !visible(entry)) return;
+    event.preventDefault(); (entry.actionsGroup || entry.taskGroup || entry.group).open = event.key === 'ArrowRight';
+    if (event.key === 'ArrowLeft' && entry.parentEntry) entry.parentEntry.button.focus();
+    return;
+  }
+  const available = entries.filter(visible); if (!available.length) return;
+  event.preventDefault(); const focused = available.findIndex(entry => entry.button === document.activeElement);
+  const index = focused >= 0 ? focused : available.findIndex(entry => entry.button === selectedButton);
+  const entry = available[Math.max(0, Math.min(available.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)))];
+  select(entry.button, entry.captures, entry.title, entry.kind, !entry.parentEntry);
+  entry.button.focus({ preventScroll: true }); entry.button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+});
+function approved(when) {
+  el('approve').disabled = true; el('approve').textContent = 'Report approved';
+  el('approval-message').textContent = `Approved ${new Date(when).toLocaleString()}. The current full report replaced approved/. These differences are preserved. Add report-history/ to Git when ready.`;
+}
+if (data.approvedAt) approved(data.approvedAt);
+async function loadSession() {
+  if (!['http:', 'https:'].includes(location.protocol)) return;
+  try {
+    const response = await fetch('/session'); if (!response.ok) throw new Error('Local review server is unavailable.'); session = await response.json();
+    if (session.stale || session.comparisonId !== data.id || session.reviewDigest !== data.reviewDigest || session.candidateDigest !== data.candidateDigest) throw new Error('This comparison is stale. Open the latest local comparison page.');
+    if (session.approvedAt) { approved(session.approvedAt); return; }
+    el('approve').disabled = false; el('approval-message').textContent = 'Review the differences, then approve to replace approved/ with this exact current report. No Git commit is created.';
+  } catch (error) { el('approve').disabled = true; el('approval-message').textContent = error.message; }
+}
+el('approve').addEventListener('click', async () => {
+  if (!session) return; el('approve').disabled = true; el('approval-message').textContent = 'Saving approval…';
+  try {
+    const response = await fetch('/approve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Review-Token': session.token }, body: JSON.stringify({ comparisonId: data.id, candidateDigest: data.candidateDigest, reviewDigest: data.reviewDigest }) });
+    const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Approval failed.');
+    approved(result.approvedAt); if (result.warning) el('approval-message').textContent += ' ' + result.warning;
+  } catch (error) { el('approval-message').textContent = `${error.message} Approval was not confirmed. Reopen the page or rerun the comparison command.`; }
+});
+for (const side of ['before', 'after']) el(`${side}-image`).addEventListener('error', () => { el(`${side}-image`).hidden = true; el(`${side}-empty`).hidden = false; el(`${side}-empty`).textContent = 'Screenshot file is unavailable. Keep comparison/ and its screenshots together.'; });
+loadSession();
+</script>
+</body>
+</html>
