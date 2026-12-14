@@ -32,9 +32,11 @@ npm --prefix acceptance-tests run test:screenshots # effective spec, with a scre
 npm --prefix acceptance-tests run test:screenshots -- --name "Develop desktop happy path"
 npm --prefix acceptance-tests run test:infra       # screenshot/report regression tests (Chromium, no Docker)
 
-npm --prefix acceptance-tests run report:compare     # compare the current report with the approved version
+npm --prefix acceptance-tests run report:compare     # compare the current report with the approved version, 
 # error: `sh: cucumber-js: command not found`
 Go to install step
+# error: approval button doesnt work
+run compare cmd above, the approval button only works on a running server.
 ```
 
 `npm test` starts `db` and `backend` under a unique Compose project on a free
