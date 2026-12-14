@@ -45,7 +45,7 @@ healthy.
 
 The HTML report is always written to
 `acceptance-tests/reports/cucumber-report.html`.
-Screenshot runs also write `acceptance-tests/reports/screenshot-report.html`
+Screenshot runs also write `acceptance-tests/reports/screenshot-report.html`.
 
 ## Layout
 

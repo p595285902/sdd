@@ -25,17 +25,31 @@ function readReport(file) {
   assert(run.success !== false, 'The test run failed. Changes are not ready for comparison.');
   assert(Array.isArray(scenarios) && scenarios.length, 'No test scenarios were reported.');
   const images = [];
+  let hasEmbeddedImages = false;
   function passed(item, label) {
     assert(item && item.status === 'PASSED', `${label} is ${item?.status || 'missing a status'}. All tests must be green.`);
     assert(!item.error && !item.captureError, `${label} has an action or screenshot capture error.`);
   }
   function image(value, label) {
-    assert(value && typeof value.body === 'string' && /^[A-Za-z0-9+/]+={0,2}$/.test(value.body),
-      `${label} is missing a valid screenshot. Rerun the screenshot suite.`);
-    const bytes = Buffer.from(value.body, 'base64');
+    assert(value, `${label} is missing a screenshot. Rerun the screenshot suite.`);
+    let bytes, sourcePath = null;
+    if (typeof value.body === 'string') {
+      // Legacy reports remain readable; newly generated HTML never embeds PNGs.
+      assert(/^[A-Za-z0-9+/]+={0,2}$/.test(value.body), `${label} has invalid embedded PNG data.`);
+      bytes = Buffer.from(value.body, 'base64'); hasEmbeddedImages = true;
+    } else {
+      assert(typeof value.file === 'string' && /^screenshots\/(?:[A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.png$/.test(value.file)
+        && !value.file.split('/').some(part => part === '..' || part === '.'), `${label} has an invalid screenshot path.`);
+      let directory = path.dirname(path.resolve(file));
+      for (const part of value.file.split('/').slice(0, -1)) { directory = path.join(directory, part); checkedDirectory(directory); }
+      sourcePath = safeFile(path.join(path.dirname(path.resolve(file)), value.file));
+      bytes = fs.readFileSync(sourcePath);
+    }
     assert(bytes.length >= 33 && bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')),
       `${label} has an invalid PNG screenshot.`);
-    images.push({ body: value.body, label });
+    const asset = { bytes, hash: digest(bytes), sourcePath };
+    Object.defineProperty(value, 'asset', { value: asset, enumerable: false });
+    images.push({ asset, label });
   }
   for (const scenario of scenarios) {
     assert(typeof scenario.name === 'string' && typeof scenario.uri === 'string', 'Invalid scenario metadata.');
@@ -56,11 +70,14 @@ function readReport(file) {
       }
     }
   }
-  return { html, digest: digest(html), scenarios, run, images };
+  // External PNG bytes are part of the review identity, not just the HTML paths.
+  const externalHashes = images.filter(image => image.asset.sourcePath).map(image => image.asset.hash);
+  return { html, digest: digest(html + (externalHashes.length ? '\0' + json(externalHashes) : '')),
+    scenarios, run, images, hasEmbeddedImages };
 }
 
 async function imageFingerprints(reports) {
-  const images = new Map(reports.flatMap(report => report.images).map(image => [image.body, image]));
+  const images = new Map(reports.flatMap(report => report.images).map(image => [image.asset.hash, image]));
   const fingerprints = new Map();
   const browser = await chromium.launch({ headless: true });
   try {
@@ -68,7 +85,7 @@ async function imageFingerprints(reports) {
     // Intercept this local secure origin: decoding never sends a network request.
     await page.route('http://localhost/**', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>PNG decoder</title>' }));
     await page.goto('http://localhost/');
-    for (const { body, label } of images.values()) {
+    for (const { asset, label } of images.values()) {
       try {
         const fingerprint = await page.evaluate(async body => {
           const image = new Image(); image.src = 'data:image/png;base64,' + body;
@@ -80,8 +97,8 @@ async function imageFingerprints(reports) {
           context.drawImage(image, 0, 0);
           const hash = await crypto.subtle.digest('SHA-256', context.getImageData(0, 0, width, height).data);
           return { width, height, hash: Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('') };
-        }, body);
-        fingerprints.set(body, fingerprint);
+        }, asset.bytes.toString('base64'));
+        fingerprints.set(asset.hash, fingerprint);
       } catch { throw new Error(`Cannot decode screenshot for ${label}. Rerun the screenshot suite.`); }
     }
   } finally { await browser.close(); }
@@ -157,14 +174,13 @@ async function buildComparison(candidate, baseline) {
   const images = new Map(), scenarios = [];
   function imageReference(image, side) {
     if (!image) return null;
-    const bytes = Buffer.from(image.body, 'base64'), fileHash = digest(bytes);
-    const file = `screenshots/${side}/${fileHash}.png`;
-    images.set(file, image.body);
-    return { file, width: fingerprints.get(image.body).width, height: fingerprints.get(image.body).height };
+    const fileHash = image.asset.hash, file = `screenshots/${side}/${fileHash}.png`;
+    images.set(file, image.asset);
+    return { file, sha256: fileHash, width: fingerprints.get(fileHash).width, height: fingerprints.get(fileHash).height };
   }
   function capture(old, current, beforeLabel, afterLabel, context) {
     if (!old && !current) return null;
-    const a = old && fingerprints.get(old.body), b = current && fingerprints.get(current.body);
+    const a = old && fingerprints.get(old.asset.hash), b = current && fingerprints.get(current.asset.hash);
     if (a && b && a.width === b.width && a.height === b.height && a.hash === b.hash) return null;
     return { change: !old ? 'added' : !current ? 'deleted' : 'modified', label: afterLabel || beforeLabel,
       beforeLabel: old ? beforeLabel : null, afterLabel: current ? afterLabel : null,
@@ -220,8 +236,13 @@ async function buildComparison(candidate, baseline) {
 }
 
 function reviewDigest(comparison) {
-  const { approvedAt, reviewDigest, ...evidence } = comparison;
-  return digest(json(evidence));
+  const { approvedAt, approvedDigest, reviewDigest, ...evidence } = comparison;
+  const stable = JSON.parse(JSON.stringify(evidence));
+  // Approval relocates after-images without changing the reviewed evidence.
+  for (const scenario of stable.scenarios) for (const image of scenario.screenshots) {
+    if (image.after?.file.startsWith('../approved/')) image.after.file = `screenshots/after/${path.basename(image.after.file)}`;
+  }
+  return digest(json(stable));
 }
 
 function ensureDirectory(directory) {
@@ -271,7 +292,10 @@ function loadApproved(history) {
   if (!fs.existsSync(directory)) return null;
   const file = path.join(directory, 'screenshot-report.html');
   const report = readReport(file);
-  return { digest: report.digest, report, approvedAt: fs.statSync(file).mtime.toISOString() };
+  const approval = report.run.approval;
+  if (approval) assert(/^[a-f0-9]{64}$/.test(approval.sourceDigest) && Number.isFinite(Date.parse(approval.approvedAt)), 'Invalid approval metadata.');
+  return { digest: report.digest, sourceDigest: approval?.sourceDigest || report.digest, report,
+    approvedAt: approval?.approvedAt || fs.statSync(file).mtime.toISOString() };
 }
 function comparisonDirectory(history) { return checkedDirectory(path.join(history, 'comparison')); }
 function readComparison(history) {
@@ -289,10 +313,27 @@ function saveComparison(directory, comparison) {
   atomicWrite(path.join(directory, 'index.html'), renderComparison(comparison));
 }
 function imagePath(history, relative) {
+  if (/^\.\.\/approved\/screenshots\/[a-f0-9]{64}\.png$/.test(relative)) {
+    const directory = checkedDirectory(path.join(history, 'approved'));
+    checkedDirectory(path.join(directory, 'screenshots'));
+    return safeFile(path.join(directory, 'screenshots', path.basename(relative)));
+  }
   assert(/^screenshots\/(before|after)\/[a-f0-9]{64}\.png$/.test(relative), 'Invalid comparison screenshot path.');
   const directory = comparisonDirectory(history);
   checkedDirectory(path.join(directory, 'screenshots')); checkedDirectory(path.join(directory, 'screenshots', relative.split('/')[1]));
   return safeFile(path.join(directory, relative));
+}
+function approvedForComparison(approved, comparison) {
+  if (!approved) return false;
+  if (approved.digest === comparison.candidateDigest) return true; // Exact legacy report.
+  if (approved.sourceDigest !== comparison.candidateDigest) return false;
+  if (comparison.approvedDigest) return comparison.approvedDigest === approved.digest;
+  return comparison.scenarios.length === 0 && comparison.baselineDigest === approved.digest;
+}
+function useApprovedImages(comparison) {
+  for (const scenario of comparison.scenarios) for (const image of scenario.screenshots) {
+    if (image.after) image.after.file = `../approved/screenshots/${path.basename(image.after.file)}`;
+  }
 }
 function verifyImages(history, comparison) {
   const files = new Set(comparison.scenarios.flatMap(scenario => scenario.screenshots.flatMap(image => [image.before?.file, image.after?.file].filter(Boolean))));
@@ -306,8 +347,11 @@ async function generate(history, currentFile) {
     const { comparison, images } = await buildComparison(candidate, approved?.report || null);
     const staged = fs.mkdtempSync(path.join(history, '.review-'));
     try {
-      for (const [file, body] of images) { ensureDirectory(path.dirname(path.join(staged, file))); atomicWrite(path.join(staged, file), Buffer.from(body, 'base64')); }
-      if (approved?.digest === candidate.digest) comparison.approvedAt = approved.approvedAt;
+      for (const [file, asset] of images) { ensureDirectory(path.dirname(path.join(staged, file))); atomicWrite(path.join(staged, file), asset.bytes); }
+      if (approvedForComparison(approved, comparison)) {
+        comparison.approvedAt = approved.approvedAt; comparison.approvedDigest = approved.digest;
+        useApprovedImages(comparison);
+      }
       saveComparison(staged, comparison);
       assert(readReport(currentFile).digest === candidate.digest, 'The current report changed while comparing. Run the command again.');
       assert((loadApproved(history)?.digest || null) === comparison.baselineDigest, 'The approved report changed while comparing. Run the command again.');
@@ -317,48 +361,67 @@ async function generate(history, currentFile) {
   });
 }
 
-function writeApproved(directory, report) {
-  atomicWrite(path.join(directory, 'screenshot-report.html'), report.html);
+function writeApproved(history, directory, report, comparison, previous, approvedAt) {
+  const oldAssets = new Map((previous?.report.images || []).map(image => [image.asset.hash, image.asset]));
+  const afterFiles = new Map(comparison.scenarios.flatMap(scenario => scenario.screenshots)
+    .filter(image => image.after).map(image => [image.after.sha256 || path.basename(image.after.file, '.png'), image.after.file]));
+  const assets = new Map(report.images.map(image => [image.asset.hash, image.asset]));
   ensureDirectory(path.join(directory, 'screenshots'));
-  // Materialize the exact report evidence, not possibly cleaned/replaced source PNGs.
-  report.scenarios.forEach((scenario, index) => {
-    const slug = scenario.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 80) || 'scenario';
-    const folder = path.join(directory, 'screenshots', `${slug}-${index + 1}`); ensureDirectory(folder);
-    scenario.steps.forEach((step, stepIndex) => {
-      const images = [step.image, ...step.actions.map(action => action.image)].filter(Boolean);
-      images.forEach((image, imageIndex) => {
-        const name = path.basename(image.fileName || 'screenshot.png').replace(/[^a-zA-Z0-9._-]/g, '-').slice(0, 160);
-        atomicWrite(path.join(folder, `${stepIndex + 1}-${imageIndex + 1}-${name}`), Buffer.from(image.body, 'base64'));
-      });
-    });
-  });
+  for (const [hash, asset] of assets) {
+    const target = path.join(directory, 'screenshots', `${hash}.png`);
+    const after = afterFiles.get(hash);
+    const source = after ? imagePath(history, after) : oldAssets.get(hash)?.sourcePath;
+    if (source) {
+      assert(digest(fs.readFileSync(safeFile(source))) === hash, 'Screenshot changed while approving. Generate a new comparison.');
+      try { fs.linkSync(source, target); }
+      catch (error) { if (!['EXDEV', 'EPERM', 'ENOTSUP', 'EOPNOTSUPP'].includes(error.code)) throw error; atomicWrite(target, asset.bytes); }
+    } else atomicWrite(target, asset.bytes);
+  }
+  const scenarios = JSON.parse(JSON.stringify(report.scenarios));
+  const reference = image => image ? { file: `screenshots/${image.asset.hash}.png`, fileName: image.fileName || path.basename(image.file || 'screenshot.png') } : null;
+  report.scenarios.forEach((scenario, index) => scenario.steps.forEach((step, stepIndex) => {
+    scenarios[index].steps[stepIndex].image = reference(step.image);
+    step.actions.forEach((action, actionIndex) => { scenarios[index].steps[stepIndex].actions[actionIndex].image = reference(action.image); });
+  }));
+  const run = { ...report.run, approval: { sourceDigest: report.digest, approvedAt } };
+  const template = fs.readFileSync(path.join(__dirname, 'screenshot-report.html'), 'utf8');
+  const html = template.replace('<!--REPORT_DATA-->', () => JSON.stringify(scenarios).replace(/</g, '\\u003c'))
+    .replace('<!--RUN_DATA-->', () => JSON.stringify(run).replace(/</g, '\\u003c'));
+  atomicWrite(path.join(directory, 'screenshot-report.html'), html);
+  const staged = readReport(path.join(directory, 'screenshot-report.html'));
+  assert(staged.images.every((image, index) => image.asset.hash === report.images[index].asset.hash), 'Staged approved screenshots changed.');
 }
 
 async function approve(history, currentFile, request) {
   return withLock(history, async () => {
     const comparison = readComparison(history);
     assert(request.comparisonId === comparison.id && request.candidateDigest === comparison.candidateDigest
-      && request.reviewDigest === comparison.reviewDigest, 'This comparison is stale. Run npm run test:compare again.');
+      && request.reviewDigest === comparison.reviewDigest, 'This comparison is stale. Regenerate it.');
     verifyImages(history, comparison);
     const current = readReport(currentFile);
-    assert(current.digest === comparison.candidateDigest, 'The current report changed after review. Generate a new comparison.');
-    const approved = loadApproved(history), alreadyApproved = approved?.digest === current.digest;
+    assert(current.digest === comparison.candidateDigest, 'The current report or its PNG files changed after review. Generate a new comparison.');
+    const approved = loadApproved(history), alreadyApproved = approvedForComparison(approved, comparison);
     assert(alreadyApproved || (approved?.digest || null) === comparison.baselineDigest, 'The approved report changed after review. Generate a new comparison.');
-    if (!alreadyApproved) {
+    if (!alreadyApproved || approved.report.hasEmbeddedImages) {
       const staged = fs.mkdtempSync(path.join(history, '.review-'));
       try {
-        writeApproved(staged, current);
+        writeApproved(history, staged, current, comparison, approved, alreadyApproved ? approved.approvedAt : new Date().toISOString());
         assert(readReport(currentFile).digest === current.digest, 'The current report changed while approving. Generate a new comparison.');
-        assert((loadApproved(history)?.digest || null) === comparison.baselineDigest, 'The approved report changed while approving. Generate a new comparison.');
+        assert((loadApproved(history)?.digest || null) === (approved?.digest || null), 'The approved report changed while approving. Generate a new comparison.');
         replaceDirectory(history, 'approved', staged);
       } finally { if (fs.existsSync(staged)) fs.rmSync(staged, { recursive: true }); }
     }
-    comparison.approvedAt = loadApproved(history).approvedAt;
+    const accepted = loadApproved(history);
+    comparison.approvedAt = accepted.approvedAt; comparison.approvedDigest = accepted.digest;
+    useApprovedImages(comparison);
     let warning = null;
-    try { saveComparison(comparisonDirectory(history), comparison); }
-    catch { warning = 'Report approved, but the saved page could not be refreshed. Reopen the local page to see approval status.'; }
-    return { approvedAt: comparison.approvedAt, alreadyApproved, warning };
+    try {
+      saveComparison(comparisonDirectory(history), comparison);
+      const after = checkedDirectory(path.join(comparisonDirectory(history), 'screenshots', 'after'));
+      if (fs.existsSync(after)) fs.rmSync(after, { recursive: true });
+    } catch { warning = 'Report approved. The saved page or after-image cleanup needs another approval retry; before-images are preserved.'; }
+    return { approvedAt: comparison.approvedAt, alreadyApproved, warning, comparison };
   });
 }
 
-module.exports = { generate, approve, readComparison, loadApproved, renderComparison, imagePath };
+module.exports = { generate, approve, readComparison, loadApproved, renderComparison, imagePath, approvedForComparison };

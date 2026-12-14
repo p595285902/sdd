@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Step Screenshots</title>
+<meta name="claude:search" content="An acceptance screenshot report with a scenario, task group, step, and user action tree. Select an entry to view its PNG screenshot from the report's sibling screenshots folder. The report supports offline browsing and keyboard navigation.">
 <style>
 /* Test-review workbench: independently scrolling steps beside one image canvas. */
 :root {
@@ -228,7 +229,7 @@ function select(entry) {
   if (item.image) {
     image.alt = entry.scenario.name + ': ' + entry.step.keyword + ' ' + entry.step.text
       + (entry.action ? ' · Action ' + item.number + ': ' + item.label : '');
-    image.src = 'data:image/png;base64,' + item.image.body;
+    image.src = item.image.file;
     image.hidden = false;
   } else {
     empty.textContent = 'No screenshot for this ' + item.status.toLowerCase()

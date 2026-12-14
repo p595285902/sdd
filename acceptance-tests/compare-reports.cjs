@@ -43,6 +43,12 @@ async function body(request) {
 async function serve(config, comparison) {
   const token = crypto.randomBytes(32).toString('hex');
   const imageFiles = new Set(comparison.scenarios.flatMap(scenario => scenario.screenshots.flatMap(image => [image.before?.file, image.after?.file].filter(Boolean))));
+  function updateComparison(next) {
+    Object.assign(comparison, next); imageFiles.clear();
+    for (const scenario of comparison.scenarios) for (const image of scenario.screenshots) {
+      if (image.before) imageFiles.add(image.before.file); if (image.after) imageFiles.add(image.after.file);
+    }
+  }
   let origin;
   const server = http.createServer(async (request, response) => {
     try {
@@ -52,12 +58,15 @@ async function serve(config, comparison) {
         if (request.method !== 'POST') return send(response, 405, { error: 'Approval requires POST.' }, undefined, { Allow: 'POST' });
         if (request.headers.origin !== origin || request.headers['content-type'] !== 'application/json'
           || request.headers['x-review-token'] !== token) return send(response, 403, { error: 'Invalid approval origin or session token.' });
-        return send(response, 200, await review.approve(config.history, config.report, await body(request)));
+        const result = await review.approve(config.history, config.report, await body(request));
+        updateComparison(result.comparison);
+        return send(response, 200, result);
       }
       if (request.method !== 'GET') return send(response, 405, { error: 'Read-only resource.' }, undefined, { Allow: 'GET' });
       if (url.pathname === '/session') {
         const live = review.readComparison(config.history), approved = review.loadApproved(config.history);
-        const alreadyApproved = approved?.digest === comparison.candidateDigest;
+        if (live.reviewDigest === comparison.reviewDigest) updateComparison(live);
+        const alreadyApproved = review.approvedForComparison(approved, comparison);
         return send(response, 200, { token, comparisonId: live.id, reviewDigest: live.reviewDigest, candidateDigest: live.candidateDigest,
           approvedAt: alreadyApproved ? approved.approvedAt : null,
           stale: live.reviewDigest !== comparison.reviewDigest || (!alreadyApproved && (approved?.digest || null) !== comparison.baselineDigest) });
@@ -66,14 +75,17 @@ async function serve(config, comparison) {
         return send(response, 302, '', 'text/plain', { Location: '/comparison/index.html' });
       }
       if (url.pathname === '/comparison/index.html') {
+        const live = review.readComparison(config.history);
+        if (live.reviewDigest === comparison.reviewDigest) updateComparison(live);
         const approved = review.loadApproved(config.history);
-        const data = { ...comparison, approvedAt: approved?.digest === comparison.candidateDigest ? approved.approvedAt : null };
+        const data = { ...comparison, approvedAt: review.approvedForComparison(approved, comparison) ? approved.approvedAt : null };
         return send(response, 200, review.renderComparison(data), 'text/html; charset=utf-8', {
           'Content-Security-Policy': "default-src 'none'; img-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",
         });
       }
-      const relative = url.pathname.slice('/comparison/'.length);
-      if (url.pathname.startsWith('/comparison/') && imageFiles.has(relative)) {
+      const relative = url.pathname.startsWith('/comparison/') ? url.pathname.slice('/comparison/'.length)
+        : url.pathname.startsWith('/approved/screenshots/') ? '../' + url.pathname.slice(1) : null;
+      if (relative && imageFiles.has(relative)) {
         return send(response, 200, fs.readFileSync(review.imagePath(config.history, relative)), 'image/png');
       }
       return send(response, 404, { error: 'Resource not found.' });
@@ -90,7 +102,7 @@ async function serve(config, comparison) {
 async function main() {
   const config = options(process.argv.slice(2));
   if (config.help) {
-    console.log('Usage: npm run test:compare -- [--report PATH] [--history PATH] [--port PORT] [--no-server]\nCompare the saved green screenshot report; approval is only available on the local page.');
+    console.log('Usage: npm --prefix acceptance-tests run report:compare -- [--report PATH] [--history PATH] [--port PORT] [--no-server]\nCompare the saved green screenshot report; approval is only available on the local page.');
     return;
   }
   console.log('Comparing the saved report and screenshot pixels…');

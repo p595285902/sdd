@@ -54,8 +54,10 @@ function stepScreenshots(attachments, stepId) {
   const actionFiles = new Set(metadata.map(action => action.fileName).filter(Boolean));
   const images = attachments.filter(attachment =>
     attachment.mediaType === 'image/png' && attachment.contentEncoding === 'BASE64');
-  const imageData = image => image
-    ? { body: image.body, fileName: image.fileName || 'screenshot.png' } : null;
+  const imageData = image => image ? {
+    file: image.fileName?.startsWith('screenshots/') ? image.fileName : `screenshots/${image.fileName || 'screenshot.png'}`,
+    fileName: path.posix.basename(image.fileName || 'screenshot.png'),
+  } : null;
   return {
     image: imageData(images.find(image => !actionFiles.has(image.fileName))),
     actions: metadata.map((action, index) => ({

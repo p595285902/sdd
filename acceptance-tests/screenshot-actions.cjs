@@ -90,6 +90,7 @@ class ActionRecorder {
       const image = await page.screenshot({
         path: path.join(this.world.screenshotDirectory, fileName), fullPage: true, timeout: 10_000,
       });
+      fileName = path.posix.join('screenshots', path.basename(this.world.screenshotDirectory), fileName);
       await this.world.attach(image, { mediaType: 'image/png', fileName });
     } catch (error) {
       captureError = error;

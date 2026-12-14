@@ -322,6 +322,12 @@ el('approve').addEventListener('click', async () => {
   try {
     const response = await fetch('/approve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Review-Token': session.token }, body: JSON.stringify({ comparisonId: data.id, candidateDigest: data.candidateDigest, reviewDigest: data.reviewDigest }) });
     const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Approval failed.');
+    if (result.comparison) {
+      data.scenarios.forEach((scenario, index) => scenario.screenshots.forEach((image, imageIndex) =>
+        Object.assign(image, result.comparison.scenarios[index].screenshots[imageIndex])));
+      data.approvedDigest = result.comparison.approvedDigest; data.approvedAt = result.approvedAt;
+      renderCapture();
+    }
     approved(result.approvedAt); if (result.warning) el('approval-message').textContent += ' ' + result.warning;
   } catch (error) { el('approval-message').textContent = `${error.message} Approval was not confirmed. Reopen the page or rerun the comparison command.`; }
 });

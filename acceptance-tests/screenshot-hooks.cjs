@@ -39,7 +39,8 @@ AfterStep(async function ({ pickleStep, result }) {
     const image = await this.page.screenshot({
       path: path.join(this.screenshotDirectory, fileName), fullPage: true, timeout: 10_000,
     });
-    await this.attach(image, { mediaType: 'image/png', fileName });
+    const reportFile = path.posix.join('screenshots', path.basename(this.screenshotDirectory), fileName);
+    await this.attach(image, { mediaType: 'image/png', fileName: reportFile });
   } catch (error) {
     await this.attach(`Screenshot capture failed: ${error.message}`, { mediaType: 'text/plain' });
     if (result.status === 'PASSED') throw error;
